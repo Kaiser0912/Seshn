@@ -2,7 +2,16 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Pause, Play, RefreshCw, Settings, SkipForward, Square } from "lucide-react";
+import {
+  Maximize2,
+  Minimize2,
+  Pause,
+  Play,
+  RefreshCw,
+  Settings,
+  SkipForward,
+  Square,
+} from "lucide-react";
 import {
   getPendingSession,
   useTimer,
@@ -16,6 +25,7 @@ import {
   useTimerBrowserEffects,
 } from "@/lib/timer-browser";
 import { useSessionPostStore } from "@/lib/session-post-store";
+import { useFocusView } from "@/lib/focus-view-store";
 import TimerSettingsModal from "@/components/TimerSettingsModal";
 
 function phaseLabel(t: TimerView): string {
@@ -72,6 +82,11 @@ export default function TimerCard({
   const openModal = useSessionPostStore((s) => s.openModal);
   const postOpen = useSessionPostStore((s) => s.open);
   const [showSettings, setShowSettings] = useState(false);
+  // Focus view (expand the timer column). Only the sidebar instance
+  // (`effects`) owns it; the /timer page is already full-screen.
+  const focusExpanded = useFocusView((s) => s.expanded);
+  const toggleFocusView = useFocusView((s) => s.toggle);
+  const expanded = effects && focusExpanded;
   useTimerSounds(t, effects);
   useTimerBrowserEffects(t, effects); // tab title, favicon dot, notifications, wake lock
 
@@ -91,8 +106,9 @@ export default function TimerCard({
   };
 
   // Keyboard shortcuts (Step 16): Space = start/pause/resume, S = skip break,
-  // E = end session. Off while a modal is open; skipped while typing or when an
-  // interactive element has focus (Space would double-fire a focused button).
+  // E = end session, F = focus view, Esc = leave it. Off while a modal is open;
+  // skipped while typing or when an interactive element has focus (Space would
+  // double-fire a focused button).
   // Handlers go through a ref so the listener isn't re-bound every second.
   const keyActions = useRef({ onPrimary, onEndSession, skipBreak: t.skipBreak });
   keyActions.current = { onPrimary, onEndSession, skipBreak: t.skipBreak };
@@ -100,6 +116,12 @@ export default function TimerCard({
     if (!effects || showSettings || postOpen) return;
     function onKey(e: KeyboardEvent) {
       if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+      // Esc leaves Focus view even while a button (e.g. the expand toggle just
+      // clicked) has focus, so it runs before the interactive-element skip.
+      if (e.key === "Escape") {
+        useFocusView.getState().collapse(); // no-op when not expanded
+        return;
+      }
       const el = e.target as HTMLElement | null;
       if (el?.closest("input, textarea, select, button, a, [contenteditable=true]"))
         return;
@@ -110,6 +132,11 @@ export default function TimerCard({
         keyActions.current.skipBreak(); // no-op unless on a break
       } else if (e.key === "e" || e.key === "E") {
         keyActions.current.onEndSession(); // no-op while idle
+      } else if (e.key === "f" || e.key === "F") {
+        // md+ only: below that the sidebar is hidden and /timer is full-page.
+        if (window.matchMedia("(min-width: 768px)").matches) {
+          useFocusView.getState().toggle();
+        }
       }
     }
     window.addEventListener("keydown", onKey);
@@ -158,6 +185,27 @@ export default function TimerCard({
       <div className="mb-3.5 flex items-center justify-between">
         <span className="text-[13px] font-medium text-white">Your session</span>
         <div className="flex items-center gap-1.5">
+          {effects && (
+            <button
+              type="button"
+              onClick={toggleFocusView}
+              aria-label={expanded ? "Exit focus view" : "Focus view"}
+              aria-pressed={expanded}
+              aria-keyshortcuts="F"
+              title={
+                expanded
+                  ? "Exit focus view (Esc)"
+                  : "Focus view: hide the feed (F)"
+              }
+              className="hidden min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60 md:flex"
+            >
+              {expanded ? (
+                <Minimize2 size={14} aria-hidden />
+              ) : (
+                <Maximize2 size={14} aria-hidden />
+              )}
+            </button>
+          )}
           {/* Always available so sound can be tweaked mid-session; the modal
               locks the duration fields while a session is running. */}
           <button
@@ -189,7 +237,9 @@ export default function TimerCard({
         role="timer"
         aria-live="off"
         aria-label={`${label} — ${t.clock} remaining`}
-        className="mt-1 mb-3 text-center text-[42px] font-bold leading-none tracking-[-2px] text-white tabular-nums"
+        className={`mt-1 mb-3 text-center font-bold leading-none text-white tabular-nums ${
+          expanded ? "text-[88px] tracking-[-4px]" : "text-[42px] tracking-[-2px]"
+        }`}
       >
         {t.clock}
       </div>

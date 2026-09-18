@@ -343,7 +343,8 @@ export default function TimerSettingsModal({
             <p className="text-[11px] leading-relaxed text-[#8A8A8A]">
               Shortcuts: <kbd className="text-[#888888]">Space</kbd> start/pause ·{" "}
               <kbd className="text-[#888888]">S</kbd> skip break ·{" "}
-              <kbd className="text-[#888888]">E</kbd> end session.
+              <kbd className="text-[#888888]">E</kbd> end session ·{" "}
+              <kbd className="text-[#888888]">F</kbd> focus view.
             </p>
           </section>
 
