@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import AppNavbar from "@/components/AppNavbar";
 import AppSidebar from "@/components/AppSidebar";
+import ShellGrid from "@/components/ShellGrid";
 import MobileTabBar from "@/components/MobileTabBar";
 import PostSessionModal from "@/components/PostSessionModal";
 
@@ -36,13 +37,15 @@ export default function AppShell({
         displayName={displayName}
         dailyGoalMinutes={dailyGoalMinutes}
       />
-      <div className="grid min-h-0 flex-1 grid-cols-1 overflow-y-auto md:grid-cols-[1fr_320px] md:overflow-hidden lg:grid-cols-[1fr_400px]">
-        <main className="md:overflow-y-auto md:border-r-[0.5px] md:border-[#2A2A2A]">
+      {/* Client grid so Focus view can hide <main> and center the sidebar. */}
+      <ShellGrid>
+        {/* Hidden (not unmounted) in Focus view: feed keeps its scroll, no refetch. */}
+        <main className="md:overflow-y-auto md:border-r-[0.5px] md:border-[#2A2A2A] md:group-data-[expanded=true]:hidden">
           {children}
         </main>
         {/* Desktop-only — on phones the timer lives on /timer (Step 24). */}
         <AppSidebar userId={userId} />
-      </div>
+      </ShellGrid>
       {/* Phone-only bottom nav (Step 24). A flex sibling below the scroll area,
           so content can never hide underneath it. */}
       <MobileTabBar username={username} />

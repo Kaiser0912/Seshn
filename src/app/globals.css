@@ -180,3 +180,15 @@ html {
 .scrollbar-slim::-webkit-scrollbar { width: 6px; height: 6px; }
 .scrollbar-slim::-webkit-scrollbar-thumb { border-width: 1px; }
 .scrollbar-slim { scrollbar-width: thin; scrollbar-color: rgba(34, 197, 94, 0.35) transparent; }
+
+/* Focus view entrance (sidebar content when the timer column expands) */
+@keyframes focus-view-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

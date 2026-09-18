@@ -45,14 +45,20 @@ function FriendsSkeleton() {
 // old `order` reflow + the md-gated inner wrapper are gone with it).
 export default function AppSidebar({ userId }: { userId: string }) {
   return (
-    <aside className="scrollbar-slim hidden flex-col gap-3 p-4 md:flex md:overflow-y-auto">
-      <TimerCard userId={userId} />
-      <Suspense fallback={<StreakSkeleton />}>
-        <StreakCard userId={userId} />
-      </Suspense>
-      <Suspense fallback={<FriendsSkeleton />}>
-        <FriendsActivityCard userId={userId} />
-      </Suspense>
+    <aside className="scrollbar-slim hidden flex-col p-4 md:flex md:overflow-y-auto">
+      {/* Focus view (data-expanded on ShellGrid): center + widen the column and
+          put Streak / Friends side by side under the timer. */}
+      <div className="flex flex-col gap-3 group-data-[expanded=true]:mx-auto group-data-[expanded=true]:w-full group-data-[expanded=true]:max-w-[720px] group-data-[expanded=true]:py-6 group-data-[expanded=true]:motion-safe:animate-[focus-view-in_200ms_ease-out]">
+        <TimerCard userId={userId} />
+        <div className="flex flex-col gap-3 group-data-[expanded=true]:grid group-data-[expanded=true]:grid-cols-2 group-data-[expanded=true]:items-start">
+          <Suspense fallback={<StreakSkeleton />}>
+            <StreakCard userId={userId} />
+          </Suspense>
+          <Suspense fallback={<FriendsSkeleton />}>
+            <FriendsActivityCard userId={userId} />
+          </Suspense>
+        </div>
+      </div>
     </aside>
   );
 }
