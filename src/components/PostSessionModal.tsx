@@ -149,6 +149,7 @@ function PostSessionForm({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || submitting) return;
+      e.preventDefault(); // or the same press also exits focus view
       close();
       if (posted) router.refresh();
     };

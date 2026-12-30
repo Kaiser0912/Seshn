@@ -15,9 +15,11 @@ const STORAGE_KEY = "seshn.focusView";
 interface FocusViewState {
   expanded: boolean;
   hydrated: boolean;
+  enteredPath: string | null;
   hydrate: () => void;
   toggle: () => void;
   collapse: () => void;
+  syncPath: (pathname: string) => void;
 }
 
 function save(expanded: boolean): void {
@@ -32,6 +34,7 @@ function save(expanded: boolean): void {
 export const useFocusView = create<FocusViewState>((set, get) => ({
   expanded: false,
   hydrated: false,
+  enteredPath: null,
 
   hydrate() {
     if (get().hydrated) return;
@@ -54,5 +57,13 @@ export const useFocusView = create<FocusViewState>((set, get) => ({
     if (!get().expanded) return;
     save(false);
     set({ expanded: false });
+  },
+
+  syncPath(pathname) {
+    const { enteredPath } = get();
+    if (enteredPath !== null && enteredPath !== pathname) {
+      get().collapse();
+    }
+    set({ enteredPath: pathname });
   },
 }));

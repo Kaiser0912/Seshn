@@ -40,7 +40,7 @@ export default function AppShell({
       {/* Client grid so Focus view can hide <main> and center the sidebar. */}
       <ShellGrid>
         {/* Hidden (not unmounted) in Focus view: feed keeps its scroll, no refetch. */}
-        <main className="md:overflow-y-auto md:border-r-[0.5px] md:border-[#2A2A2A] md:group-data-[expanded=true]:hidden">
+        <main className="md:overflow-y-auto md:border-r-[0.5px] md:border-[#2A2A2A] md:group-data-[expanded=true]/shell:hidden">
           {children}
         </main>
         {/* Desktop-only — on phones the timer lives on /timer (Step 24). */}

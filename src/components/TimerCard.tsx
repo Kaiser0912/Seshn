@@ -176,11 +176,33 @@ export default function TimerCard({
   const idle = t.phase === "idle";
   const onBreak = t.phase === "break";
   const label = phaseLabel(t);
+  // Focus view scales the whole card for its centered stage, not just the
+  // clock; the sidebar keeps the compact mockup sizes. 96px is the display
+  // ceiling; tracking stays within -0.04em so the digits don't touch.
+  const sz = expanded
+    ? {
+        card: "p-6",
+        clock: "mt-4 mb-6 text-[96px] tracking-[-0.03em]",
+        bar: "mb-5 h-1",
+        dots: "mb-6 gap-2",
+        primary: "min-h-[48px] text-[14px]",
+        restart: "min-h-[48px] w-[48px]",
+        secondary: "min-h-[44px] text-[13px]",
+      }
+    : {
+        card: "p-4",
+        clock: "mt-1 mb-3 text-[42px] tracking-[-2px]",
+        bar: "mb-3.5 h-[3px]",
+        dots: "mb-3.5 gap-1.5",
+        primary: "min-h-[42px] text-[13px]",
+        restart: "min-h-[42px] w-[42px]",
+        secondary: "min-h-[38px] text-[12px]",
+      };
 
   return (
     <div
       ref={cardRef}
-      className="rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-4"
+      className={`rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] ${sz.card}`}
     >
       <div className="mb-3.5 flex items-center justify-between">
         <span className="text-[13px] font-medium text-white">Your session</span>
@@ -237,9 +259,7 @@ export default function TimerCard({
         role="timer"
         aria-live="off"
         aria-label={`${label} — ${t.clock} remaining`}
-        className={`mt-1 mb-3 text-center font-bold leading-none text-white tabular-nums ${
-          expanded ? "text-[88px] tracking-[-4px]" : "text-[42px] tracking-[-2px]"
-        }`}
+        className={`text-center font-bold leading-none text-white tabular-nums ${sz.clock}`}
       >
         {t.clock}
       </div>
@@ -249,7 +269,7 @@ export default function TimerCard({
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={percent}
-        className="mb-3.5 h-[3px] overflow-hidden rounded-[2px] bg-[#2A2A2A]"
+        className={`overflow-hidden rounded-[2px] bg-[#2A2A2A] ${sz.bar}`}
       >
         <div
           className="h-full rounded-[2px] bg-[#22C55E] transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
@@ -257,7 +277,7 @@ export default function TimerCard({
         />
       </div>
 
-      <div className="mb-3.5 flex flex-wrap justify-center gap-1.5">
+      <div className={`flex flex-wrap justify-center ${sz.dots}`}>
         {Array.from({ length: goal }).map((_, i) => (
           <motion.span
             key={`${i}-${i < filledDots}`}
@@ -279,7 +299,7 @@ export default function TimerCard({
           type="button"
           onClick={onPrimary}
           aria-keyshortcuts="Space"
-          className="flex min-h-[42px] flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-[#22C55E] text-[13px] font-medium text-[#0A0A0A] transition-opacity hover:opacity-90"
+          className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-[#22C55E] font-medium text-[#0A0A0A] transition-opacity hover:opacity-90 ${sz.primary}`}
         >
           <PrimaryIcon size={15} aria-hidden />
           {primaryLabel}
@@ -290,7 +310,7 @@ export default function TimerCard({
           disabled={idle}
           aria-label="Restart current timer"
           title="Restart the current timer (keeps your session)"
-          className="flex min-h-[42px] w-[42px] cursor-pointer items-center justify-center rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+          className={`flex cursor-pointer items-center justify-center rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40 ${sz.restart}`}
         >
           <RefreshCw size={15} aria-hidden />
         </button>
@@ -307,7 +327,7 @@ export default function TimerCard({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.18 }}
-            className="mt-2 flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[12px] font-medium text-[#888888] transition-colors hover:text-white"
+            className={`mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] font-medium text-[#888888] transition-colors hover:text-white ${sz.secondary}`}
           >
             <SkipForward size={13} aria-hidden />
             Skip break
@@ -327,7 +347,7 @@ export default function TimerCard({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.18 }}
-            className="mt-2 flex min-h-[38px] w-full cursor-pointer items-center justify-center gap-1.5 rounded-[8px] border-[0.5px] border-[#1A4D22] bg-[#0F2A15] text-[12px] font-medium text-[#22C55E] transition-colors hover:bg-[#143d1d]"
+            className={`mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[8px] border-[0.5px] border-[#1A4D22] bg-[#0F2A15] font-medium text-[#22C55E] transition-colors hover:bg-[#143d1d] ${sz.secondary}`}
           >
             <Square size={13} aria-hidden />
             End session
@@ -335,29 +355,48 @@ export default function TimerCard({
         )}
       </AnimatePresence>
 
-      <div className="mt-2.5 rounded-[8px] border-[0.5px] border-[#1A4D22] bg-[#0F2A15] px-3 py-2.5">
-        <p className="mb-1.5 text-[10px] uppercase tracking-[0.06em] text-[#22C55E]">
-          This session
-        </p>
-        <div className="flex gap-4">
+      {expanded ? (
+        // Focus view: a divider row instead of a card nested inside the card,
+        // with neutral labels that clear 4.5:1 on #141414.
+        <div className="mt-6 flex justify-center gap-12 border-t-[0.5px] border-[#2A2A2A] pt-5 text-center">
           <div>
-            <div className="text-[18px] font-semibold text-[#22C55E] tabular-nums">
+            <div className="text-[22px] font-semibold text-[#22C55E] tabular-nums">
               {t.pomodorosCompleted}
             </div>
-            <div className="text-[10px] uppercase tracking-[0.05em] text-[#3E7D4E]">
-              Pomodoros
-            </div>
+            <div className="mt-0.5 text-[11px] text-[#8A8A8A]">Pomodoros</div>
           </div>
           <div>
-            <div className="text-[18px] font-semibold text-[#22C55E] tabular-nums">
+            <div className="text-[22px] font-semibold text-[#22C55E] tabular-nums">
               {t.focusMinutes} min
             </div>
-            <div className="text-[10px] uppercase tracking-[0.05em] text-[#3E7D4E]">
-              Focus time
+            <div className="mt-0.5 text-[11px] text-[#8A8A8A]">Focus time</div>
+          </div>
+        </div>
+      ) : (
+        <div className="mt-2.5 rounded-[8px] border-[0.5px] border-[#1A4D22] bg-[#0F2A15] px-3 py-2.5">
+          <p className="mb-1.5 text-[10px] uppercase tracking-[0.06em] text-[#22C55E]">
+            This session
+          </p>
+          <div className="flex gap-4">
+            <div>
+              <div className="text-[18px] font-semibold text-[#22C55E] tabular-nums">
+                {t.pomodorosCompleted}
+              </div>
+              <div className="text-[10px] uppercase tracking-[0.05em] text-[#3E7D4E]">
+                Pomodoros
+              </div>
+            </div>
+            <div>
+              <div className="text-[18px] font-semibold text-[#22C55E] tabular-nums">
+                {t.focusMinutes} min
+              </div>
+              <div className="text-[10px] uppercase tracking-[0.05em] text-[#3E7D4E]">
+                Focus time
+              </div>
             </div>
           </div>
         </div>
-      </div>
+      )}
     </div>
   );
 }
