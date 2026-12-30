@@ -11,13 +11,13 @@ import SessionCardSkeleton from "@/components/SessionCardSkeleton";
 const HEATMAP_WEEKS = 53; // ~12 months, like the live "Current" range
 export function ProfileHeatmapSkeleton() {
   return (
-    <section className="mt-6 animate-pulse rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5">
+    <section className="mt-6 animate-pulse rounded-[12px] border-[0.5px] border-border bg-card p-5">
       {/* Header: title + stats + range button */}
       <div className="mb-4 flex items-center justify-between gap-4">
-        <div className="h-3 w-24 rounded bg-[#1C1C1C]" />
+        <div className="h-3 w-24 rounded bg-well" />
         <div className="flex items-center gap-4">
-          <div className="hidden h-2.5 w-32 rounded bg-[#1C1C1C] sm:block" />
-          <div className="h-7 w-20 rounded-full bg-[#1C1C1C]" />
+          <div className="hidden h-2.5 w-32 rounded bg-well sm:block" />
+          <div className="h-7 w-20 rounded-full bg-well" />
         </div>
       </div>
 
@@ -35,7 +35,7 @@ export function ProfileHeatmapSkeleton() {
             {Array.from({ length: 7 }).map((_, row) => (
               <span
                 key={row}
-                className="block aspect-square w-full rounded-[2px] bg-[#1C1C1C]"
+                className="block aspect-square w-full rounded-[2px] bg-well"
               />
             ))}
           </div>
@@ -45,7 +45,7 @@ export function ProfileHeatmapSkeleton() {
       {/* Legend */}
       <div className="mt-3 flex items-center justify-end gap-1.5">
         {Array.from({ length: 5 }).map((_, i) => (
-          <span key={i} className="h-[10px] w-[10px] rounded-[2px] bg-[#1C1C1C]" />
+          <span key={i} className="h-[10px] w-[10px] rounded-[2px] bg-well" />
         ))}
       </div>
     </section>
@@ -56,7 +56,7 @@ export function ProfileHeatmapSkeleton() {
 export function ProfileSessionsSkeleton() {
   return (
     <div className="mt-6 flex flex-col gap-3">
-      <div className="h-2.5 w-20 animate-pulse rounded bg-[#1C1C1C]" />
+      <div className="h-2.5 w-20 animate-pulse rounded bg-well" />
       <SessionCardSkeleton />
       <SessionCardSkeleton />
     </div>

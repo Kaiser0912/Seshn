@@ -1,12 +1,15 @@
 // Timer favicon dot (Step 15). While a session runs the tab icon becomes a
-// solid status dot (green = running, gray = paused) so the timer stays
+// solid status dot (mode colour = running, gray = paused) so the timer stays
 // glanceable from another tab. Next.js emits the real icon links
-// from src/app/favicon.ico + icon.svg — we detach them while overriding and
-// re-attach on reset, so going idle restores the branded icon exactly.
+// from src/app/favicon.ico + icon.svg. React owns those elements and removes
+// them itself on navigation, so they must stay in <head>: detaching them made
+// React crash (removeChild of null) and hard-reload the page mid-session. We
+// switch them off by changing `rel`, and put it back on reset.
 
 const LINK_ID = "seshn-timer-favicon";
 
-let originalLinks: HTMLLinkElement[] | null = null;
+const OFF_REL = "seshn-icon-off";
+
 let currentColor: string | null = null;
 
 function drawDot(color: string): string {
@@ -22,18 +25,27 @@ function drawDot(color: string): string {
   return canvas.toDataURL("image/png");
 }
 
+// Runs on every call, not just the first: navigation can add fresh icon links.
+function muteOriginalIcons(): void {
+  // "rel~=" also catches "shortcut icon"
+  document
+    .querySelectorAll<HTMLLinkElement>(`link[rel~='icon']:not(#${LINK_ID})`)
+    .forEach((link) => {
+      link.dataset.seshnRel = link.rel;
+      link.rel = OFF_REL;
+    });
+}
+
 export function setFaviconDot(color: string): void {
-  if (typeof document === "undefined" || color === currentColor) return;
+  if (typeof document === "undefined") return;
+  if (color === currentColor) {
+    muteOriginalIcons();
+    return;
+  }
   const href = drawDot(color);
   if (!href) return; // canvas unavailable — keep the real favicon
 
-  // Stash + detach the real icon links once ("rel~=" also catches "shortcut icon").
-  if (originalLinks === null) {
-    originalLinks = Array.from(
-      document.querySelectorAll<HTMLLinkElement>("link[rel~='icon']"),
-    );
-    for (const link of originalLinks) link.remove();
-  }
+  muteOriginalIcons();
 
   let link = document.getElementById(LINK_ID) as HTMLLinkElement | null;
   if (!link) {
@@ -50,9 +62,11 @@ export function setFaviconDot(color: string): void {
 export function resetFavicon(): void {
   if (typeof document === "undefined" || currentColor === null) return;
   document.getElementById(LINK_ID)?.remove();
-  if (originalLinks) {
-    for (const link of originalLinks) document.head.appendChild(link);
-  }
-  originalLinks = null;
+  document
+    .querySelectorAll<HTMLLinkElement>(`link[rel='${OFF_REL}']`)
+    .forEach((link) => {
+      link.rel = link.dataset.seshnRel ?? "icon";
+      delete link.dataset.seshnRel;
+    });
   currentColor = null;
 }

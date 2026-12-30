@@ -208,7 +208,7 @@ export default function SessionList({
 
   const header = title ? (
     <div className="mb-3 mt-6 flex items-center justify-between gap-3">
-      <h2 className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.2em] text-[#8A8A8A]">
+      <h2 className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.2em] text-muted">
         {title}
       </h2>
       {showVisibilityFilter && (
@@ -218,20 +218,20 @@ export default function SessionList({
             onClick={() => setMenuOpen((o) => !o)}
             aria-haspopup="listbox"
             aria-expanded={menuOpen}
-            className="flex h-7 cursor-pointer items-center gap-1.5 rounded-full border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] pl-3 pr-2 text-[12px] font-medium text-white transition-colors hover:bg-[#252525] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60"
+            className="flex h-7 cursor-pointer items-center gap-1.5 rounded-full border-[0.5px] border-border bg-well pl-3 pr-2 text-[12px] font-medium text-foreground transition-colors hover:bg-well-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           >
             {FILTERS.find((f) => f.value === visibility)?.label}
             <ChevronDown
               size={13}
               aria-hidden
-              className={`text-[#888888] transition-transform ${menuOpen ? "rotate-180" : ""}`}
+              className={`text-muted transition-transform ${menuOpen ? "rotate-180" : ""}`}
             />
           </button>
 
           {menuOpen && (
             <div
               role="listbox"
-              className="absolute right-0 top-9 z-30 flex w-36 flex-col overflow-hidden rounded-[10px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] py-1 shadow-lg shadow-black/40"
+              className="absolute right-0 top-9 z-30 flex w-36 flex-col overflow-hidden rounded-[10px] border-[0.5px] border-border bg-well py-1 shadow-lg shadow-black/40"
             >
               {FILTERS.map((f) => {
                 const selected = f.value === visibility;
@@ -242,11 +242,11 @@ export default function SessionList({
                     role="option"
                     aria-selected={selected}
                     onClick={() => selectVisibility(f.value)}
-                    className={`flex cursor-pointer items-center justify-between gap-2 px-3 py-1.5 text-left text-[12px] transition-colors hover:bg-[#252525] focus-visible:bg-[#252525] focus-visible:outline-none ${selected ? "font-semibold text-white" : "text-[#888888]"}`}
+                    className={`flex cursor-pointer items-center justify-between gap-2 px-3 py-1.5 text-left text-[12px] transition-colors hover:bg-well-strong focus-visible:bg-well-strong focus-visible:outline-none ${selected ? "font-semibold text-foreground" : "text-muted"}`}
                   >
                     {f.label}
                     {selected && (
-                      <Check size={13} className="text-[#22C55E]" aria-hidden />
+                      <Check size={13} className="text-accent" aria-hidden />
                     )}
                   </button>
                 );
@@ -263,14 +263,14 @@ export default function SessionList({
     return (
       <>
         {header}
-        <div className="flex flex-col items-center justify-center rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] px-6 py-16 text-center">
-          <p className="text-[13px] font-medium text-white">
+        <div className="flex flex-col items-center justify-center rounded-[12px] border-[0.5px] border-border bg-card px-6 py-16 text-center">
+          <p className="text-[13px] font-medium text-foreground">
             {visibility === "all"
               ? "No sessions yet"
               : `No ${visibility} sessions`}
           </p>
           {visibility === "all" && (
-            <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-[#888888]">
+            <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-muted">
               Posted focus sessions show up here.
             </p>
           )}
@@ -315,7 +315,7 @@ export default function SessionList({
             disabled={loadingMore}
             aria-busy={loadingMore}
             aria-label={loadingMore ? "Loading more sessions" : "Load more sessions"}
-            className="flex h-9 cursor-pointer items-center gap-2 rounded-full border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-5 text-[12px] font-medium text-[#888888] transition-colors hover:bg-[#252525] hover:text-white disabled:cursor-default disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60"
+            className="flex h-9 cursor-pointer items-center gap-2 rounded-full border-[0.5px] border-border bg-well px-5 text-[12px] font-medium text-muted transition-colors hover:bg-well-strong hover:text-foreground disabled:cursor-default disabled:opacity-60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           >
             <Loader2
               size={13}

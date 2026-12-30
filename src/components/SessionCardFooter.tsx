@@ -29,7 +29,7 @@ export default function SessionCardFooter({
 
   return (
     <>
-      <footer className="flex items-center gap-3 border-t-[0.5px] border-[#1C1C1C] pt-2.5">
+      <footer className="flex items-center gap-3 border-t-[0.5px] border-border pt-2.5">
         <LikeButton
           sessionId={session.id}
           viewerId={viewerId}
@@ -41,8 +41,8 @@ export default function SessionCardFooter({
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-label={open ? "Hide comments" : "Show comments"}
-          className={`-m-1 flex cursor-pointer items-center gap-[5px] rounded-md p-1 text-[12px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#22C55E] max-md:-my-[11px] max-md:py-[11px] ${
-            open ? "text-[#888888]" : "text-[#8A8A8A] hover:text-white"
+          className={`-m-1 flex cursor-pointer items-center gap-[5px] rounded-md p-1 text-[12px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent max-md:-my-[11px] max-md:py-[11px] ${
+            open ? "text-muted" : "text-muted hover:text-foreground"
           }`}
         >
           <MessageCircle size={14} aria-hidden />

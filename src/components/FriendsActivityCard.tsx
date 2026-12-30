@@ -16,13 +16,13 @@ export default async function FriendsActivityCard({
   const friends = await getFriendsActivity(userId);
 
   return (
-    <div className="rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-4">
-      <p className="text-[12px] font-medium uppercase tracking-[0.05em] text-[#888888]">
+    <div className="rounded-[12px] border-[0.5px] border-border bg-card p-4">
+      <p className="text-[12px] font-medium uppercase tracking-[0.05em] text-muted">
         Friends activity
       </p>
 
       {friends.length === 0 ? (
-        <p className="mt-2 text-[12px] leading-relaxed text-[#8A8A8A]">
+        <p className="mt-2 text-[12px] leading-relaxed text-muted">
           Follow friends to see who&apos;s focusing right now and how long they&apos;ve
           put in today.
         </p>
@@ -38,7 +38,7 @@ export default async function FriendsActivityCard({
               <Link
                 key={profile.id}
                 href={`/${profile.username}`}
-                className="-mx-1 flex items-center gap-2 rounded-[8px] px-1 py-1 transition-colors hover:bg-[#1C1C1C]"
+                className="-mx-1 flex items-center gap-2 rounded-[8px] px-1 py-1 transition-colors hover:bg-well"
               >
                 <span
                   aria-hidden
@@ -48,21 +48,21 @@ export default async function FriendsActivityCard({
                   {initials(profile.display_name)}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <div className="truncate text-[12px] font-medium text-white">
+                  <div className="truncate text-[12px] font-medium text-foreground">
                     {profile.display_name}
                   </div>
-                  <div className="truncate text-[11px] text-[#8A8A8A]">
+                  <div className="truncate text-[11px] text-muted">
                     {postedToday
                       ? `${formatFocusTime(minutesToday)} today`
                       : "No session yet"}
                   </div>
                 </div>
                 {postedToday ? (
-                  <span className="flex-shrink-0 rounded-[20px] border-[0.5px] border-[#1A4D22] bg-[#0F2A15] px-[7px] py-0.5 text-[10px] text-[#22C55E]">
+                  <span className="flex-shrink-0 rounded-[20px] border-[0.5px] border-accent-line bg-accent-soft px-[7px] py-0.5 text-[10px] text-accent">
                     Done
                   </span>
                 ) : (
-                  <span className="flex-shrink-0 rounded-[20px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-[7px] py-0.5 text-[10px] text-[#8A8A8A]">
+                  <span className="flex-shrink-0 rounded-[20px] border-[0.5px] border-border bg-well px-[7px] py-0.5 text-[10px] text-muted">
                     Idle
                   </span>
                 )}

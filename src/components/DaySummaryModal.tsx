@@ -102,20 +102,20 @@ export default function DaySummaryModal({
         aria-modal="true"
         aria-labelledby="day-summary-title"
         onClick={(e) => e.stopPropagation()}
-        className="flex w-full max-w-[440px] flex-col gap-4 rounded-t-[16px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5 sm:rounded-[16px]"
+        className="flex w-full max-w-[440px] flex-col gap-4 rounded-t-[16px] border-[0.5px] border-border bg-card p-5 sm:rounded-[16px]"
       >
         <div className="flex items-start justify-between">
           <div>
             <h2
               id="day-summary-title"
-              className="text-[15px] font-semibold text-white"
+              className="text-[15px] font-semibold text-foreground"
             >
               {prettyDay(date)}
             </h2>
             {loading ? (
-              <span className="mt-2 block h-3 w-20 animate-pulse rounded bg-[#1F1F1F]" />
+              <span className="mt-2 block h-3 w-20 animate-pulse rounded bg-well" />
             ) : (
-              <p className="mt-0.5 text-[12px] text-[#888888]">
+              <p className="mt-0.5 text-[12px] text-muted">
                 {summary
                   ? `${summary.sessionCount} session${
                       summary.sessionCount === 1 ? "" : "s"
@@ -128,7 +128,7 @@ export default function DaySummaryModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground"
           >
             <X size={15} aria-hidden />
           </button>
@@ -140,10 +140,10 @@ export default function DaySummaryModal({
           <>
             {/* Headline total */}
             <div className="flex flex-col">
-              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-[#22C55E]">
+              <span className="text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
                 Focus
               </span>
-              <span className="mt-1 text-[34px] font-semibold leading-none text-white tabular-nums">
+              <span className="mt-1 text-[34px] font-semibold leading-none text-foreground tabular-nums">
                 {formatFocusLong(summary.focusMinutes)}
               </span>
             </div>
@@ -151,18 +151,18 @@ export default function DaySummaryModal({
             {/* Stats */}
             <div className="flex gap-6">
               <div className="flex flex-col">
-                <span className="text-[18px] font-semibold leading-none text-white tabular-nums">
+                <span className="text-[18px] font-semibold leading-none text-foreground tabular-nums">
                   {summary.sessionCount}
                 </span>
-                <span className="mt-1.5 text-[10px] uppercase tracking-[0.06em] text-[#8A8A8A]">
+                <span className="mt-1.5 text-[10px] uppercase tracking-[0.06em] text-muted">
                   Sessions
                 </span>
               </div>
               <div className="flex flex-col">
-                <span className="text-[18px] font-semibold leading-none text-white tabular-nums">
+                <span className="text-[18px] font-semibold leading-none text-foreground tabular-nums">
                   {summary.pomodoros}
                 </span>
-                <span className="mt-1.5 text-[10px] uppercase tracking-[0.06em] text-[#8A8A8A]">
+                <span className="mt-1.5 text-[10px] uppercase tracking-[0.06em] text-muted">
                   Pomodoros
                 </span>
               </div>
@@ -174,7 +174,7 @@ export default function DaySummaryModal({
                 {topSubjects.map((subject) => (
                   <span
                     key={subject}
-                    className="rounded-full border-[0.5px] border-[#1A4D22] bg-[#0F2A15] px-2.5 py-1 text-[11px] text-[#22C55E]"
+                    className="rounded-full border-[0.5px] border-accent-line bg-accent-soft px-2.5 py-1 text-[11px] text-accent"
                   >
                     {subject}
                   </span>
@@ -186,7 +186,7 @@ export default function DaySummaryModal({
               type="button"
               onClick={handleShare}
               disabled={sharing || summary.focusMinutes === 0}
-              className="mt-1 flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#22C55E] text-[13px] font-medium text-[#0A0A0A] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-1 flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-accent text-[13px] font-medium text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {sharing ? (
                 <Loader2 size={15} className="animate-spin" aria-hidden />
@@ -196,19 +196,19 @@ export default function DaySummaryModal({
               {sharing ? "Creating…" : "Share this day"}
             </button>
             {shareNote && (
-              <p className="text-center text-[12px] text-[#22C55E]">
+              <p className="text-center text-[12px] text-accent">
                 {shareNote}
               </p>
             )}
           </>
         ) : (
-          <p className="py-6 text-center text-[13px] text-[#888888]">
+          <p className="py-6 text-center text-[13px] text-muted">
             {error || "Nothing logged this day."}
           </p>
         )}
 
         {error && summary && (
-          <p role="alert" className="-mt-2 text-center text-[12px] text-red-400">
+          <p role="alert" className="-mt-2 text-center text-[12px] text-danger">
             {error}
           </p>
         )}
@@ -225,27 +225,27 @@ function DaySummarySkeleton() {
     <div className="flex animate-pulse flex-col gap-4" aria-hidden>
       {/* Headline total */}
       <div className="flex flex-col gap-2">
-        <div className="h-2.5 w-12 rounded bg-[#1F1F1F]" />
-        <div className="h-8 w-44 rounded bg-[#1F1F1F]" />
+        <div className="h-2.5 w-12 rounded bg-well" />
+        <div className="h-8 w-44 rounded bg-well" />
       </div>
       {/* Stats */}
       <div className="flex gap-6">
         <div className="flex flex-col gap-1.5">
-          <div className="h-4 w-7 rounded bg-[#1F1F1F]" />
-          <div className="h-2 w-14 rounded bg-[#1F1F1F]" />
+          <div className="h-4 w-7 rounded bg-well" />
+          <div className="h-2 w-14 rounded bg-well" />
         </div>
         <div className="flex flex-col gap-1.5">
-          <div className="h-4 w-7 rounded bg-[#1F1F1F]" />
-          <div className="h-2 w-16 rounded bg-[#1F1F1F]" />
+          <div className="h-4 w-7 rounded bg-well" />
+          <div className="h-2 w-16 rounded bg-well" />
         </div>
       </div>
       {/* Subject chips */}
       <div className="flex gap-1.5">
-        <div className="h-6 w-20 rounded-full bg-[#1F1F1F]" />
-        <div className="h-6 w-28 rounded-full bg-[#1F1F1F]" />
+        <div className="h-6 w-20 rounded-full bg-well" />
+        <div className="h-6 w-28 rounded-full bg-well" />
       </div>
       {/* Share button */}
-      <div className="mt-1 h-[42px] w-full rounded-[8px] bg-[#1F1F1F]" />
+      <div className="mt-1 h-[42px] w-full rounded-[8px] bg-well" />
     </div>
   );
 }

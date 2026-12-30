@@ -1,6 +1,13 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  DM_Sans,
+  JetBrains_Mono,
+  Syne,
+} from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { PALETTE_SCRIPT, paletteCss } from "@/lib/palettes";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const syne = Syne({
@@ -13,6 +20,13 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+// App headings, the timer clock and its main button.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  weight: ["500", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -89,8 +103,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
-  colorScheme: "dark",
+  // The navbar surface per theme. THEME_SCRIPT overrides these when the user has
+  // picked a theme; `color-scheme` itself lives in globals.css.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#201D22" },
+  ],
 };
 
 export default function RootLayout({
@@ -99,9 +117,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // suppressHydrationWarning: the script below sets data-theme and data-palette before React loads.
     <html
       lang="en"
-      className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      suppressHydrationWarning
+      className={`${syne.variable} ${dmSans.variable} ${bricolage.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       {/* suppressHydrationWarning: browser extensions (Grammarly, etc.) inject
           data-* attributes onto <body> before React hydrates, which the server
@@ -109,8 +129,12 @@ export default function RootLayout({
           not its children. */}
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-[#0A0A0A] text-white"
+        className="min-h-full flex flex-col bg-background text-foreground"
       >
+        <style dangerouslySetInnerHTML={{ __html: paletteCss() }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + PALETTE_SCRIPT }}
+        />
         {children}
         <Analytics />
       </body>

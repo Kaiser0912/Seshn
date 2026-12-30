@@ -47,16 +47,16 @@ export default function InstallAppMenuItem({
         type="button"
         role="menuitem"
         onClick={onClick}
-        className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#888888] transition-colors hover:bg-[#1C1C1C] hover:text-white"
+        className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[13px] text-muted transition-colors hover:bg-well hover:text-foreground"
       >
         <Download size={15} aria-hidden />
         Install app
       </button>
       {showIosHelp && (
-        <p className="px-3 pb-2 text-[11px] leading-relaxed text-[#8A8A8A]">
-          Open the <span className="text-[#888888]">Share</span> menu in Safari
+        <p className="px-3 pb-2 text-[11px] leading-relaxed text-muted">
+          Open the <span className="text-muted">Share</span> menu in Safari
           and tap{" "}
-          <span className="text-[#888888]">&ldquo;Add to Home Screen&rdquo;</span>.
+          <span className="text-muted">&ldquo;Add to Home Screen&rdquo;</span>.
         </p>
       )}
     </>

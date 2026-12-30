@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
 import TimerCard from "@/components/TimerCard";
+import TimerSky from "@/components/TimerSky";
 import StreakCard from "@/components/StreakCard";
 import FriendsActivityCard from "@/components/FriendsActivityCard";
 import InstallHint from "@/components/InstallHint";
@@ -22,16 +23,18 @@ export default async function TimerPage() {
   if (!user) redirect("/login");
 
   return (
-    <div className="mx-auto flex max-w-2xl flex-col gap-3 p-4">
-      <MobileOnlyRedirect to="/feed" />
-      {/* effects={false}: the CSS-hidden sidebar TimerCard is still mounted and
-          owns the global side effects (sounds, title, shortcuts) — a second
-          owner would double-fire them. */}
-      <TimerCard userId={user.id} effects={false} />
-      <StreakCard userId={user.id} />
-      <FriendsActivityCard userId={user.id} />
-      {/* One-time "add to home screen" nudge — never again after dismiss. */}
-      <InstallHint />
-    </div>
+    <TimerSky>
+      <div className="mx-auto flex max-w-2xl flex-col gap-3 p-4">
+        <MobileOnlyRedirect to="/feed" />
+        {/* effects={false}: the CSS-hidden sidebar TimerCard is still mounted and
+            owns the global side effects (sounds, title, shortcuts) — a second
+            owner would double-fire them. */}
+        <TimerCard userId={user.id} effects={false} />
+        <StreakCard userId={user.id} />
+        <FriendsActivityCard userId={user.id} />
+        {/* One-time "add to home screen" nudge — never again after dismiss. */}
+        <InstallHint />
+      </div>
+    </TimerSky>
   );
 }

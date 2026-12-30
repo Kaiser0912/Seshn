@@ -59,8 +59,8 @@ export default function LikeButton({
       transition={{ type: "spring", stiffness: 500, damping: 20 }}
       aria-pressed={liked}
       aria-label={liked ? "Unlike this session" : "Like this session"}
-      className={`-m-1 flex cursor-pointer items-center gap-[5px] rounded-md p-1 text-[12px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#22C55E] disabled:cursor-default max-md:-my-[11px] max-md:py-[11px] ${
-        liked ? "text-[#22C55E]" : "text-[#8A8A8A] hover:text-white"
+      className={`-m-1 flex cursor-pointer items-center gap-[5px] rounded-md p-1 text-[12px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent disabled:cursor-default max-md:-my-[11px] max-md:py-[11px] ${
+        liked ? "text-accent" : "text-muted hover:text-foreground"
       }`}
     >
       <motion.span
@@ -72,7 +72,7 @@ export default function LikeButton({
         <Flame
           size={14}
           aria-hidden
-          className={liked ? "fill-[#22C55E]" : ""}
+          className={liked ? "fill-accent" : ""}
         />
       </motion.span>
       <span className="tabular-nums">{count}</span>

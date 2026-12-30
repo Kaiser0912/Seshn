@@ -41,24 +41,24 @@ export default function InviteFriendCard({
   }
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] px-6 py-12 text-center">
+    <div className="flex flex-col items-center justify-center rounded-[12px] border-[0.5px] border-border bg-card px-6 py-12 text-center">
       <span
         aria-hidden
-        className="mb-4 flex h-11 w-11 items-center justify-center rounded-full border-[0.5px] border-[#1A4D22] bg-[#0F2A15] text-[#22C55E]"
+        className="mb-4 flex h-11 w-11 items-center justify-center rounded-full border-[0.5px] border-accent-line bg-accent-soft text-accent"
       >
         <UserPlus size={20} />
       </span>
-      <p className="text-[13px] font-medium text-white">
+      <p className="text-[13px] font-medium text-foreground">
         {hasSessions ? "Your feed is just you for now" : "Your feed lives here"}
       </p>
-      <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-[#888888]">
+      <p className="mt-1 max-w-xs text-[12px] leading-relaxed text-muted">
         Sessions from people you follow show up here. Share your profile so
         friends can find you and follow back.
       </p>
       <button
         type="button"
         onClick={share}
-        className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-[8px] bg-[#22C55E] px-4 py-2.5 text-[13px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C55E]"
+        className="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-[8px] bg-accent px-4 py-2.5 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         {copied ? (
           <>

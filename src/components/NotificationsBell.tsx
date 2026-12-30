@@ -56,7 +56,10 @@ export default function NotificationsBell({
       if (ref.current && !ref.current.contains(e.target as Node)) setOpen(false);
     }
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setOpen(false);
+      }
     }
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -91,13 +94,13 @@ export default function NotificationsBell({
         }
         aria-haspopup="menu"
         aria-expanded={open}
-        className="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C55E]"
+        className="relative flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
       >
         <Bell size={15} aria-hidden />
         {unread > 0 && (
           <span
             aria-hidden
-            className="absolute right-[6px] top-[6px] h-2 w-2 rounded-full bg-[#22C55E] ring-2 ring-[#111111]"
+            className="absolute right-[6px] top-[6px] h-2 w-2 rounded-full bg-accent ring-2 ring-card"
           />
         )}
       </button>

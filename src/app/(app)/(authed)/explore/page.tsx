@@ -43,12 +43,12 @@ export default async function ExplorePage({
       <FeedTabs active="explore" />
       <ExploreSearch initialQuery={q} />
 
-      <p className="mt-1 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.2em] text-[#8A8A8A]">
+      <p className="mt-1 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.2em] text-muted">
         {searching ? `Results · ${people.length}` : "People"}
       </p>
 
       {people.length === 0 ? (
-        <div className="rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] px-6 py-10 text-center text-[12px] leading-relaxed text-[#888888]">
+        <div className="rounded-[12px] border-[0.5px] border-border bg-card px-6 py-10 text-center text-[12px] leading-relaxed text-muted">
           {searching
             ? `No one matches “${q}”. Try a different name or @username.`
             : "No one else is here yet — invite a friend to get started."}

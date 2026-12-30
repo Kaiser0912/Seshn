@@ -27,10 +27,10 @@ import { avatarColor, formatFocusTime, initials, isStreakAlive } from "@/lib/for
 function Stat({ value, label }: { value: React.ReactNode; label: string }) {
   return (
     <div className="flex flex-col">
-      <span className="text-[18px] font-semibold leading-none text-white tabular-nums">
+      <span className="text-[18px] font-semibold leading-none text-foreground tabular-nums">
         {value}
       </span>
-      <span className="mt-1.5 text-[10px] uppercase tracking-[0.06em] text-[#8A8A8A]">
+      <span className="mt-1.5 text-[10px] uppercase tracking-[0.06em] text-muted">
         {label}
       </span>
     </div>
@@ -85,7 +85,7 @@ export default async function ProfileContent({
     ) : !viewer ? (
       <Link
         href="/login"
-        className="flex-shrink-0 rounded-[20px] bg-[#22C55E] px-4 py-1.5 text-[13px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055]"
+        className="flex-shrink-0 rounded-[20px] bg-accent px-4 py-1.5 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-strong"
       >
         Follow
       </Link>
@@ -98,7 +98,7 @@ export default async function ProfileContent({
   return (
     <div className="mx-auto max-w-2xl px-4 py-6">
       {/* Profile header */}
-      <section className="rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5">
+      <section className="rounded-[12px] border-[0.5px] border-border bg-card p-5">
         <div className="flex items-start gap-4">
           <span
             aria-hidden
@@ -108,14 +108,14 @@ export default async function ProfileContent({
             {initials(profile.display_name)}
           </span>
           <div className="min-w-0 flex-1">
-            <h1 className="truncate text-xl font-semibold text-white">
+            <h1 className="truncate text-xl font-semibold text-foreground">
               {profile.display_name}
             </h1>
-            <p className="truncate text-[13px] text-[#8A8A8A]">
+            <p className="truncate text-[13px] text-muted">
               @{profile.username}
             </p>
             {profile.bio && (
-              <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-[#888888]">
+              <p className="mt-2 whitespace-pre-wrap text-[13px] leading-relaxed text-muted">
                 {profile.bio}
               </p>
             )}
@@ -127,7 +127,7 @@ export default async function ProfileContent({
           <Stat
             value={
               <span className="flex items-center gap-1">
-                <Flame size={16} className="text-[#22C55E]" aria-hidden />
+                <Flame size={16} className="text-accent" aria-hidden />
                 {streakDisplay}
               </span>
             }

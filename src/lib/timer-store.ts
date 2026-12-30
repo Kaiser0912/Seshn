@@ -24,6 +24,8 @@
 
 import { useEffect } from "react";
 import { create } from "zustand";
+import type { SkyMode } from "@/lib/sky";
+import { isLongBreak, switchMode, totalFocusMs } from "@/lib/timer-mode";
 
 export type TimerPhase = "idle" | "focus" | "break";
 
@@ -72,13 +74,15 @@ export interface FlowConfig {
 // throttling while staying far below any real sleep gap.
 const AUTO_START_GRACE_MS = 2 * 60 * 1000;
 
-interface PersistedState {
+export interface PersistedState {
   phase: TimerPhase;
   phaseStartedAt: number | null; // epoch ms the running phase's clock began
   pausedAt: number | null; // epoch ms when paused; null while running
   accumulatedPauseMs: number; // total paused time within the current phase
   pomodorosCompleted: number; // filled dots this session
   sessionStartedAt: number | null; // first focus start of the session
+  breakKind: "short" | "long" | null; // break the user picked; null = by interval
+  bankedFocusMs: number; // focus from blocks left early
   focusMs: number; // chosen focus length
   shortBreakMs: number; // chosen short break length
   longBreakMs: number; // chosen long break length
@@ -98,6 +102,8 @@ const INITIAL: PersistedState = {
   accumulatedPauseMs: 0,
   pomodorosCompleted: 0,
   sessionStartedAt: null,
+  breakKind: null,
+  bankedFocusMs: 0,
   focusMs: DEFAULT_FOCUS_MS,
   shortBreakMs: DEFAULT_SHORT_BREAK_MS,
   longBreakMs: DEFAULT_LONG_BREAK_MS,
@@ -120,26 +126,13 @@ interface TimerState extends PersistedState {
   resume: () => void;
   restart: () => void;
   skipBreak: () => void;
+  selectMode: (mode: SkyMode) => void;
   reset: () => void;
   setConfig: (config: TimerConfig) => void;
   setSound: (sound: Partial<SoundConfig>) => void;
   setFlow: (flow: Partial<FlowConfig>) => void;
   hydrate: () => void;
   tick: () => void;
-}
-
-// A break is the *long* one when the pomodoro that just finished completed a full
-// interval. `pomodorosCompleted` is incremented exactly when we enter the break,
-// so `% longBreakInterval === 0` (and > 0) deterministically marks the long break
-// — no extra stored flag needed, which keeps it correct across refresh / sleep.
-function isLongBreakState(
-  s: Pick<PersistedState, "phase" | "pomodorosCompleted" | "longBreakInterval">,
-): boolean {
-  return (
-    s.phase === "break" &&
-    s.pomodorosCompleted > 0 &&
-    s.pomodorosCompleted % s.longBreakInterval === 0
-  );
 }
 
 function phaseDurationMs(
@@ -151,10 +144,11 @@ function phaseDurationMs(
     | "longBreakMs"
     | "pomodorosCompleted"
     | "longBreakInterval"
+    | "breakKind"
   >,
 ): number {
   if (s.phase !== "break") return s.focusMs;
-  return isLongBreakState(s) ? s.longBreakMs : s.shortBreakMs;
+  return isLongBreak(s) ? s.longBreakMs : s.shortBreakMs;
 }
 
 function isRunning(s: Pick<PersistedState, "phase" | "pausedAt">): boolean {
@@ -169,6 +163,8 @@ function persistedOf(s: PersistedState): PersistedState {
     accumulatedPauseMs: s.accumulatedPauseMs,
     pomodorosCompleted: s.pomodorosCompleted,
     sessionStartedAt: s.sessionStartedAt,
+    breakKind: s.breakKind,
+    bankedFocusMs: s.bankedFocusMs,
     focusMs: s.focusMs,
     shortBreakMs: s.shortBreakMs,
     longBreakMs: s.longBreakMs,
@@ -218,14 +214,22 @@ function advanceIfElapsed(s: PersistedState): PersistedState {
       pausedAt: s.autoStartBreaks && live ? null : completedAt,
       accumulatedPauseMs: 0,
       pomodorosCompleted: s.pomodorosCompleted + 1,
+      breakKind: null, // earned, so the interval decides
     };
+  }
+  const autoStart = s.autoStartFocus && live;
+  if (s.sessionStartedAt == null && !autoStart) {
+    // A break picked before any focus: there's no session to come back to.
+    return switchMode(s, "focus", completedAt);
   }
   return {
     ...s,
     phase: "focus",
     phaseStartedAt: completedAt,
-    pausedAt: s.autoStartFocus && live ? null : completedAt,
+    pausedAt: autoStart ? null : completedAt,
     accumulatedPauseMs: 0,
+    sessionStartedAt: s.sessionStartedAt ?? completedAt,
+    breakKind: null,
   };
 }
 
@@ -281,6 +285,8 @@ export const useTimerStore = create<TimerState>((set, get) => ({
       pausedAt: null,
       accumulatedPauseMs: 0,
       pomodorosCompleted: 0,
+      bankedFocusMs: 0,
+      breakKind: null,
       sessionStartedAt: t,
     };
     persist(next);
@@ -343,7 +349,19 @@ export const useTimerStore = create<TimerState>((set, get) => ({
       phaseStartedAt: t,
       pausedAt: null,
       accumulatedPauseMs: 0,
+      sessionStartedAt: s.sessionStartedAt ?? t,
+      breakKind: null,
     };
+    persist(next);
+    set({ ...next, now: t });
+    ensureTicking();
+  },
+
+  selectMode(mode) {
+    const s = persistedOf(get());
+    const t = Date.now();
+    const next = switchMode(s, mode, t);
+    if (next === s) return;
     persist(next);
     set({ ...next, now: t });
     ensureTicking();
@@ -472,6 +490,8 @@ type DerivableState = Pick<
   | "shortBreakMs"
   | "longBreakMs"
   | "longBreakInterval"
+  | "breakKind"
+  | "bankedFocusMs"
 > & { now: number };
 
 function deriveRemaining(s: DerivableState): {
@@ -488,15 +508,7 @@ function deriveRemaining(s: DerivableState): {
 }
 
 function deriveFocusMinutes(s: DerivableState): number {
-  let ms = s.pomodorosCompleted * s.focusMs;
-  if (s.phase === "focus" && s.phaseStartedAt != null) {
-    const end = s.pausedAt ?? s.now;
-    ms += Math.min(
-      s.focusMs,
-      Math.max(0, end - s.phaseStartedAt - s.accumulatedPauseMs),
-    );
-  }
-  return Math.floor(ms / 60000);
+  return Math.floor(totalFocusMs(s, s.now) / 60000);
 }
 
 function formatClock(ms: number): string {
@@ -534,6 +546,7 @@ export function getPendingSession(): PendingSession | null {
 export interface TimerView {
   phase: TimerPhase;
   running: boolean;
+  sessionStarted: boolean; // false during a break picked before any focus
   isLongBreak: boolean;
   remainingMs: number;
   totalMs: number;
@@ -557,6 +570,7 @@ export interface TimerView {
   resume: () => void;
   restart: () => void;
   skipBreak: () => void;
+  selectMode: (mode: SkyMode) => void;
   reset: () => void;
   setConfig: (config: TimerConfig) => void;
   setSound: (sound: Partial<SoundConfig>) => void;
@@ -582,7 +596,8 @@ export function useTimer(): TimerView {
   return {
     phase: s.phase,
     running: isRunning(s),
-    isLongBreak: isLongBreakState(s),
+    sessionStarted: s.sessionStartedAt !== null,
+    isLongBreak: isLongBreak(s),
     remainingMs,
     totalMs,
     progress: totalMs > 0 ? 1 - remainingMs / totalMs : 0,
@@ -604,6 +619,7 @@ export function useTimer(): TimerView {
     resume: s.resume,
     restart: s.restart,
     skipBreak: s.skipBreak,
+    selectMode: s.selectMode,
     reset: s.reset,
     setConfig: s.setConfig,
     setSound: s.setSound,
