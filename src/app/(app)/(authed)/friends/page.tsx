@@ -24,12 +24,12 @@ function Section({
 }) {
   return (
     <section>
-      <h2 className="mb-3 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.2em] text-[#8A8A8A]">
+      <h2 className="mb-3 font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.2em] text-muted">
         {title}
-        {count > 0 && <span className="text-[#888888]"> · {count}</span>}
+        {count > 0 && <span className="text-muted"> · {count}</span>}
       </h2>
       {count === 0 ? (
-        <div className="rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] px-6 py-10 text-center text-[12px] leading-relaxed text-[#888888]">
+        <div className="rounded-[12px] border-[0.5px] border-border bg-card px-6 py-10 text-center text-[12px] leading-relaxed text-muted">
           {emptyText}
         </div>
       ) : (

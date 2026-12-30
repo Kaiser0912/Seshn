@@ -11,10 +11,10 @@ import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import type { TimerView } from "@/lib/timer-store";
 import { resetFavicon, setFaviconDot } from "@/lib/favicon";
+import { dotColor, getPalette } from "@/lib/palettes";
+import { skyMode } from "@/lib/sky";
 
-// Running (focus or break) = the brand green; paused = the UI's muted gray.
-// (A blue break dot was tried and rejected — the app stays single-accent.)
-const DOT_RUNNING = "#22C55E";
+// Running shows the mode's colour in the user's colour theme; paused is gray.
 const DOT_PAUSED = "#737373";
 
 // Ask once, and only from a real user gesture (the Start/Resume click) — never
@@ -51,7 +51,9 @@ function useTimerTabState(t: TimerView, enabled: boolean): void {
       ? `${t.clock} · ${label} — Seshn`
       : `⏸ ${t.clock} · Paused — Seshn`;
     overrode.current = true;
-    setFaviconDot(t.running ? DOT_RUNNING : DOT_PAUSED);
+    setFaviconDot(
+      t.running ? dotColor(getPalette(), skyMode(t.phase, t.isLongBreak)) : DOT_PAUSED,
+    );
   }, [enabled, t.clock, t.phase, t.running, t.isLongBreak, pathname]);
 
   // Unmount with a session underway (e.g. navigating to a page without the

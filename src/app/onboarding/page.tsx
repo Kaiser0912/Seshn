@@ -31,13 +31,13 @@ export default async function OnboardingPage() {
     <main className="flex min-h-screen flex-col items-center justify-center px-6 py-16">
       <div className="w-full max-w-sm">
         <div className="mb-10 text-center">
-          <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.25em] text-[#22C55E]">
+          <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.25em] text-accent">
             One last step
           </span>
           <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
             Claim your handle.
           </h1>
-          <p className="mt-3 text-[#888888]">
+          <p className="mt-3 text-muted">
             This is how friends find you. You can change it later.
           </p>
         </div>

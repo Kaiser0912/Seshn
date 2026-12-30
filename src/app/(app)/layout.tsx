@@ -39,11 +39,11 @@ export default async function AppLayout({
   // profile reaches this branch — the authed screens gate themselves one layer
   // down and redirect to /login before they'd ever render here.
   return (
-    <div className="min-h-dvh bg-[#0A0A0A]">
-      <header className="flex h-[52px] items-center border-b-[0.5px] border-[#2A2A2A] bg-[#111111] px-4 sm:px-5">
+    <div className="min-h-dvh bg-background">
+      <header className="flex h-[52px] items-center border-b-[0.5px] border-border bg-card px-4 sm:px-5">
         <Link href="/feed" className="flex items-center gap-[7px]">
-          <span aria-hidden className="h-2 w-2 rounded-full bg-[#22C55E]" />
-          <span className="text-base font-medium text-white">Seshn</span>
+          <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
+          <span className="text-base font-medium text-foreground">Seshn</span>
         </Link>
       </header>
       {children}

@@ -25,18 +25,18 @@ export default async function StreakCard({ userId }: { userId: string }) {
   const milestone = [30, 14, 7, 3].find((m) => current >= m);
 
   return (
-    <div className="rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-4">
+    <div className="rounded-[12px] border-[0.5px] border-border bg-card p-4">
       <div className="flex items-center gap-2.5">
-        <span className="flex items-center gap-1 text-[28px] font-bold leading-none tabular-nums text-[#22C55E]">
+        <span className="flex items-center gap-1 text-[28px] font-bold leading-none tabular-nums text-accent">
           <Flame size={22} aria-hidden />
           {current}
         </span>
         <div className="min-w-0 flex-1">
-          <p className="text-[12px] font-medium text-white">Day streak</p>
-          <p className="text-[11px] text-[#8A8A8A]">{sub}</p>
+          <p className="text-[12px] font-medium text-foreground">Day streak</p>
+          <p className="text-[11px] text-muted">{sub}</p>
         </div>
         {milestone && (
-          <span className="rounded-[20px] border-[0.5px] border-[#1A4D22] bg-[#0F2A15] px-2 py-[3px] text-[10px] font-medium text-[#22C55E]">
+          <span className="rounded-[20px] border-[0.5px] border-accent-line bg-accent-soft px-2 py-[3px] text-[10px] font-medium text-accent">
             {milestone}+ days
           </span>
         )}
@@ -48,10 +48,10 @@ export default async function StreakCard({ userId }: { userId: string }) {
             key={i}
             className={`flex h-7 flex-1 flex-col items-center justify-center gap-0.5 rounded-[4px] text-[9px] ${
               d.state === "today"
-                ? "bg-[#22C55E] font-medium text-[#0A0A0A]"
+                ? "bg-accent font-medium text-on-accent"
                 : d.state === "done"
-                  ? "bg-[#0F2A15] text-[#22C55E]"
-                  : "text-[#8A8A8A]"
+                  ? "bg-accent-soft text-accent"
+                  : "text-muted"
             }`}
           >
             <span className="text-[8px]">{d.letter}</span>

@@ -44,13 +44,13 @@ export default function InstallHint() {
   }
 
   return (
-    <div className="flex items-center gap-3 rounded-[12px] border-[0.5px] border-[#1A4D22] bg-[#0F2A15] px-3.5 py-3">
-      <Download size={15} className="shrink-0 text-[#22C55E]" aria-hidden />
+    <div className="flex items-center gap-3 rounded-[12px] border-[0.5px] border-accent-line bg-accent-soft px-3.5 py-3">
+      <Download size={15} className="shrink-0 text-accent" aria-hidden />
       <div className="min-w-0 flex-1">
-        <p className="text-[12px] font-medium text-white">
+        <p className="text-[12px] font-medium text-foreground">
           Add Seshn to your home screen
         </p>
-        <p className="mt-0.5 text-[11px] leading-relaxed text-[#3E7D4E]">
+        <p className="mt-0.5 text-[11px] leading-relaxed text-muted">
           {canPrompt
             ? "One tap from your home screen to your timer."
             : "In Safari: Share → “Add to Home Screen”."}
@@ -60,7 +60,7 @@ export default function InstallHint() {
         <button
           type="button"
           onClick={() => void promptInstall()}
-          className="shrink-0 cursor-pointer rounded-[20px] bg-[#22C55E] px-3 py-1.5 text-[11px] font-medium text-[#0A0A0A] transition-opacity hover:opacity-90"
+          className="shrink-0 cursor-pointer rounded-[20px] bg-accent px-3 py-1.5 text-[11px] font-medium text-on-accent transition-opacity hover:opacity-90"
         >
           Install
         </button>
@@ -69,7 +69,7 @@ export default function InstallHint() {
         type="button"
         onClick={dismiss}
         aria-label="Dismiss install hint"
-        className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-[#3E7D4E] transition-colors hover:text-[#22C55E] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/50"
+        className="flex h-6 w-6 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:text-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/50"
       >
         <X size={12} aria-hidden />
       </button>

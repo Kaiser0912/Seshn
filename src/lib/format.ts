@@ -4,14 +4,14 @@
 
 // Avatar palette from `docs/design.md → App design language` (rotate per user).
 const AVATAR_COLORS = [
-  { bg: "#22C55E", text: "#0A0A0A" }, // green
-  { bg: "#378ADD", text: "#FFFFFF" }, // blue
-  { bg: "#7F77DD", text: "#FFFFFF" }, // purple
+  { bg: "#C2410C", text: "#FFFFFF" }, // orange
+  { bg: "#0F766E", text: "#FFFFFF" }, // teal
+  { bg: "#6D5FD0", text: "#FFFFFF" }, // purple
 ] as const;
 
 /**
  * Deterministic avatar color from a user id — same user, same color, everywhere
- * (feed, profile, navbar). Hashes the id into the green/blue/purple trio.
+ * (feed, profile, navbar). Hashes the id into the orange/teal/purple trio.
  */
 export function avatarColor(id: string): { bg: string; text: string } {
   let hash = 0;

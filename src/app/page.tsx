@@ -30,7 +30,8 @@ export default async function Home() {
   const isAuthed = !!user;
 
   return (
-    <>
+    // `landing` pins the original dark colours in either theme (globals.css).
+    <div className="landing flex flex-1 flex-col">
       <Navbar isAuthed={isAuthed} />
       <main className="flex-1">
         <Hero isAuthed={isAuthed} />
@@ -42,6 +43,6 @@ export default async function Home() {
         <FinalCta isAuthed={isAuthed} />
       </main>
       <Footer />
-    </>
+    </div>
   );
 }

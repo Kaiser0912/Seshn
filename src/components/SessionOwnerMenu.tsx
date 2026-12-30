@@ -136,7 +136,7 @@ export default function SessionOwnerMenu({
         aria-label="Post options"
         aria-haspopup="menu"
         aria-expanded={menuOpen}
-        className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full text-[#8A8A8A] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60"
+        className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
       >
         <MoreHorizontal size={16} aria-hidden />
       </button>
@@ -149,17 +149,17 @@ export default function SessionOwnerMenu({
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: -6 }}
           transition={{ duration: 0.15, ease: "easeOut" }}
-          className="absolute right-0 top-8 z-20 flex w-40 flex-col rounded-[10px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] py-1 shadow-lg shadow-black/40"
+          className="absolute right-0 top-8 z-20 flex w-40 flex-col rounded-[10px] border-[0.5px] border-border bg-well py-1 shadow-lg shadow-black/40"
         >
           <button
             type="button"
             role="menuitem"
             onClick={handleShareStory}
             disabled={sharing}
-            className="flex cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[12px] text-[#CCCCCC] transition-colors hover:bg-[#252525] hover:text-white focus-visible:outline-none focus-visible:bg-[#252525] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[12px] text-foreground transition-colors hover:bg-well-strong hover:text-foreground focus-visible:outline-none focus-visible:bg-well-strong disabled:cursor-not-allowed disabled:opacity-60"
           >
             {shareDone ? (
-              <Check size={13} className="text-[#22C55E]" aria-hidden />
+              <Check size={13} className="text-accent" aria-hidden />
             ) : sharing ? (
               <Loader2 size={13} className="animate-spin" aria-hidden />
             ) : (
@@ -172,10 +172,10 @@ export default function SessionOwnerMenu({
               type="button"
               role="menuitem"
               onClick={handleCopyLink}
-              className="flex cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[12px] text-[#CCCCCC] transition-colors hover:bg-[#252525] hover:text-white focus-visible:outline-none focus-visible:bg-[#252525]"
+              className="flex cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[12px] text-foreground transition-colors hover:bg-well-strong hover:text-foreground focus-visible:outline-none focus-visible:bg-well-strong"
             >
               {copied ? (
-                <Check size={13} className="text-[#22C55E]" aria-hidden />
+                <Check size={13} className="text-accent" aria-hidden />
               ) : (
                 <Link2 size={13} aria-hidden />
               )}
@@ -189,7 +189,7 @@ export default function SessionOwnerMenu({
               setMenuOpen(false);
               setEditing(true);
             }}
-            className="flex cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[12px] text-[#CCCCCC] transition-colors hover:bg-[#252525] hover:text-white focus-visible:outline-none focus-visible:bg-[#252525]"
+            className="flex cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[12px] text-foreground transition-colors hover:bg-well-strong hover:text-foreground focus-visible:outline-none focus-visible:bg-well-strong"
           >
             <Pencil size={13} aria-hidden />
             Edit
@@ -260,8 +260,8 @@ function DeleteMenuItem({
       disabled={deleting}
       className={`flex cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[12px] transition-colors focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
         armed
-          ? "bg-[#2A1010] text-[#F87171] hover:bg-[#3A1414]"
-          : "text-[#CCCCCC] hover:bg-[#252525] hover:text-[#F87171]"
+          ? "bg-danger-soft text-danger hover:underline"
+          : "text-foreground hover:bg-well-strong hover:text-danger"
       }`}
     >
       <Trash2 size={13} aria-hidden />
@@ -341,12 +341,12 @@ function EditSessionModal({
         exit={{ opacity: 0, y: 10, scale: 0.98 }}
         transition={{ type: "spring", stiffness: 350, damping: 30 }}
         onClick={(e) => e.stopPropagation()}
-        className="flex w-full max-w-[440px] flex-col gap-4 rounded-t-[16px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5 sm:rounded-[16px]"
+        className="flex w-full max-w-[440px] flex-col gap-4 rounded-t-[16px] border-[0.5px] border-border bg-card p-5 sm:rounded-[16px]"
       >
         <div className="flex items-start justify-between">
           <h2
             id="edit-session-title"
-            className="text-[15px] font-semibold text-white"
+            className="text-[15px] font-semibold text-foreground"
           >
             Edit session
           </h2>
@@ -355,7 +355,7 @@ function EditSessionModal({
             onClick={onClose}
             disabled={saving}
             aria-label="Close"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60 disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-40"
           >
             <X size={15} aria-hidden />
           </button>
@@ -364,10 +364,10 @@ function EditSessionModal({
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="edit-subject"
-            className="flex items-center justify-between text-[12px] font-medium text-[#888888]"
+            className="flex items-center justify-between text-[12px] font-medium text-muted"
           >
             <span>Subject</span>
-            <span className="text-[11px] text-[#8A8A8A] tabular-nums">
+            <span className="text-[11px] text-muted tabular-nums">
               {subject.length}/{SUBJECT_MAX}
             </span>
           </label>
@@ -378,17 +378,17 @@ function EditSessionModal({
             maxLength={SUBJECT_MAX}
             disabled={saving}
             placeholder="e.g. Physics — Electrostatics"
-            className="rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#0A0A0A] px-3 py-2.5 text-[13px] text-white placeholder:text-[#8A8A8A] outline-none transition-colors focus:border-[#22C55E] disabled:opacity-60"
+            className="rounded-[8px] border-[0.5px] border-border bg-background px-3 py-2.5 text-[13px] text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent disabled:opacity-60"
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="edit-caption"
-            className="flex items-center justify-between text-[12px] font-medium text-[#888888]"
+            className="flex items-center justify-between text-[12px] font-medium text-muted"
           >
             <span>Caption</span>
-            <span className="text-[11px] text-[#8A8A8A] tabular-nums">
+            <span className="text-[11px] text-muted tabular-nums">
               {caption.length}/{CAPTION_MAX}
             </span>
           </label>
@@ -400,12 +400,12 @@ function EditSessionModal({
             disabled={saving}
             rows={3}
             placeholder="How did it go?"
-            className="resize-none rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#0A0A0A] px-3 py-2.5 text-[13px] leading-relaxed text-white placeholder:text-[#8A8A8A] outline-none transition-colors focus:border-[#22C55E] disabled:opacity-60"
+            className="resize-none rounded-[8px] border-[0.5px] border-border bg-background px-3 py-2.5 text-[13px] leading-relaxed text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent disabled:opacity-60"
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-medium text-[#888888]">
+          <span className="text-[12px] font-medium text-muted">
             Who can see this
           </span>
           <div
@@ -425,8 +425,8 @@ function EditSessionModal({
                   disabled={saving}
                   className={`flex min-h-[44px] cursor-pointer flex-col items-center justify-center gap-1 rounded-[8px] border-[0.5px] text-[11px] transition-colors disabled:cursor-not-allowed ${
                     selected
-                      ? "border-[#1A4D22] bg-[#0F2A15] text-[#22C55E]"
-                      : "border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] hover:text-white"
+                      ? "border-accent-line bg-accent-soft text-accent"
+                      : "border-border bg-well text-muted hover:text-foreground"
                   }`}
                 >
                   <Icon size={15} aria-hidden />
@@ -438,7 +438,7 @@ function EditSessionModal({
         </div>
 
         {error && (
-          <p role="alert" className="text-[12px] text-red-400">
+          <p role="alert" className="text-[12px] text-danger">
             {error}
           </p>
         )}
@@ -448,7 +448,7 @@ function EditSessionModal({
             type="button"
             onClick={onClose}
             disabled={saving}
-            className="min-h-[42px] flex-1 cursor-pointer rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[13px] font-medium text-[#888888] transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="min-h-[42px] flex-1 cursor-pointer rounded-[8px] border-[0.5px] border-border bg-well text-[13px] font-medium text-muted transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
           >
             Cancel
           </button>
@@ -456,7 +456,7 @@ function EditSessionModal({
             type="button"
             onClick={save}
             disabled={saving}
-            className="min-h-[42px] flex-1 cursor-pointer rounded-[8px] bg-[#22C55E] text-[13px] font-medium text-[#0A0A0A] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-[42px] flex-1 cursor-pointer rounded-[8px] bg-accent text-[13px] font-medium text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {saving ? "Saving…" : "Save changes"}
           </button>

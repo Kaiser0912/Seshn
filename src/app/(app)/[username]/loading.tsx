@@ -12,19 +12,19 @@ export default function ProfileLoading() {
   return (
     <div className="mx-auto max-w-2xl px-4 py-6">
       {/* Header card: avatar + name/handle + stat row */}
-      <section className="animate-pulse rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5">
+      <section className="animate-pulse rounded-[12px] border-[0.5px] border-border bg-card p-5">
         <div className="flex items-start gap-4">
-          <div className="h-16 w-16 flex-shrink-0 rounded-full bg-[#1C1C1C]" />
+          <div className="h-16 w-16 flex-shrink-0 rounded-full bg-well" />
           <div className="flex-1 space-y-2 pt-1">
-            <div className="h-5 w-40 rounded bg-[#1C1C1C]" />
-            <div className="h-3 w-24 rounded bg-[#1C1C1C]" />
+            <div className="h-5 w-40 rounded bg-well" />
+            <div className="h-3 w-24 rounded bg-well" />
           </div>
         </div>
         <div className="mt-5 flex flex-wrap gap-6">
           {Array.from({ length: 4 }).map((_, i) => (
             <div key={i} className="flex flex-col gap-1.5">
-              <div className="h-4 w-10 rounded bg-[#1C1C1C]" />
-              <div className="h-2 w-12 rounded bg-[#1C1C1C]" />
+              <div className="h-4 w-10 rounded bg-well" />
+              <div className="h-2 w-12 rounded bg-well" />
             </div>
           ))}
         </div>

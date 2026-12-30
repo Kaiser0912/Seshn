@@ -22,7 +22,7 @@ export default function FeedTabs({
     // stuck; `-mt-4` cancels the page's top padding so the at-rest layout is
     // unchanged.
     <div
-      className="sticky top-0 z-10 -mx-4 -mt-4 flex gap-1 bg-[#0A0A0A] px-4 pt-4 pb-3"
+      className="sticky top-0 z-10 -mx-4 -mt-4 flex gap-1 bg-background px-4 pt-4 pb-3"
       role="tablist"
       aria-label="Feed"
     >
@@ -36,8 +36,8 @@ export default function FeedTabs({
             aria-selected={isActive}
             className={
               isActive
-                ? "rounded-[20px] border-[0.5px] border-[#22C55E] bg-[#22C55E] px-3.5 py-[5px] text-[12px] font-medium text-[#0A0A0A]"
-                : "rounded-[20px] border-[0.5px] border-[#2A2A2A] px-3.5 py-[5px] text-[12px] text-[#888888] transition-colors hover:border-[#3A3A3A] hover:text-white"
+                ? "rounded-[20px] border-[0.5px] border-accent bg-accent px-3.5 py-[5px] text-[12px] font-medium text-on-accent"
+                : "rounded-[20px] border-[0.5px] border-border px-3.5 py-[5px] text-[12px] text-muted transition-colors hover:border-muted hover:text-foreground"
             }
           >
             {tab.label}

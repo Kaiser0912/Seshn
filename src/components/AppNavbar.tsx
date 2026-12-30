@@ -10,6 +10,8 @@ import { avatarColor, initials } from "@/lib/format";
 import DailyGoalRing from "@/components/DailyGoalRing";
 import InstallAppMenuItem from "@/components/InstallAppMenuItem";
 import NotificationsBell from "@/components/NotificationsBell";
+import PalettePicker from "@/components/PalettePicker";
+import ThemeToggle from "@/components/ThemeToggle";
 
 export default function AppNavbar({
   userId,
@@ -41,7 +43,10 @@ export default function AppNavbar({
       }
     }
     function onKeyDown(e: KeyboardEvent) {
-      if (e.key === "Escape") setMenuOpen(false);
+      if (e.key === "Escape") {
+        e.preventDefault();
+        setMenuOpen(false);
+      }
     }
     document.addEventListener("pointerdown", onPointerDown);
     document.addEventListener("keydown", onKeyDown);
@@ -65,10 +70,10 @@ export default function AppNavbar({
   ];
 
   return (
-    <header className="flex h-[52px] flex-shrink-0 items-center justify-between border-b-[0.5px] border-[#2A2A2A] bg-[#111111] px-4 sm:px-5">
+    <header className="flex h-[52px] flex-shrink-0 items-center justify-between border-b-[0.5px] border-border bg-card px-4 sm:px-5">
       <Link href="/feed" className="flex items-center gap-[7px]">
-        <span aria-hidden className="h-2 w-2 rounded-full bg-[#22C55E]" />
-        <span className="text-base font-medium text-white">Seshn</span>
+        <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
+        <span className="text-base font-medium text-foreground">Seshn</span>
       </Link>
 
       {/* Desktop-only since Step 24 — phones navigate with the bottom tab bar,
@@ -84,8 +89,8 @@ export default function AppNavbar({
               title={label}
               className={`flex items-center gap-[5px] rounded-[20px] px-2.5 py-[5px] text-[13px] transition-colors ${
                 active
-                  ? "bg-[#1C1C1C] text-white"
-                  : "text-[#888888] hover:text-white"
+                  ? "bg-well text-foreground"
+                  : "text-muted hover:text-foreground"
               }`}
             >
               <Icon size={15} aria-hidden />
@@ -110,7 +115,7 @@ export default function AppNavbar({
             aria-expanded={menuOpen}
             title={displayName}
             style={{ backgroundColor: av.bg, color: av.text }}
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[11px] font-medium transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C55E]"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[11px] font-medium transition-opacity hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
           >
             {initials(displayName)}
           </button>
@@ -123,13 +128,13 @@ export default function AppNavbar({
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95, y: -6 }}
               transition={{ duration: 0.15, ease: "easeOut" }}
-              className="absolute right-0 top-[calc(100%+8px)] z-50 w-56 overflow-hidden rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] py-1 shadow-xl shadow-black/40"
+              className="absolute right-0 top-[calc(100%+8px)] z-50 w-64 overflow-hidden rounded-[12px] border-[0.5px] border-border bg-card py-1 shadow-xl shadow-black/40"
             >
-              <div className="border-b-[0.5px] border-[#2A2A2A] px-3 py-2.5">
-                <div className="truncate text-[13px] font-medium text-white">
+              <div className="border-b-[0.5px] border-border px-3 py-2.5">
+                <div className="truncate text-[13px] font-medium text-foreground">
                   {displayName}
                 </div>
-                <div className="truncate text-[11px] text-[#8A8A8A]">
+                <div className="truncate text-[11px] text-muted">
                   @{username}
                 </div>
               </div>
@@ -137,7 +142,7 @@ export default function AppNavbar({
                 href={`/${username}`}
                 role="menuitem"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 text-[13px] text-[#888888] transition-colors hover:bg-[#1C1C1C] hover:text-white"
+                className="flex items-center gap-2.5 px-3 py-2 text-[13px] text-muted transition-colors hover:bg-well hover:text-foreground"
               >
                 <User size={15} aria-hidden />
                 View profile
@@ -146,11 +151,15 @@ export default function AppNavbar({
                 href="/settings"
                 role="menuitem"
                 onClick={() => setMenuOpen(false)}
-                className="flex items-center gap-2.5 px-3 py-2 text-[13px] text-[#888888] transition-colors hover:bg-[#1C1C1C] hover:text-white"
+                className="flex items-center gap-2.5 px-3 py-2 text-[13px] text-muted transition-colors hover:bg-well hover:text-foreground"
               >
                 <Settings size={15} aria-hidden />
                 Settings
               </Link>
+              <div className="flex flex-col gap-1 px-2 py-1.5">
+                <PalettePicker />
+                <ThemeToggle />
+              </div>
               {/* Hidden unless the browser offers an install path (Step 25). */}
               <InstallAppMenuItem onInstalled={() => setMenuOpen(false)} />
               <button
@@ -158,7 +167,7 @@ export default function AppNavbar({
                 role="menuitem"
                 onClick={signOut}
                 disabled={signingOut}
-                className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[13px] text-[#888888] transition-colors hover:bg-[#1C1C1C] hover:text-[#F87171] disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full cursor-pointer items-center gap-2.5 px-3 py-2 text-left text-[13px] text-muted transition-colors hover:bg-well hover:text-danger disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <LogOut size={15} aria-hidden />
                 {signingOut ? "Signing out…" : "Sign out"}

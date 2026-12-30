@@ -20,17 +20,17 @@ export default function AppError({
 
   return (
     <div className="mx-auto flex max-w-2xl flex-col items-center px-4 py-16 text-center">
-      <span aria-hidden className="mb-4 h-2.5 w-2.5 rounded-full bg-[#22C55E]" />
-      <h2 className="text-[15px] font-semibold text-white">
+      <span aria-hidden className="mb-4 h-2.5 w-2.5 rounded-full bg-accent" />
+      <h2 className="text-[15px] font-semibold text-foreground">
         Couldn&apos;t load this
       </h2>
-      <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-[#888888]">
+      <p className="mt-2 max-w-xs text-[13px] leading-relaxed text-muted">
         Something went wrong fetching this page. Give it another go.
       </p>
       <button
         type="button"
         onClick={reset}
-        className="mt-5 flex cursor-pointer items-center gap-1.5 rounded-[20px] bg-[#22C55E] px-4 py-2 text-[13px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055]"
+        className="mt-5 flex cursor-pointer items-center gap-1.5 rounded-[20px] bg-accent px-4 py-2 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-strong"
       >
         <RotateCw size={14} aria-hidden />
         Try again

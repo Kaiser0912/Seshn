@@ -22,10 +22,10 @@ export default function Error({
   }, [error]);
 
   return (
-    <div className="flex min-h-dvh flex-col items-center justify-center bg-[#0A0A0A] px-6 text-center">
-      <span aria-hidden className="mb-5 h-2.5 w-2.5 rounded-full bg-[#22C55E]" />
-      <h1 className="text-lg font-semibold text-white">Something broke</h1>
-      <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-[#888888]">
+    <div className="flex min-h-dvh flex-col items-center justify-center bg-background px-6 text-center">
+      <span aria-hidden className="mb-5 h-2.5 w-2.5 rounded-full bg-accent" />
+      <h1 className="text-lg font-semibold text-foreground">Something broke</h1>
+      <p className="mt-2 max-w-sm text-[13px] leading-relaxed text-muted">
         That didn&apos;t load — usually a passing hiccup. Try again, or head back
         to your feed.
       </p>
@@ -33,14 +33,14 @@ export default function Error({
         <button
           type="button"
           onClick={reset}
-          className="flex cursor-pointer items-center gap-1.5 rounded-[20px] bg-[#22C55E] px-4 py-2 text-[13px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055]"
+          className="flex cursor-pointer items-center gap-1.5 rounded-[20px] bg-accent px-4 py-2 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-strong"
         >
           <RotateCw size={14} aria-hidden />
           Try again
         </button>
         <Link
           href="/feed"
-          className="rounded-[20px] border-[0.5px] border-[#2A2A2A] px-4 py-2 text-[13px] text-[#888888] transition-colors hover:text-white"
+          className="rounded-[20px] border-[0.5px] border-border px-4 py-2 text-[13px] text-muted transition-colors hover:text-foreground"
         >
           Back to feed
         </Link>

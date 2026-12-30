@@ -149,6 +149,7 @@ function PostSessionForm({
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape" || submitting) return;
+      e.preventDefault(); // or the same press also exits focus view
       close();
       if (posted) router.refresh();
     };
@@ -253,21 +254,21 @@ function PostSessionForm({
           aria-modal="true"
           aria-labelledby="post-success-title"
           onClick={(e) => e.stopPropagation()}
-          className="flex w-full max-w-[440px] flex-col gap-4 rounded-t-[16px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5 sm:rounded-[16px]"
+          className="flex w-full max-w-[440px] flex-col gap-4 rounded-t-[16px] border-[0.5px] border-border bg-card p-5 sm:rounded-[16px]"
         >
           <div className="flex items-start justify-between">
             <div>
               <h2
                 id="post-success-title"
-                className="flex items-center gap-1.5 text-[15px] font-semibold text-white"
+                className="flex items-center gap-1.5 text-[15px] font-semibold text-foreground"
               >
                 {goalMet && (
-                  <Trophy size={15} className="text-[#22C55E]" aria-hidden />
+                  <Trophy size={15} className="text-accent" aria-hidden />
                 )}
                 {goalMet ? "Goal crushed — posted" : "Session posted"}
               </h2>
-              <p className="mt-0.5 text-[12px] text-[#888888]">
-                <span className="text-[#22C55E]">
+              <p className="mt-0.5 text-[12px] text-muted">
+                <span className="text-accent">
                   {formatFocusLong(posted.focus_minutes)}
                 </span>{" "}
                 focused · share your win
@@ -277,16 +278,16 @@ function PostSessionForm({
               type="button"
               onClick={finish}
               aria-label="Close"
-              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white"
+              className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground"
             >
               <X size={15} aria-hidden />
             </button>
           </div>
 
           {streakAfter !== null && streakAfter > 0 && (
-            <div className="flex items-center justify-center gap-2 rounded-[8px] border-[0.5px] border-[#1A4D22] bg-[#0F2A15] px-3 py-3">
-              <Flame size={16} className="text-[#22C55E]" aria-hidden />
-              <span className="text-[13px] font-medium text-[#22C55E]">
+            <div className="flex items-center justify-center gap-2 rounded-[8px] border-[0.5px] border-accent-line bg-accent-soft px-3 py-3">
+              <Flame size={16} className="text-accent" aria-hidden />
+              <span className="text-[13px] font-medium text-accent">
                 {streakBefore !== null && streakAfter > streakBefore ? (
                   <>
                     <StreakCountUp from={streakBefore} to={streakAfter} /> day
@@ -303,7 +304,7 @@ function PostSessionForm({
             type="button"
             onClick={handleShareStory}
             disabled={sharing}
-            className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-[#22C55E] text-[13px] font-medium text-[#0A0A0A] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[8px] bg-accent text-[13px] font-medium text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {sharing ? (
               <Loader2 size={15} className="animate-spin" aria-hidden />
@@ -317,10 +318,10 @@ function PostSessionForm({
             <button
               type="button"
               onClick={handleCopyLink}
-              className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[13px] font-medium text-white transition-colors hover:border-[#22C55E] hover:text-[#22C55E]"
+              className="flex min-h-[42px] cursor-pointer items-center justify-center gap-2 rounded-[8px] border-[0.5px] border-border bg-well text-[13px] font-medium text-foreground transition-colors hover:border-accent hover:text-accent"
             >
               {copied ? (
-                <Check size={15} className="text-[#22C55E]" aria-hidden />
+                <Check size={15} className="text-accent" aria-hidden />
               ) : (
                 <Link2 size={15} aria-hidden />
               )}
@@ -329,10 +330,10 @@ function PostSessionForm({
           )}
 
           {shareNote && (
-            <p className="text-center text-[12px] text-[#22C55E]">{shareNote}</p>
+            <p className="text-center text-[12px] text-accent">{shareNote}</p>
           )}
           {shareError && (
-            <p role="alert" className="text-[12px] text-red-400">
+            <p role="alert" className="text-[12px] text-danger">
               {shareError}
             </p>
           )}
@@ -340,7 +341,7 @@ function PostSessionForm({
           <button
             type="button"
             onClick={finish}
-            className="min-h-[42px] cursor-pointer rounded-[8px] text-[13px] font-medium text-[#888888] transition-colors hover:text-white"
+            className="min-h-[42px] cursor-pointer rounded-[8px] text-[13px] font-medium text-muted transition-colors hover:text-foreground"
           >
             Done
           </button>
@@ -360,23 +361,23 @@ function PostSessionForm({
         aria-modal="true"
         aria-labelledby="post-session-title"
         onClick={(e) => e.stopPropagation()}
-        className="flex w-full max-w-[440px] flex-col gap-4 rounded-t-[16px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5 sm:rounded-[16px]"
+        className="flex w-full max-w-[440px] flex-col gap-4 rounded-t-[16px] border-[0.5px] border-border bg-card p-5 sm:rounded-[16px]"
       >
         <div className="flex items-start justify-between">
           <div>
             <h2
               id="post-session-title"
-              className="flex items-center gap-1.5 text-[15px] font-semibold text-white"
+              className="flex items-center gap-1.5 text-[15px] font-semibold text-foreground"
             >
               {goalMet && (
-                <Trophy size={15} className="text-[#22C55E]" aria-hidden />
+                <Trophy size={15} className="text-accent" aria-hidden />
               )}
               {goalMet
                 ? `Goal crushed — ${pending.pomodorosCompleted}/${pending.pomodorosPlanned}`
                 : "Post your session"}
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#888888]">
-              <span className="text-[#22C55E]">
+            <p className="mt-0.5 text-[12px] text-muted">
+              <span className="text-accent">
                 {formatFocusLong(pending.focusMinutes)}
               </span>{" "}
               focused · {pending.pomodorosCompleted}/{pending.pomodorosPlanned} pomodoros
@@ -387,7 +388,7 @@ function PostSessionForm({
             onClick={close}
             disabled={submitting}
             aria-label="Close"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40"
           >
             <X size={15} aria-hidden />
           </button>
@@ -396,10 +397,10 @@ function PostSessionForm({
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="session-subject"
-            className="flex items-center justify-between text-[12px] font-medium text-[#888888]"
+            className="flex items-center justify-between text-[12px] font-medium text-muted"
           >
             <span>Subject</span>
-            <span className="text-[11px] text-[#8A8A8A] tabular-nums">
+            <span className="text-[11px] text-muted tabular-nums">
               {subject.length}/{SUBJECT_MAX}
             </span>
           </label>
@@ -411,7 +412,7 @@ function PostSessionForm({
                   type="button"
                   onClick={() => fillSubject(tag)}
                   disabled={submitting}
-                  className="cursor-pointer rounded-[20px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-2.5 py-[3px] text-[11px] text-[#888888] transition-colors hover:border-[#1A4D22] hover:bg-[#0F2A15] hover:text-[#22C55E] disabled:cursor-not-allowed disabled:opacity-40"
+                  className="cursor-pointer rounded-[20px] border-[0.5px] border-border bg-well px-2.5 py-[3px] text-[11px] text-muted transition-colors hover:border-accent-line hover:bg-accent-soft hover:text-accent disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   {tag}
                 </button>
@@ -425,17 +426,17 @@ function PostSessionForm({
             maxLength={SUBJECT_MAX}
             disabled={submitting}
             placeholder="e.g. Physics — Electrostatics"
-            className="rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#0A0A0A] px-3 py-2.5 text-[13px] text-white placeholder:text-[#8A8A8A] outline-none transition-colors focus:border-[#22C55E] disabled:opacity-60"
+            className="rounded-[8px] border-[0.5px] border-border bg-background px-3 py-2.5 text-[13px] text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent disabled:opacity-60"
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
           <label
             htmlFor="session-caption"
-            className="flex items-center justify-between text-[12px] font-medium text-[#888888]"
+            className="flex items-center justify-between text-[12px] font-medium text-muted"
           >
             <span>Caption</span>
-            <span className="text-[11px] text-[#8A8A8A] tabular-nums">
+            <span className="text-[11px] text-muted tabular-nums">
               {caption.length}/{CAPTION_MAX}
             </span>
           </label>
@@ -447,12 +448,12 @@ function PostSessionForm({
             disabled={submitting}
             rows={3}
             placeholder="How did it go?"
-            className="resize-none rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#0A0A0A] px-3 py-2.5 text-[13px] leading-relaxed text-white placeholder:text-[#8A8A8A] outline-none transition-colors focus:border-[#22C55E] disabled:opacity-60"
+            className="resize-none rounded-[8px] border-[0.5px] border-border bg-background px-3 py-2.5 text-[13px] leading-relaxed text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent disabled:opacity-60"
           />
         </div>
 
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] font-medium text-[#888888]">
+          <span className="text-[12px] font-medium text-muted">
             Who can see this
           </span>
           <div
@@ -472,8 +473,8 @@ function PostSessionForm({
                   disabled={submitting}
                   className={`flex min-h-[44px] cursor-pointer flex-col items-center justify-center gap-1 rounded-[8px] border-[0.5px] text-[11px] transition-colors disabled:cursor-not-allowed ${
                     selected
-                      ? "border-[#1A4D22] bg-[#0F2A15] text-[#22C55E]"
-                      : "border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] hover:text-white"
+                      ? "border-accent-line bg-accent-soft text-accent"
+                      : "border-border bg-well text-muted hover:text-foreground"
                   }`}
                 >
                   <Icon size={15} aria-hidden />
@@ -485,7 +486,7 @@ function PostSessionForm({
         </div>
 
         {error && (
-          <p role="alert" className="text-[12px] text-red-400">
+          <p role="alert" className="text-[12px] text-danger">
             {error}
           </p>
         )}
@@ -500,8 +501,8 @@ function PostSessionForm({
             }
             className={`min-h-[42px] flex-1 cursor-pointer rounded-[8px] border-[0.5px] text-[13px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-40 ${
               confirmDiscard
-                ? "border-[#7F1D1D] bg-[#2A1010] text-[#F87171] hover:bg-[#3A1414]"
-                : "border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] hover:text-white"
+                ? "border-danger-line bg-danger-soft text-danger hover:border-danger"
+                : "border-border bg-well text-muted hover:text-foreground"
             }`}
           >
             {confirmDiscard ? "Tap to discard" : "Discard session"}
@@ -510,19 +511,19 @@ function PostSessionForm({
             type="button"
             onClick={handlePost}
             disabled={submitting}
-            className="min-h-[42px] flex-1 cursor-pointer rounded-[8px] bg-[#22C55E] text-[13px] font-medium text-[#0A0A0A] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
+            className="min-h-[42px] flex-1 cursor-pointer rounded-[8px] bg-accent text-[13px] font-medium text-on-accent transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Posting…" : "Post session"}
           </button>
         </div>
 
         {confirmDiscard && (
-          <p className="-mt-2 text-center text-[11px] text-[#888888]">
+          <p className="-mt-2 text-center text-[11px] text-muted">
             This session won&apos;t be saved.{" "}
             <button
               type="button"
               onClick={() => setConfirmDiscard(false)}
-              className="cursor-pointer text-[#22C55E] hover:underline"
+              className="cursor-pointer text-accent hover:underline"
             >
               Keep it
             </button>

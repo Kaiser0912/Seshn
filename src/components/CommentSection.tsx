@@ -121,11 +121,11 @@ export default function CommentSection({
   }
 
   return (
-    <div className="mt-3 border-t-[0.5px] border-[#1C1C1C] pt-3">
+    <div className="mt-3 border-t-[0.5px] border-border pt-3">
       {loading ? (
-        <p className="text-[12px] text-[#8A8A8A]">Loading comments…</p>
+        <p className="text-[12px] text-muted">Loading comments…</p>
       ) : comments.length === 0 ? (
-        <p className="text-[12px] text-[#8A8A8A]">No comments yet — be the first.</p>
+        <p className="text-[12px] text-muted">No comments yet — be the first.</p>
       ) : (
         <ul className="flex flex-col gap-3">
           {comments.map((c) => {
@@ -142,10 +142,10 @@ export default function CommentSection({
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline gap-1.5">
-                    <span className="truncate text-[12px] font-medium text-white">
+                    <span className="truncate text-[12px] font-medium text-foreground">
                       {c.profiles.display_name}
                     </span>
-                    <span className="flex-shrink-0 text-[10px] text-[#8A8A8A]">
+                    <span className="flex-shrink-0 text-[10px] text-muted">
                       {relativeTime(c.created_at)}
                       {c.edited_at && " · edited"}
                     </span>
@@ -155,7 +155,7 @@ export default function CommentSection({
                           type="button"
                           onClick={() => startEdit(c)}
                           aria-label="Edit comment"
-                          className="cursor-pointer rounded p-0.5 text-[#8A8A8A] transition-colors hover:text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#22C55E]"
+                          className="cursor-pointer rounded p-0.5 text-muted transition-colors hover:text-foreground focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent"
                         >
                           <Pencil size={12} aria-hidden />
                         </button>
@@ -163,7 +163,7 @@ export default function CommentSection({
                           type="button"
                           onClick={() => remove(c.id)}
                           aria-label="Delete comment"
-                          className="cursor-pointer rounded p-0.5 text-[#8A8A8A] transition-colors hover:text-[#F87171] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#F87171]"
+                          className="cursor-pointer rounded p-0.5 text-muted transition-colors hover:text-danger focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-danger"
                         >
                           <Trash2 size={12} aria-hidden />
                         </button>
@@ -194,27 +194,27 @@ export default function CommentSection({
                             cancelEdit();
                           }
                         }}
-                        className="w-full resize-none rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-2.5 py-1.5 text-[12px] leading-[1.4] text-white placeholder:text-[#8A8A8A] focus:border-[#22C55E] focus:outline-none"
+                        className="w-full resize-none rounded-[8px] border-[0.5px] border-border bg-well px-2.5 py-1.5 text-[12px] leading-[1.4] text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
                       />
                       <div className="mt-1 flex items-center gap-2">
                         <button
                           type="submit"
                           disabled={savingEdit || !draft.trim()}
-                          className="cursor-pointer rounded-[6px] bg-[#22C55E] px-2.5 py-1 text-[11px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055] disabled:cursor-default disabled:opacity-40"
+                          className="cursor-pointer rounded-[6px] bg-accent px-2.5 py-1 text-[11px] font-medium text-on-accent transition-colors hover:bg-accent-strong disabled:cursor-default disabled:opacity-40"
                         >
                           {savingEdit ? "Saving…" : "Save"}
                         </button>
                         <button
                           type="button"
                           onClick={cancelEdit}
-                          className="cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] text-[#888888] transition-colors hover:text-white"
+                          className="cursor-pointer rounded-[6px] px-2.5 py-1 text-[11px] text-muted transition-colors hover:text-foreground"
                         >
                           Cancel
                         </button>
                       </div>
                     </form>
                   ) : (
-                    <p className="whitespace-pre-wrap break-words text-[12px] leading-[1.5] text-[#888888]">
+                    <p className="whitespace-pre-wrap break-words text-[12px] leading-[1.5] text-muted">
                       {c.body}
                     </p>
                   )}
@@ -246,18 +246,18 @@ export default function CommentSection({
               post();
             }
           }}
-          className="min-h-[36px] flex-1 resize-none rounded-[10px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-3 py-2 text-[12px] leading-[1.4] text-white placeholder:text-[#8A8A8A] focus:border-[#22C55E] focus:outline-none"
+          className="min-h-[36px] flex-1 resize-none rounded-[10px] border-[0.5px] border-border bg-well px-3 py-2 text-[12px] leading-[1.4] text-foreground placeholder:text-muted focus:border-accent focus:outline-none"
         />
         <button
           type="submit"
           disabled={!body.trim() || submitting}
-          className="flex-shrink-0 cursor-pointer rounded-[10px] bg-[#22C55E] px-3.5 py-2 text-[12px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055] disabled:cursor-default disabled:opacity-40"
+          className="flex-shrink-0 cursor-pointer rounded-[10px] bg-accent px-3.5 py-2 text-[12px] font-medium text-on-accent transition-colors hover:bg-accent-strong disabled:cursor-default disabled:opacity-40"
         >
           {submitting ? "…" : "Post"}
         </button>
       </form>
       {body.length > 0 && (
-        <div className="mt-1 text-right text-[10px] tabular-nums text-[#8A8A8A]">
+        <div className="mt-1 text-right text-[10px] tabular-nums text-muted">
           {body.length}/{MAX}
         </div>
       )}

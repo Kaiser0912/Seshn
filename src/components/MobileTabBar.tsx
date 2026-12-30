@@ -22,7 +22,7 @@ export default function MobileTabBar({ username }: { username: string }) {
   return (
     <nav
       aria-label="Primary"
-      className="flex flex-shrink-0 border-t-[0.5px] border-[#2A2A2A] bg-[#111111] pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="flex flex-shrink-0 border-t-[0.5px] border-border bg-card pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       {tabs.map(({ href, label, Icon }) => {
         const active = pathname === href;
@@ -32,7 +32,7 @@ export default function MobileTabBar({ username }: { username: string }) {
             href={href}
             aria-current={active ? "page" : undefined}
             className={`flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[10px] transition-colors ${
-              active ? "text-white" : "text-[#8A8A8A]"
+              active ? "text-foreground" : "text-muted"
             }`}
           >
             <Icon size={18} aria-hidden />

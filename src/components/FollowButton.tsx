@@ -50,7 +50,7 @@ export default function FollowButton({
         onClick={toggle}
         disabled={busy}
         aria-pressed={false}
-        className="flex-shrink-0 cursor-pointer rounded-[20px] bg-[#22C55E] px-4 py-1.5 text-[13px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#22C55E] disabled:cursor-default disabled:opacity-60"
+        className="flex-shrink-0 cursor-pointer rounded-[20px] bg-accent px-4 py-1.5 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-strong focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent disabled:cursor-default disabled:opacity-60"
       >
         Follow
       </button>
@@ -63,7 +63,7 @@ export default function FollowButton({
       onClick={toggle}
       disabled={busy}
       aria-pressed
-      className="group flex-shrink-0 cursor-pointer rounded-[20px] border-[0.5px] border-[#2A2A2A] px-4 py-1.5 text-[13px] font-medium text-white transition-colors hover:border-[#7F1D1D] hover:text-[#F87171] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#2A2A2A] disabled:cursor-default disabled:opacity-60"
+      className="group flex-shrink-0 cursor-pointer rounded-[20px] border-[0.5px] border-border px-4 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:border-danger-line hover:text-danger focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border disabled:cursor-default disabled:opacity-60"
     >
       <span className="group-hover:hidden">Following</span>
       <span className="hidden group-hover:inline">Unfollow</span>

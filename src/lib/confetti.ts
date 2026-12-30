@@ -3,7 +3,8 @@
 // full-screen canvas, animates ~1.4s, removes itself. Respects
 // prefers-reduced-motion (no-op) and never throws.
 
-const COLORS = ["#22C55E", "#4ADE80", "#86EFAC", "#16A34A", "#FFFFFF"];
+import { confettiColors, getPalette } from "@/lib/palettes";
+
 const PARTICLES = 70;
 const DURATION_MS = 1400;
 const GRAVITY = 0.16;
@@ -35,6 +36,7 @@ export function burstConfetti(origin?: { x: number; y: number }): void {
   ctx.scale(dpr, dpr);
   document.body.appendChild(canvas);
 
+  const colors = confettiColors(getPalette());
   const cx = origin?.x ?? window.innerWidth / 2;
   const cy = origin?.y ?? window.innerHeight / 3;
 
@@ -48,7 +50,7 @@ export function burstConfetti(origin?: { x: number; y: number }): void {
       vx: Math.cos(angle) * speed,
       vy: Math.sin(angle) * speed,
       size: 3 + Math.random() * 4,
-      color: COLORS[Math.floor(Math.random() * COLORS.length)],
+      color: colors[Math.floor(Math.random() * colors.length)],
       rotation: Math.random() * Math.PI,
       spin: (Math.random() - 0.5) * 0.3,
     };
