@@ -8,6 +8,7 @@ import { SUPPORT_MAILTO } from "@/lib/support";
 import { updateProfile, updateTimezone } from "@/lib/mutations";
 import { isUsernameAvailable } from "@/lib/client-queries";
 import type { Profile } from "@/lib/database.types";
+import PalettePicker from "@/components/PalettePicker";
 import ThemeToggle from "@/components/ThemeToggle";
 
 // Settings page form (Step 12): edit display name / username / bio, sign out.
@@ -283,7 +284,8 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
       {/* Appearance: saved on this device, applies straight away */}
       <section className="flex flex-col gap-3 rounded-[12px] border-[0.5px] border-border bg-card p-5">
         <h2 className="text-[13px] font-medium text-foreground">Appearance</h2>
-        <div className="max-w-[320px]">
+        <div className="flex max-w-[320px] flex-col gap-3">
+          <PalettePicker />
           <ThemeToggle />
         </div>
         <p className="text-[12px] text-muted">

@@ -69,7 +69,7 @@ export default function TimerSky({
             strokeLinecap="round"
           />
           <g transform="translate(365 196)">
-            <g ref={rays} opacity="0" stroke="#FFD166" strokeWidth="4" strokeLinecap="round">
+            <g ref={rays} opacity="0" className="stroke-[var(--sun)]" strokeWidth="4" strokeLinecap="round">
               {Array.from({ length: 9 }, (_, i) => {
                 const a = Math.PI + (Math.PI * i) / 8;
                 const [c, s] = [Math.cos(a), Math.sin(a)].map((n) => Number(n.toFixed(3)));

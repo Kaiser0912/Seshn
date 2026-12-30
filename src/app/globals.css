@@ -1,8 +1,9 @@
 @import "tailwindcss";
 
 /* Theme colours. `data-theme` is set on <html> before first paint by
-   THEME_SCRIPT (lib/theme.ts). Every text/background pair used in the app is at
-   least 4.5:1, so re-check contrast when changing one. */
+   THEME_SCRIPT (lib/theme.ts). Only the neutrals live here: accent, heatmap and
+   sky colours come from the user's colour theme (lib/palettes.ts). Text is at
+   least 4.5:1 everywhere, so re-check contrast when changing one. */
 :root {
   color-scheme: light;
   --background: #f7f5f2;
@@ -12,26 +13,13 @@
   --well-strong: #ebe5dd; /* hover on a well */
   --muted: #6b635c;
   --border: #e8e3dc;
-  --accent: #c2410c;
-  --accent-strong: #9f350a;
-  --on-accent: #ffffff;
-  --accent-soft: #fdeee6;
-  --accent-line: #f3c9b3;
   --danger: #b42318;
   --danger-soft: #fdecea;
   --danger-line: #f0b8b2;
   --warning: #8a5208;
   --warning-soft: #fdf1dc;
   --warning-line: #e9c98f;
-  /* accent with alpha, spelled out: the CSS build inlines color-mix(var()) */
-  --accent-25: rgb(194 65 12 / 0.25);
-  --accent-50: rgb(194 65 12 / 0.5);
-  --accent-80: rgb(194 65 12 / 0.8);
   --heat-0: #efeae3;
-  --heat-1: #fbd3bb;
-  --heat-2: #f3a27a;
-  --heat-3: #dd6c37;
-  --heat-4: #b23a09;
 }
 
 :root[data-theme="dark"] {
@@ -43,30 +31,17 @@
   --well-strong: #363139;
   --muted: #aba4ae;
   --border: #322e35;
-  --accent: #ff9a5c;
-  --accent-strong: #ffb482;
-  --on-accent: #231f1c;
-  --accent-soft: #3a2318;
-  --accent-line: #6b3d24;
   --danger: #f98080;
   --danger-soft: #3a1b1d;
   --danger-line: #6e2a2c;
   --warning: #f5b04c;
   --warning-soft: #33260f;
   --warning-line: #5c4a1a;
-  /* accent with alpha, spelled out: the CSS build inlines color-mix(var()) */
-  --accent-25: rgb(255 154 92 / 0.25);
-  --accent-50: rgb(255 154 92 / 0.5);
-  --accent-80: rgb(255 154 92 / 0.8);
   --heat-0: #2a262d;
-  --heat-1: #5a321f;
-  --heat-2: #94502d;
-  --heat-3: #cf7540;
-  --heat-4: #ff9a5c;
 }
 
 /* The landing page keeps its own dark, green look in either theme. */
-:root:root:has(.landing) {
+:root:root:root:has(.landing) {
   color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #ffffff;
@@ -283,8 +258,8 @@ html {
 }
 
 /* ── Timer sky (components/TimerSky.tsx) ────────────────────────────────────
-   Mode colours live here and nowhere else: the feed stays neutral. White text is
-   at least 4.5:1 on every --sky and --hill. The theme tokens are re-pointed so
+   Mode colours (from lib/palettes.ts) are used here and nowhere else: the feed
+   stays neutral. White text is at least 4.5:1 on every --sky and --hill. The theme tokens are re-pointed so
    whatever sits on the sky reads as a translucent inset in either theme. */
 .sky {
   color-scheme: dark;
@@ -295,7 +270,7 @@ html {
   --well: rgb(255 255 255 / 0.14);
   --well-strong: rgb(255 255 255 / 0.22);
   --border: rgb(255 255 255 / 0.14);
-  --accent: #ffd166;
+  --accent: var(--sun);
   --accent-strong: #ffe09a;
   --on-accent: #231f1c;
   --accent-soft: rgb(255 209 102 / 0.16);
@@ -303,19 +278,16 @@ html {
   --accent-25: rgb(255 255 255 / 0.3);
   --accent-50: rgb(255 255 255 / 0.5);
   --accent-80: rgb(255 255 255 / 0.9);
-  --warning: #ffd166;
+  --warning: var(--sun);
   --warning-soft: rgb(0 0 0 / 0.22);
   --warning-line: rgb(255 209 102 / 0.4);
   background: var(--sky);
   color: var(--foreground);
   transition: background-color 0.3s;
 }
-.sky[data-mode="focus"] { --sky: #c2410c; --hill: #9a3009; --orb: #ffd166; }
-.sky[data-mode="short"] { --sky: #0f766e; --hill: #0b5c56; --orb: #fff3b0; }
-.sky[data-mode="long"] { --sky: #4c3fa3; --hill: #3a3084; --orb: #f4f1ff; }
-[data-theme="dark"] .sky[data-mode="focus"] { --sky: #8a2f0b; --hill: #6b2408; }
-[data-theme="dark"] .sky[data-mode="short"] { --sky: #0b544f; --hill: #08403c; }
-[data-theme="dark"] .sky[data-mode="long"] { --sky: #332a73; --hill: #261f58; }
+.sky[data-mode="focus"] { --sky: var(--sky-focus); --hill: var(--hill-focus); --orb: var(--sun); }
+.sky[data-mode="short"] { --sky: var(--sky-short); --hill: var(--hill-short); --orb: #fff3b0; }
+.sky[data-mode="long"] { --sky: var(--sky-long); --hill: var(--hill-long); --orb: #f4f1ff; }
 
 /* Focus view: more sky. Matches ShellGrid, which only expands from md up. */
 @media (min-width: 768px) {

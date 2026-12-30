@@ -6,6 +6,7 @@ import {
   Syne,
 } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { PALETTE_SCRIPT, paletteCss } from "@/lib/palettes";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
@@ -116,7 +117,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    // suppressHydrationWarning: THEME_SCRIPT sets data-theme before React loads.
+    // suppressHydrationWarning: the script below sets data-theme and data-palette before React loads.
     <html
       lang="en"
       suppressHydrationWarning
@@ -130,7 +131,10 @@ export default function RootLayout({
         suppressHydrationWarning
         className="min-h-full flex flex-col bg-background text-foreground"
       >
-        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <style dangerouslySetInnerHTML={{ __html: paletteCss() }} />
+        <script
+          dangerouslySetInnerHTML={{ __html: THEME_SCRIPT + ";" + PALETTE_SCRIPT }}
+        />
         {children}
         <Analytics />
       </body>

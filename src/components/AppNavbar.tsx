@@ -10,6 +10,7 @@ import { avatarColor, initials } from "@/lib/format";
 import DailyGoalRing from "@/components/DailyGoalRing";
 import InstallAppMenuItem from "@/components/InstallAppMenuItem";
 import NotificationsBell from "@/components/NotificationsBell";
+import PalettePicker from "@/components/PalettePicker";
 import ThemeToggle from "@/components/ThemeToggle";
 
 export default function AppNavbar({
@@ -155,7 +156,8 @@ export default function AppNavbar({
                 <Settings size={15} aria-hidden />
                 Settings
               </Link>
-              <div className="px-2 py-1.5">
+              <div className="flex flex-col gap-1 px-2 py-1.5">
+                <PalettePicker />
                 <ThemeToggle />
               </div>
               {/* Hidden unless the browser offers an install path (Step 25). */}
