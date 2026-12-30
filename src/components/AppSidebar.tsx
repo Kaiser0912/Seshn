@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import TimerCard from "@/components/TimerCard";
+import TimerSky from "@/components/TimerSky";
 import StreakCard from "@/components/StreakCard";
 import FriendsActivityCard from "@/components/FriendsActivityCard";
 
@@ -45,30 +46,31 @@ function FriendsSkeleton() {
 // old `order` reflow + the md-gated inner wrapper are gone with it).
 export default function AppSidebar({ userId }: { userId: string }) {
   return (
-    <aside className="scrollbar-slim hidden flex-col p-4 md:flex md:overflow-y-auto">
-      {/* Focus view (data-expanded on ShellGrid): one centered column, timer
-          first, then Streak and Friends. `my-auto` centers it vertically when
-          it fits and collapses to 0 when it doesn't (no clipping, unlike
-          justify-center). `data-focus-column` marks the area where clicks do
-          NOT exit focus view (ShellGrid's click-outside check). */}
-      <div
-        data-focus-column
-        className="flex flex-col gap-3 group-data-[expanded=true]/shell:mx-auto group-data-[expanded=true]/shell:my-auto group-data-[expanded=true]/shell:w-full group-data-[expanded=true]/shell:max-w-[520px] group-data-[expanded=true]/shell:gap-6 group-data-[expanded=true]/shell:py-10 group-data-[expanded=true]/shell:motion-safe:animate-[focus-view-in_200ms_ease-out]"
-      >
-        <TimerCard userId={userId} />
-        <div className="flex flex-col gap-3">
-          <Suspense fallback={<StreakSkeleton />}>
-            <StreakCard userId={userId} />
-          </Suspense>
-          <Suspense fallback={<FriendsSkeleton />}>
-            <FriendsActivityCard userId={userId} />
-          </Suspense>
+    <aside className="hidden [scrollbar-width:none] md:block md:overflow-y-auto [&::-webkit-scrollbar]:hidden">
+      <TimerSky>
+        {/* Focus view (data-expanded on ShellGrid): one centered column, timer
+            first, then Streak and Friends. Top-aligned, because the sky's horizon
+            is a fixed distance from the top. `data-focus-column` marks the area
+            where clicks do NOT exit focus view (ShellGrid's click-outside check). */}
+        <div
+          data-focus-column
+          className="flex flex-col gap-3 p-4 group-data-[expanded=true]/shell:mx-auto group-data-[expanded=true]/shell:w-full group-data-[expanded=true]/shell:max-w-[520px] group-data-[expanded=true]/shell:gap-5 group-data-[expanded=true]/shell:motion-safe:animate-[focus-view-in_200ms_ease-out]"
+        >
+          <TimerCard userId={userId} />
+          <div className="flex flex-col gap-3">
+            <Suspense fallback={<StreakSkeleton />}>
+              <StreakCard userId={userId} />
+            </Suspense>
+            <Suspense fallback={<FriendsSkeleton />}>
+              <FriendsActivityCard userId={userId} />
+            </Suspense>
+          </div>
+          <p className="hidden text-center text-[11px] text-muted group-data-[expanded=true]/shell:block">
+            Press <kbd className="text-muted">Esc</kbd> or click outside to exit
+            focus view
+          </p>
         </div>
-        <p className="hidden text-center text-[11px] text-muted group-data-[expanded=true]/shell:block">
-          Press <kbd className="text-muted">Esc</kbd> or click outside to exit
-          focus view
-        </p>
-      </div>
+      </TimerSky>
     </aside>
   );
 }

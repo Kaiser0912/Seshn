@@ -176,37 +176,20 @@ export default function TimerCard({
   const idle = t.phase === "idle";
   const onBreak = t.phase === "break";
   const label = phaseLabel(t);
-  // Focus view scales the whole card for its centered stage, not just the
-  // clock; the sidebar keeps the compact mockup sizes. 96px is the display
-  // ceiling; tracking stays within -0.04em so the digits don't touch.
-  const sz = expanded
-    ? {
-        card: "p-6",
-        clock: "mt-4 mb-6 text-[96px] tracking-[-0.03em]",
-        bar: "mb-5 h-1",
-        dots: "mb-6 gap-2",
-        primary: "min-h-[48px] text-[14px]",
-        restart: "min-h-[48px] w-[48px]",
-        secondary: "min-h-[44px] text-[13px]",
-      }
-    : {
-        card: "p-4",
-        clock: "mt-1 mb-3 text-[42px] tracking-[-2px]",
-        bar: "mb-3.5 h-[3px]",
-        dots: "mb-3.5 gap-1.5",
-        primary: "min-h-[42px] text-[13px]",
-        restart: "min-h-[42px] w-[42px]",
-        secondary: "min-h-[38px] text-[12px]",
-      };
+  const ghost =
+    "flex cursor-pointer items-center justify-center gap-1.5 rounded-[14px] bg-card font-medium text-foreground transition-colors hover:bg-well-strong disabled:cursor-not-allowed disabled:opacity-50";
+  const icon =
+    "min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full text-foreground transition-colors hover:bg-well";
 
+  // Sits directly on TimerSky: no card of its own. The header is 44px tall and
+  // the parent pads 16px, so the clock starts just under the sky's horizon.
   return (
-    <div
-      ref={cardRef}
-      className={`rounded-[12px] border-[0.5px] border-border bg-card ${sz.card}`}
-    >
-      <div className="mb-3.5 flex items-center justify-between">
-        <span className="text-[13px] font-medium text-foreground">Your session</span>
-        <div className="flex items-center gap-1.5">
+    <div ref={cardRef}>
+      <div className="flex h-11 items-center justify-between">
+        <span className="rounded-full bg-card px-3.5 py-1.5 text-[13px] font-medium text-foreground">
+          {label}
+        </span>
+        <div className="flex items-center">
           {effects && (
             <button
               type="button"
@@ -219,12 +202,12 @@ export default function TimerCard({
                   ? "Exit focus view (Esc)"
                   : "Focus view: hide the feed (F)"
               }
-              className="hidden min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 md:flex"
+              className={`hidden md:flex ${icon}`}
             >
               {expanded ? (
-                <Minimize2 size={14} aria-hidden />
+                <Minimize2 size={17} aria-hidden />
               ) : (
-                <Maximize2 size={14} aria-hidden />
+                <Maximize2 size={17} aria-hidden />
               )}
             </button>
           )}
@@ -235,13 +218,10 @@ export default function TimerCard({
             onClick={() => setShowSettings(true)}
             aria-label="Timer settings"
             aria-haspopup="dialog"
-            className="flex min-h-[44px] min-w-[44px] cursor-pointer items-center justify-center rounded-full text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
+            className={`flex ${icon}`}
           >
-            <Settings size={14} aria-hidden />
+            <Settings size={17} aria-hidden />
           </button>
-          <span className="rounded-[20px] border-[0.5px] border-accent-line bg-accent-soft px-2 py-[3px] text-[10px] text-accent">
-            {label}
-          </span>
         </div>
       </div>
 
@@ -255,53 +235,35 @@ export default function TimerCard({
         )}
       </AnimatePresence>
 
+      {/* The open sky. TimerSky draws the sun; this carries its meaning. */}
+      <div
+        role="progressbar"
+        aria-label={`${label} progress`}
+        aria-valuemin={0}
+        aria-valuemax={100}
+        aria-valuenow={percent}
+        className="h-[calc(var(--horizon)-30px)]"
+      />
+
       <div
         role="timer"
         aria-live="off"
         aria-label={`${label} — ${t.clock} remaining`}
-        className={`text-center font-bold leading-none text-foreground tabular-nums ${sz.clock}`}
+        className={`text-center font-heading font-bold leading-none tracking-[-0.03em] text-foreground tabular-nums ${
+          expanded ? "text-[128px]" : "text-[72px] lg:text-[88px]"
+        }`}
       >
         {t.clock}
       </div>
 
-      <div
-        role="progressbar"
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percent}
-        className={`overflow-hidden rounded-[2px] bg-border ${sz.bar}`}
-      >
-        <div
-          className="h-full rounded-[2px] bg-accent transition-[width] duration-1000 ease-linear motion-reduce:transition-none"
-          style={{ width: `${percent}%` }}
-        />
-      </div>
-
-      <div className={`flex flex-wrap justify-center ${sz.dots}`}>
-        {Array.from({ length: goal }).map((_, i) => (
-          <motion.span
-            key={`${i}-${i < filledDots}`}
-            aria-hidden
-            initial={i < filledDots ? { scale: 0 } : false}
-            animate={{ scale: 1 }}
-            transition={{ type: "spring", stiffness: 500, damping: 20 }}
-            className={`h-[9px] w-[9px] rounded-full ${
-              i < filledDots
-                ? "bg-accent shadow-[0_0_6px_var(--accent-50)]"
-                : "bg-border"
-            }`}
-          />
-        ))}
-      </div>
-
-      <div className="flex gap-2">
+      <div className="mt-5 flex gap-2">
         <button
           type="button"
           onClick={onPrimary}
           aria-keyshortcuts="Space"
-          className={`flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-[8px] bg-accent font-medium text-on-accent transition-opacity hover:opacity-90 ${sz.primary}`}
+          className="flex min-h-[56px] flex-1 cursor-pointer items-center justify-center gap-2 rounded-[16px] bg-white font-heading text-[19px] font-bold text-[#231F1C] transition-transform hover:bg-white/90 active:scale-[0.985] motion-reduce:transition-none"
         >
-          <PrimaryIcon size={15} aria-hidden />
+          <PrimaryIcon size={18} fill="currentColor" aria-hidden />
           {primaryLabel}
         </button>
         <button
@@ -310,93 +272,64 @@ export default function TimerCard({
           disabled={idle}
           aria-label="Restart current timer"
           title="Restart the current timer (keeps your session)"
-          className={`flex cursor-pointer items-center justify-center rounded-[8px] border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground disabled:cursor-not-allowed disabled:opacity-40 ${sz.restart}`}
+          className={`w-[56px] ${ghost}`}
         >
-          <RefreshCw size={15} aria-hidden />
+          <RefreshCw size={18} aria-hidden />
         </button>
       </div>
 
-      {/* Skip the break straight into the next focus block. */}
-      <AnimatePresence>
-        {onBreak && (
-          <motion.button
-            type="button"
-            onClick={t.skipBreak}
-            aria-keyshortcuts="S"
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.18 }}
-            className={`mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[8px] border-[0.5px] border-border bg-well font-medium text-muted transition-colors hover:text-foreground ${sz.secondary}`}
-          >
-            <SkipForward size={13} aria-hidden />
-            Skip break
-          </motion.button>
-        )}
-      </AnimatePresence>
-
-      {/* End the session — opens the wrap-up where you post or discard it. Only
-          meaningful once one's underway. */}
-      <AnimatePresence>
+      {/* Break: skip into the next focus block. Any session: end it, which opens
+          the wrap-up where you post or discard it. */}
+      <AnimatePresence initial={false}>
         {!idle && (
-          <motion.button
-            type="button"
-            onClick={onEndSession}
-            aria-keyshortcuts="E"
+          <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: 4 }}
             transition={{ duration: 0.18 }}
-            className={`mt-2 flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-[8px] border-[0.5px] border-accent-line bg-accent-soft font-medium text-accent transition-colors hover:border-accent ${sz.secondary}`}
+            className="mt-2 flex gap-2"
           >
-            <Square size={13} aria-hidden />
-            End session
-          </motion.button>
+            {onBreak && (
+              <button
+                type="button"
+                onClick={t.skipBreak}
+                aria-keyshortcuts="S"
+                className={`min-h-[44px] flex-1 text-[14px] ${ghost}`}
+              >
+                <SkipForward size={15} aria-hidden />
+                Skip break
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={onEndSession}
+              aria-keyshortcuts="E"
+              className={`min-h-[44px] flex-1 text-[14px] ${ghost}`}
+            >
+              <Square size={14} aria-hidden />
+              End session
+            </button>
+          </motion.div>
         )}
       </AnimatePresence>
 
-      {expanded ? (
-        // Focus view: a divider row instead of a card nested inside the card,
-        // with neutral labels that clear 4.5:1 on the card.
-        <div className="mt-6 flex justify-center gap-12 border-t-[0.5px] border-border pt-5 text-center">
-          <div>
-            <div className="text-[22px] font-semibold text-accent tabular-nums">
-              {t.pomodorosCompleted}
-            </div>
-            <div className="mt-0.5 text-[11px] text-muted">Pomodoros</div>
-          </div>
-          <div>
-            <div className="text-[22px] font-semibold text-accent tabular-nums">
-              {t.focusMinutes} min
-            </div>
-            <div className="mt-0.5 text-[11px] text-muted">Focus time</div>
-          </div>
-        </div>
-      ) : (
-        <div className="mt-2.5 rounded-[8px] border-[0.5px] border-accent-line bg-accent-soft px-3 py-2.5">
-          <p className="mb-1.5 text-[10px] uppercase tracking-[0.06em] text-accent">
-            This session
-          </p>
-          <div className="flex gap-4">
-            <div>
-              <div className="text-[18px] font-semibold text-accent tabular-nums">
-                {t.pomodorosCompleted}
-              </div>
-              <div className="text-[10px] uppercase tracking-[0.05em] text-muted">
-                Pomodoros
-              </div>
-            </div>
-            <div>
-              <div className="text-[18px] font-semibold text-accent tabular-nums">
-                {t.focusMinutes} min
-              </div>
-              <div className="text-[10px] uppercase tracking-[0.05em] text-muted">
-                Focus time
-              </div>
-            </div>
-          </div>
-        </div>
-      )}
+      <div className="mt-5 flex flex-wrap justify-center gap-2">
+        {Array.from({ length: goal }).map((_, i) => (
+          <motion.span
+            key={`${i}-${i < filledDots}`}
+            aria-hidden
+            initial={i < filledDots ? { scale: 0 } : false}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 500, damping: 20 }}
+            className={`h-3 w-3 rounded-full border-2 ${
+              i < filledDots ? "border-accent bg-accent" : "border-white/60"
+            }`}
+          />
+        ))}
+      </div>
+      <p className="mb-2 mt-2.5 text-center text-[13px] text-foreground tabular-nums">
+        {t.pomodorosCompleted} of {goal} pomodoros · {t.focusMinutes} min focused
+      </p>
     </div>
   );
 }

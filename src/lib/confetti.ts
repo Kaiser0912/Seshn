@@ -3,7 +3,7 @@
 // full-screen canvas, animates ~1.4s, removes itself. Respects
 // prefers-reduced-motion (no-op) and never throws.
 
-const COLORS = ["#22C55E", "#4ADE80", "#86EFAC", "#16A34A", "#FFFFFF"];
+const COLORS = ["#FFD166", "#FF9A5C", "#FFF3B0", "#F26B2E", "#FFFFFF"];
 const PARTICLES = 70;
 const DURATION_MS = 1400;
 const GRAVITY = 0.16;

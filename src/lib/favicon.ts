@@ -1,5 +1,5 @@
 // Timer favicon dot (Step 15). While a session runs the tab icon becomes a
-// solid status dot (green = running, gray = paused) so the timer stays
+// solid status dot (mode colour = running, gray = paused) so the timer stays
 // glanceable from another tab. Next.js emits the real icon links
 // from src/app/favicon.ico + icon.svg. React owns those elements and removes
 // them itself on navigation, so they must stay in <head>: detaching them made

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
 import { Minus, Plus, Volume2, VolumeX, X } from "lucide-react";
@@ -148,7 +149,8 @@ export default function TimerSettingsModal({
     onClose();
   }
 
-  return (
+  // Portalled out of the timer sky, whose colour tokens it would inherit.
+  return createPortal(
     <motion.div
       role="presentation"
       initial={{ opacity: 0 }}
@@ -439,7 +441,8 @@ export default function TimerSettingsModal({
           )}
         </div>
       </motion.div>
-    </motion.div>
+    </motion.div>,
+    document.body,
   );
 }
 

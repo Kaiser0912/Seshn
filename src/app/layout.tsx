@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  DM_Sans,
+  JetBrains_Mono,
+  Syne,
+} from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
@@ -14,6 +19,13 @@ const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
+});
+
+// App headings, the timer clock and its main button.
+const bricolage = Bricolage_Grotesque({
+  variable: "--font-bricolage",
+  subsets: ["latin"],
+  weight: ["500", "700"],
 });
 
 const jetbrainsMono = JetBrains_Mono({
@@ -108,7 +120,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${syne.variable} ${dmSans.variable} ${bricolage.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       {/* suppressHydrationWarning: browser extensions (Grammarly, etc.) inject
           data-* attributes onto <body> before React hydrates, which the server

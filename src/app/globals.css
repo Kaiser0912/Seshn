@@ -103,6 +103,7 @@
   --font-display: var(--font-syne);
   --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-mono);
+  --font-heading: var(--font-bricolage), var(--font-dm-sans), sans-serif;
 }
 
 html,
@@ -128,6 +129,10 @@ body {
    base — this just guarantees nothing keyboard-focusable is ever invisible.
    Inputs that use `focus:outline-none` keep their green-border indicator. */
 @layer base {
+  /* App headings. The landing page sets its own display font. */
+  :root:not(:has(.landing)) :is(h1, h2) {
+    font-family: var(--font-bricolage), var(--font-dm-sans), sans-serif;
+  }
   :focus-visible {
     outline: 2px solid var(--accent-80);
     outline-offset: 2px;
@@ -275,4 +280,47 @@ html {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+/* ── Timer sky (components/TimerSky.tsx) ────────────────────────────────────
+   Mode colours live here and nowhere else: the feed stays neutral. White text is
+   at least 4.5:1 on every --sky and --hill. The theme tokens are re-pointed so
+   whatever sits on the sky reads as a translucent inset in either theme. */
+.sky {
+  color-scheme: dark;
+  --horizon: 236px;
+  --foreground: #ffffff;
+  --muted: rgb(255 255 255 / 0.85);
+  --card: rgb(0 0 0 / 0.22);
+  --well: rgb(255 255 255 / 0.14);
+  --well-strong: rgb(255 255 255 / 0.22);
+  --border: rgb(255 255 255 / 0.14);
+  --accent: #ffd166;
+  --accent-strong: #ffe09a;
+  --on-accent: #231f1c;
+  --accent-soft: rgb(255 209 102 / 0.16);
+  --accent-line: rgb(255 209 102 / 0.4);
+  --accent-25: rgb(255 255 255 / 0.3);
+  --accent-50: rgb(255 255 255 / 0.5);
+  --accent-80: rgb(255 255 255 / 0.9);
+  --warning: #ffd166;
+  --warning-soft: rgb(0 0 0 / 0.22);
+  --warning-line: rgb(255 209 102 / 0.4);
+  background: var(--sky);
+  color: var(--foreground);
+  transition: background-color 0.3s;
+}
+.sky[data-mode="focus"] { --sky: #c2410c; --hill: #9a3009; --orb: #ffd166; }
+.sky[data-mode="short"] { --sky: #0f766e; --hill: #0b5c56; --orb: #fff3b0; }
+.sky[data-mode="long"] { --sky: #4c3fa3; --hill: #3a3084; --orb: #f4f1ff; }
+[data-theme="dark"] .sky[data-mode="focus"] { --sky: #8a2f0b; --hill: #6b2408; }
+[data-theme="dark"] .sky[data-mode="short"] { --sky: #0b544f; --hill: #08403c; }
+[data-theme="dark"] .sky[data-mode="long"] { --sky: #332a73; --hill: #261f58; }
+
+/* Focus view: more sky. Matches ShellGrid, which only expands from md up. */
+@media (min-width: 768px) {
+  [data-expanded="true"] .sky { --horizon: 320px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky { transition: none; }
 }
