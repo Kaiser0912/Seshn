@@ -1,12 +1,84 @@
 @import "tailwindcss";
 
+/* Theme colours. `data-theme` is set on <html> before first paint by
+   THEME_SCRIPT (lib/theme.ts). Every text/background pair used in the app is at
+   least 4.5:1, so re-check contrast when changing one. */
 :root {
+  color-scheme: light;
+  --background: #f7f5f2;
+  --foreground: #231f1c;
+  --card: #ffffff;
+  --well: #f4f0eb; /* insets, inputs, quiet buttons */
+  --well-strong: #ebe5dd; /* hover on a well */
+  --muted: #6b635c;
+  --border: #e8e3dc;
+  --accent: #c2410c;
+  --accent-strong: #9f350a;
+  --on-accent: #ffffff;
+  --accent-soft: #fdeee6;
+  --accent-line: #f3c9b3;
+  --danger: #b42318;
+  --danger-soft: #fdecea;
+  --danger-line: #f0b8b2;
+  --warning: #8a5208;
+  --warning-soft: #fdf1dc;
+  --warning-line: #e9c98f;
+  /* accent with alpha, spelled out: the CSS build inlines color-mix(var()) */
+  --accent-25: rgb(194 65 12 / 0.25);
+  --accent-50: rgb(194 65 12 / 0.5);
+  --accent-80: rgb(194 65 12 / 0.8);
+  --heat-0: #efeae3;
+  --heat-1: #fbd3bb;
+  --heat-2: #f3a27a;
+  --heat-3: #dd6c37;
+  --heat-4: #b23a09;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #151316;
+  --foreground: #f6f3f7;
+  --card: #201d22;
+  --well: #2a262d;
+  --well-strong: #363139;
+  --muted: #aba4ae;
+  --border: #322e35;
+  --accent: #ff9a5c;
+  --accent-strong: #ffb482;
+  --on-accent: #231f1c;
+  --accent-soft: #3a2318;
+  --accent-line: #6b3d24;
+  --danger: #f98080;
+  --danger-soft: #3a1b1d;
+  --danger-line: #6e2a2c;
+  --warning: #f5b04c;
+  --warning-soft: #33260f;
+  --warning-line: #5c4a1a;
+  /* accent with alpha, spelled out: the CSS build inlines color-mix(var()) */
+  --accent-25: rgb(255 154 92 / 0.25);
+  --accent-50: rgb(255 154 92 / 0.5);
+  --accent-80: rgb(255 154 92 / 0.8);
+  --heat-0: #2a262d;
+  --heat-1: #5a321f;
+  --heat-2: #94502d;
+  --heat-3: #cf7540;
+  --heat-4: #ff9a5c;
+}
+
+/* The landing page keeps its own dark, green look in either theme. */
+:root:root:has(.landing) {
+  color-scheme: dark;
   --background: #0a0a0a;
   --foreground: #ffffff;
   --accent: #22c55e;
   --muted: #888888;
   --card: #141414;
   --border: #2a2a2a;
+  --on-accent: #0a0a0a;
+  /* accent with alpha, spelled out: the CSS build inlines color-mix(var()) */
+  --accent-25: rgb(34 197 94 / 0.25);
+  --accent-50: rgb(34 197 94 / 0.5);
+  --accent-80: rgb(34 197 94 / 0.8);
 }
 
 @theme inline {
@@ -16,6 +88,18 @@
   --color-muted: var(--muted);
   --color-card: var(--card);
   --color-border: var(--border);
+  --color-well: var(--well);
+  --color-well-strong: var(--well-strong);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-line: var(--danger-line);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-line: var(--warning-line);
   --font-display: var(--font-syne);
   --font-sans: var(--font-dm-sans);
   --font-mono: var(--font-mono);
@@ -34,8 +118,8 @@ body {
 }
 
 ::selection {
-  background: #22c55e;
-  color: #0a0a0a;
+  background: var(--accent);
+  color: var(--on-accent);
 }
 
 /* Step 26 interaction sweep: a visible keyboard-focus ring on EVERY focusable
@@ -45,7 +129,7 @@ body {
    Inputs that use `focus:outline-none` keep their green-border indicator. */
 @layer base {
   :focus-visible {
-    outline: 2px solid rgb(34 197 94 / 0.7);
+    outline: 2px solid var(--accent-80);
     outline-offset: 2px;
   }
 }
@@ -140,8 +224,8 @@ body {
 
 /* ── Seshn scrollbar ────────────────────────────────────────────────────────
    A brand-tinted, pill-shaped scrollbar used across the whole app — a
-   translucent green thumb floating on a transparent track that lights up to
-   full #22C55E as you grab it. The 2px transparent border + padding-box clip
+   translucent accent thumb floating on a transparent track that lights up to
+   the full accent as you grab it. The 2px transparent border + padding-box clip
    leave a gutter down each side so the thumb reads as a rounded pill, not a
    flush bar. `.scrollbar-slim` is a narrower variant for compact side panels
    (sidebar, inbox, friend lists). */
@@ -153,17 +237,17 @@ body {
   background: transparent;
 }
 *::-webkit-scrollbar-thumb {
-  background-color: rgba(34, 197, 94, 0.25);
+  background-color: var(--accent-25);
   background-clip: padding-box;
   border: 2px solid transparent;
   border-radius: 9999px;
   transition: background-color 0.18s ease;
 }
 *::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(34, 197, 94, 0.5);
+  background-color: var(--accent-50);
 }
 *::-webkit-scrollbar-thumb:active {
-  background-color: rgba(34, 197, 94, 0.8);
+  background-color: var(--accent-80);
 }
 *::-webkit-scrollbar-corner {
   background: transparent;
@@ -172,14 +256,14 @@ body {
 /* Firefox — thin, same brand thumb on a transparent track. */
 html {
   scrollbar-width: thin;
-  scrollbar-color: rgba(34, 197, 94, 0.35) transparent;
+  scrollbar-color: var(--accent-25) transparent;
 }
 
 /* Slim variant for compact panels — narrower, thinner gutter, same brand thumb
    (colour + hover/active states inherited from the rules above). */
 .scrollbar-slim::-webkit-scrollbar { width: 6px; height: 6px; }
 .scrollbar-slim::-webkit-scrollbar-thumb { border-width: 1px; }
-.scrollbar-slim { scrollbar-width: thin; scrollbar-color: rgba(34, 197, 94, 0.35) transparent; }
+.scrollbar-slim { scrollbar-width: thin; scrollbar-color: var(--accent-25) transparent; }
 
 /* Focus view entrance (sidebar content when the timer column expands) */
 @keyframes focus-view-in {

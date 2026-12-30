@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Syne, DM_Sans, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
+import { THEME_SCRIPT } from "@/lib/theme";
 import "./globals.css";
 
 const syne = Syne({
@@ -89,8 +90,12 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
-  colorScheme: "dark",
+  // The navbar surface per theme. THEME_SCRIPT overrides these when the user has
+  // picked a theme; `color-scheme` itself lives in globals.css.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#FFFFFF" },
+    { media: "(prefers-color-scheme: dark)", color: "#201D22" },
+  ],
 };
 
 export default function RootLayout({
@@ -99,8 +104,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
+    // suppressHydrationWarning: THEME_SCRIPT sets data-theme before React loads.
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${syne.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       {/* suppressHydrationWarning: browser extensions (Grammarly, etc.) inject
@@ -109,8 +116,9 @@ export default function RootLayout({
           not its children. */}
       <body
         suppressHydrationWarning
-        className="min-h-full flex flex-col bg-[#0A0A0A] text-white"
+        className="min-h-full flex flex-col bg-background text-foreground"
       >
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         {children}
         <Analytics />
       </body>

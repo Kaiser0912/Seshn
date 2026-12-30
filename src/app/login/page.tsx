@@ -34,7 +34,7 @@ export default async function LoginPage({
         >
           <span
             aria-hidden="true"
-            className="h-2 w-2 rounded-full bg-[#22C55E]"
+            className="h-2 w-2 rounded-full bg-accent"
           />
           Seshn
         </Link>
@@ -44,14 +44,14 @@ export default async function LoginPage({
         >
           Welcome to Seshn.
         </h1>
-        <p className="mt-3 text-[#888888]">
+        <p className="mt-3 text-muted">
           Sign in to track your focus and see what your friends are grinding.
         </p>
 
         {error === "auth" && (
           <p
             role="alert"
-            className="mt-6 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-400"
+            className="mt-6 rounded-xl border border-danger-line bg-danger-soft px-4 py-3 text-sm text-danger"
           >
             Sign-in didn&apos;t complete. Please try again.
           </p>
@@ -61,7 +61,7 @@ export default async function LoginPage({
           <GoogleSignInButton />
         </div>
 
-        <p className="mt-8 text-xs text-[#8A8A8A]">
+        <p className="mt-8 text-xs text-muted">
           By continuing you agree to focus honestly. No cheating — just
           discipline made visible.
         </p>

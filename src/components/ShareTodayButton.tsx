@@ -42,10 +42,10 @@ export default function ShareTodayButton() {
         onClick={handleShare}
         disabled={busy}
         aria-label="Share today's focus"
-        className="flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[20px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-3.5 py-1.5 text-[13px] font-medium text-white transition-colors hover:border-[#22C55E] hover:text-[#22C55E] disabled:cursor-not-allowed disabled:opacity-60"
+        className="flex min-h-[34px] cursor-pointer items-center gap-1.5 rounded-[20px] border-[0.5px] border-border bg-well px-3.5 py-1.5 text-[13px] font-medium text-foreground transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-60"
       >
         {done ? (
-          <Check size={14} className="text-[#22C55E]" aria-hidden />
+          <Check size={14} className="text-accent" aria-hidden />
         ) : busy ? (
           <Loader2 size={14} className="animate-spin" aria-hidden />
         ) : (
@@ -54,7 +54,7 @@ export default function ShareTodayButton() {
         {done || (busy ? "Creating…" : "Share")}
       </button>
       {error && (
-        <span role="alert" className="text-[11px] text-red-400">
+        <span role="alert" className="text-[11px] text-danger">
           {error}
         </span>
       )}

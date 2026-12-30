@@ -10,13 +10,13 @@ export default function VisibilityBadge({
 }) {
   if (visibility === "public") {
     return (
-      <span className="ml-auto rounded-[20px] border-[0.5px] border-[#22C55E33] px-2 py-[2px] text-[10px] text-[#22C55E]">
+      <span className="ml-auto rounded-[20px] border-[0.5px] border-accent/30 px-2 py-[2px] text-[10px] text-accent">
         Public
       </span>
     );
   }
   return (
-    <span className="ml-auto rounded-[20px] border-[0.5px] border-[#2A2A2A] px-2 py-[2px] text-[10px] capitalize text-[#888888]">
+    <span className="ml-auto rounded-[20px] border-[0.5px] border-border px-2 py-[2px] text-[10px] capitalize text-muted">
       {visibility}
     </span>
   );

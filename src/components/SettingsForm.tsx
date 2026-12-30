@@ -8,6 +8,7 @@ import { SUPPORT_MAILTO } from "@/lib/support";
 import { updateProfile, updateTimezone } from "@/lib/mutations";
 import { isUsernameAvailable } from "@/lib/client-queries";
 import type { Profile } from "@/lib/database.types";
+import ThemeToggle from "@/components/ThemeToggle";
 
 // Settings page form (Step 12): edit display name / username / bio, sign out.
 // Writes go through the browser client (`updateProfile`) — RLS scopes the update
@@ -23,8 +24,8 @@ const BIO_MAX = 160;
 type Availability = "idle" | "checking" | "available" | "taken";
 
 const inputClass =
-  "w-full rounded-[10px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-3 py-2.5 text-[13px] text-white placeholder:text-[#8A8A8A] outline-none transition-colors focus:border-[#22C55E] disabled:opacity-60";
-const labelClass = "text-[12px] font-medium text-[#888888]";
+  "w-full rounded-[10px] border-[0.5px] border-border bg-well px-3 py-2.5 text-[13px] text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent disabled:opacity-60";
+const labelClass = "text-[12px] font-medium text-muted";
 
 export default function SettingsForm({ profile }: { profile: Profile }) {
   const router = useRouter();
@@ -140,9 +141,9 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
       <form
         onSubmit={save}
         noValidate
-        className="flex flex-col gap-4 rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5"
+        className="flex flex-col gap-4 rounded-[12px] border-[0.5px] border-border bg-card p-5"
       >
-        <h2 className="text-[13px] font-medium text-white">Profile</h2>
+        <h2 className="text-[13px] font-medium text-foreground">Profile</h2>
 
         <div className="flex flex-col gap-1.5">
           <label htmlFor="displayName" className={labelClass}>
@@ -162,8 +163,8 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
           <label htmlFor="username" className={labelClass}>
             Username
           </label>
-          <div className="flex items-center rounded-[10px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-3 transition-colors focus-within:border-[#22C55E]">
-            <span aria-hidden className="text-[13px] text-[#8A8A8A]">
+          <div className="flex items-center rounded-[10px] border-[0.5px] border-border bg-well px-3 transition-colors focus-within:border-accent">
+            <span aria-hidden className="text-[13px] text-muted">
               @
             </span>
             <input
@@ -178,18 +179,18 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
               autoComplete="off"
               spellCheck={false}
               disabled={saving}
-              className="w-full bg-transparent py-2.5 pl-1 text-[13px] text-white outline-none disabled:opacity-60"
+              className="w-full bg-transparent py-2.5 pl-1 text-[13px] text-foreground outline-none disabled:opacity-60"
             />
             {usernameChanged && usernameValid && (
               <span aria-hidden className="pl-2">
                 {availability === "checking" && (
-                  <Loader2 size={14} className="animate-spin text-[#8A8A8A]" />
+                  <Loader2 size={14} className="animate-spin text-muted" />
                 )}
                 {availability === "available" && (
-                  <Check size={14} className="text-[#22C55E]" />
+                  <Check size={14} className="text-accent" />
                 )}
                 {availability === "taken" && (
-                  <X size={14} className="text-[#F87171]" />
+                  <X size={14} className="text-danger" />
                 )}
               </span>
             )}
@@ -198,10 +199,10 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
             aria-live="polite"
             className={`text-[11px] ${
               usernameChanged && availability === "taken"
-                ? "text-[#F87171]"
+                ? "text-danger"
                 : usernameChanged && availability === "available"
-                  ? "text-[#22C55E]"
-                  : "text-[#8A8A8A]"
+                  ? "text-accent"
+                  : "text-muted"
             }`}
           >
             {usernameChanged && availability === "taken"
@@ -226,7 +227,7 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
             placeholder="A line about what you're focusing on."
             className={`${inputClass} resize-none`}
           />
-          <p className="text-right text-[10px] tabular-nums text-[#8A8A8A]">
+          <p className="text-right text-[10px] tabular-nums text-muted">
             {bio.length}/{BIO_MAX}
           </p>
         </div>
@@ -234,18 +235,18 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
         {/* Timezone is auto-detected from the device — shown read-only. */}
         <div className="flex flex-col gap-1.5">
           <span className={labelClass}>Timezone</span>
-          <div className="flex items-center justify-between rounded-[10px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-3 py-2.5">
-            <span className="text-[13px] text-white">{profile.timezone}</span>
-            <span className="text-[11px] text-[#8A8A8A]">From your device</span>
+          <div className="flex items-center justify-between rounded-[10px] border-[0.5px] border-border bg-well px-3 py-2.5">
+            <span className="text-[13px] text-foreground">{profile.timezone}</span>
+            <span className="text-[11px] text-muted">From your device</span>
           </div>
-          <p className="text-[11px] text-[#8A8A8A]">
+          <p className="text-[11px] text-muted">
             Sets your day boundary for streaks and daily focus totals. Updated
             automatically from your device.
           </p>
         </div>
 
         {error && (
-          <p role="alert" className="text-[12px] text-[#F87171]">
+          <p role="alert" className="text-[12px] text-danger">
             {error}
           </p>
         )}
@@ -254,40 +255,51 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
           <button
             type="submit"
             disabled={saving || availability === "checking"}
-            className="cursor-pointer rounded-[20px] bg-[#22C55E] px-4 py-2 text-[13px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055] disabled:cursor-default disabled:opacity-60"
+            className="cursor-pointer rounded-[20px] bg-accent px-4 py-2 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-strong disabled:cursor-default disabled:opacity-60"
           >
             {saving ? "Saving…" : "Save changes"}
           </button>
           {saved && !saving && (
-            <span className="text-[12px] text-[#22C55E]">Saved</span>
+            <span className="text-[12px] text-accent">Saved</span>
           )}
         </div>
       </form>
 
       {/* Help & support */}
-      <section className="flex flex-col gap-3 rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5">
-        <h2 className="text-[13px] font-medium text-white">Help & support</h2>
-        <p className="text-[12px] text-[#8A8A8A]">
+      <section className="flex flex-col gap-3 rounded-[12px] border-[0.5px] border-border bg-card p-5">
+        <h2 className="text-[13px] font-medium text-foreground">Help & support</h2>
+        <p className="text-[12px] text-muted">
           Found a bug or have a question? Email me — I read everything.
         </p>
         <a
           href={SUPPORT_MAILTO}
-          className="inline-flex w-fit items-center gap-2 rounded-[10px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-3.5 py-2 text-[13px] text-[#888888] transition-colors hover:text-white"
+          className="inline-flex w-fit items-center gap-2 rounded-[10px] border-[0.5px] border-border bg-well px-3.5 py-2 text-[13px] text-muted transition-colors hover:text-foreground"
         >
           <Mail size={14} aria-hidden />
           Contact support
         </a>
       </section>
 
+      {/* Appearance: saved on this device, applies straight away */}
+      <section className="flex flex-col gap-3 rounded-[12px] border-[0.5px] border-border bg-card p-5">
+        <h2 className="text-[13px] font-medium text-foreground">Appearance</h2>
+        <div className="max-w-[320px]">
+          <ThemeToggle />
+        </div>
+        <p className="text-[12px] text-muted">
+          System follows your device. Saved on this device only.
+        </p>
+      </section>
+
       {/* Account */}
-      <section className="flex flex-col gap-4 rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5">
-        <h2 className="text-[13px] font-medium text-white">Account</h2>
+      <section className="flex flex-col gap-4 rounded-[12px] border-[0.5px] border-border bg-card p-5">
+        <h2 className="text-[13px] font-medium text-foreground">Account</h2>
 
         <button
           type="button"
           onClick={signOut}
           disabled={signingOut}
-          className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-[10px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-3.5 py-2 text-[13px] text-[#888888] transition-colors hover:text-white disabled:opacity-60"
+          className="inline-flex w-fit cursor-pointer items-center gap-2 rounded-[10px] border-[0.5px] border-border bg-well px-3.5 py-2 text-[13px] text-muted transition-colors hover:text-foreground disabled:opacity-60"
         >
           <LogOut size={14} aria-hidden />
           {signingOut ? "Signing out…" : "Sign out"}

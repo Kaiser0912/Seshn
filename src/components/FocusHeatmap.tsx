@@ -20,8 +20,8 @@ import DaySummaryModal from "@/components/DaySummaryModal";
 // `role="img"` summary covers assistive tech. Layout math (`buildFocusHeatmap`)
 // runs against the profile's timezone passed down from the server.
 
-// Intensity ramp on the #141414 card: empty cell → brand green (#22C55E).
-const LEVEL_BG = ["#1C1C1C", "#0E3A1C", "#14622E", "#1C9D49", "#22C55E"];
+// Intensity ramp, empty cell → full accent. Values per theme: globals.css.
+const LEVEL_BG = [0, 1, 2, 3, 4].map((n) => `var(--heat-${n})`);
 // Weekday rail (Sun→Sat); only Mon/Wed/Fri are labelled, like GitHub.
 const DAY_LETTERS = ["", "M", "", "W", "", "F", ""];
 
@@ -144,33 +144,33 @@ export default function FocusHeatmap({
   }
 
   return (
-    <section className="mt-6 rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-5">
+    <section className="mt-6 rounded-[12px] border-[0.5px] border-border bg-card p-5">
       {/* Header — title, stats and the range selector. Stacks on mobile (title on
           its own row, then stats + range below) and collapses onto a single line
           from sm up, with the stats/range pinned right and everything vertically
           centred. */}
       <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-        <h2 className="text-[13px] font-semibold text-white">Focus activity</h2>
+        <h2 className="text-[13px] font-semibold text-foreground">Focus activity</h2>
         <div className="flex items-center justify-between gap-4 sm:justify-end sm:gap-5">
           {/* Stats — LeetCode-style labeled pairs. Wrap on very narrow screens so
               they never collide with the range button. */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:gap-x-5">
             <div>
-              <span className="text-[11px] text-[#8A8A8A]">Total focus: </span>
-              <span className="text-[11px] font-semibold text-white tabular-nums">
+              <span className="text-[11px] text-muted">Total focus: </span>
+              <span className="text-[11px] font-semibold text-foreground tabular-nums">
                 {activeDays === 0 ? "—" : formatFocusLong(totalMinutes)}
               </span>
             </div>
             <div>
-              <span className="text-[11px] text-[#8A8A8A]">Active days: </span>
-              <span className="text-[11px] font-semibold text-white tabular-nums">
+              <span className="text-[11px] text-muted">Active days: </span>
+              <span className="text-[11px] font-semibold text-foreground tabular-nums">
                 {activeDays}
               </span>
             </div>
             {maxStreak !== undefined && (
               <div>
-                <span className="text-[11px] text-[#8A8A8A]">Max streak: </span>
-                <span className="text-[11px] font-semibold text-white tabular-nums">
+                <span className="text-[11px] text-muted">Max streak: </span>
+                <span className="text-[11px] font-semibold text-foreground tabular-nums">
                   {maxStreak}
                 </span>
               </div>
@@ -185,13 +185,13 @@ export default function FocusHeatmap({
               onClick={() => setMenuOpen((o) => !o)}
               aria-haspopup="listbox"
               aria-expanded={menuOpen}
-              className="flex h-7 cursor-pointer items-center gap-1.5 rounded-full border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] pl-3 pr-2 text-[12px] font-medium text-white transition-colors hover:bg-[#252525] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60"
+              className="flex h-7 cursor-pointer items-center gap-1.5 rounded-full border-[0.5px] border-border bg-well pl-3 pr-2 text-[12px] font-medium text-foreground transition-colors hover:bg-well-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
             >
               {viewLabel}
               <ChevronDown
                 size={13}
                 aria-hidden
-                className={`text-[#888888] transition-transform ${menuOpen ? "rotate-180" : ""
+                className={`text-muted transition-transform ${menuOpen ? "rotate-180" : ""
                   }`}
               />
             </button>
@@ -199,7 +199,7 @@ export default function FocusHeatmap({
             {menuOpen && (
               <div
                 role="listbox"
-                className="absolute right-0 top-9 z-30 flex max-h-64 w-32 flex-col overflow-y-auto overscroll-contain rounded-[10px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] py-1 shadow-lg shadow-black/40"
+                className="absolute right-0 top-9 z-30 flex max-h-64 w-32 flex-col overflow-y-auto overscroll-contain rounded-[10px] border-[0.5px] border-border bg-well py-1 shadow-lg shadow-black/40"
               >
                 {options.map((opt) => {
                   const selected = opt === view;
@@ -210,12 +210,12 @@ export default function FocusHeatmap({
                       role="option"
                       aria-selected={selected}
                       onClick={() => selectView(opt)}
-                      className={`flex cursor-pointer items-center justify-between gap-2 px-3 py-1.5 text-left text-[12px] transition-colors hover:bg-[#252525] focus-visible:bg-[#252525] focus-visible:outline-none ${selected ? "font-semibold text-white" : "text-[#888888]"
+                      className={`flex cursor-pointer items-center justify-between gap-2 px-3 py-1.5 text-left text-[12px] transition-colors hover:bg-well-strong focus-visible:bg-well-strong focus-visible:outline-none ${selected ? "font-semibold text-foreground" : "text-muted"
                         }`}
                     >
                       {opt === "current" ? "Current" : opt}
                       {selected && (
-                        <Check size={13} className="text-[#22C55E]" aria-hidden />
+                        <Check size={13} className="text-accent" aria-hidden />
                       )}
                     </button>
                   );
@@ -241,7 +241,7 @@ export default function FocusHeatmap({
           {weeks.map((_, col) => (
             <div key={col} className="relative h-[10px] min-w-0 flex-1">
               {labelByCol.has(col) && (
-                <span className="absolute left-0 top-0 whitespace-nowrap text-[9px] leading-none text-[#8A8A8A]">
+                <span className="absolute left-0 top-0 whitespace-nowrap text-[9px] leading-none text-muted">
                   {labelByCol.get(col)}
                 </span>
               )}
@@ -256,7 +256,7 @@ export default function FocusHeatmap({
             {DAY_LETTERS.map((letter, i) => (
               <span
                 key={i}
-                className="flex flex-1 items-center justify-center text-[8px] leading-none text-[#8A8A8A]"
+                className="flex flex-1 items-center justify-center text-[8px] leading-none text-muted"
               >
                 {letter}
               </span>
@@ -291,19 +291,19 @@ export default function FocusHeatmap({
           <div
             role="tooltip"
             style={{ left: hover.x, top: hover.y }}
-            className={`pointer-events-none absolute z-30 -translate-x-1/2 whitespace-nowrap rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-2.5 py-1.5 shadow-lg shadow-black/50 ${hover.below ? "" : "-translate-y-full"
+            className={`pointer-events-none absolute z-30 -translate-x-1/2 whitespace-nowrap rounded-[8px] border-[0.5px] border-border bg-well px-2.5 py-1.5 shadow-lg shadow-black/50 ${hover.below ? "" : "-translate-y-full"
               }`}
           >
-            <div className="text-[11px] font-semibold text-white">
+            <div className="text-[11px] font-semibold text-foreground">
               {hover.minutes > 0 ? formatFocusTime(hover.minutes) : "No focus"}
             </div>
-            <div className="mt-0.5 text-[10px] text-[#888888]">
+            <div className="mt-0.5 text-[10px] text-muted">
               {prettyDay(hover.date)}
             </div>
             <span
               aria-hidden
               style={{ left: `calc(50% + ${hover.caretOffset}px)` }}
-              className={`absolute h-2 w-2 -translate-x-1/2 rotate-45 border-[#2A2A2A] bg-[#1C1C1C] ${hover.below
+              className={`absolute h-2 w-2 -translate-x-1/2 rotate-45 border-border bg-well ${hover.below
                   ? "bottom-full -mb-1 border-l-[0.5px] border-t-[0.5px]"
                   : "top-full -mt-1 border-b-[0.5px] border-r-[0.5px]"
                 }`}
@@ -314,7 +314,7 @@ export default function FocusHeatmap({
 
       {/* Intensity legend. */}
       <div className="mt-3 flex items-center justify-end gap-1.5">
-        <span className="text-[9px] text-[#8A8A8A]">Less</span>
+        <span className="text-[9px] text-muted">Less</span>
         {LEVEL_BG.map((bg, i) => (
           <span
             key={i}
@@ -323,7 +323,7 @@ export default function FocusHeatmap({
             className="h-[10px] w-[10px] rounded-[2px]"
           />
         ))}
-        <span className="text-[9px] text-[#8A8A8A]">More</span>
+        <span className="text-[9px] text-muted">More</span>
       </div>
 
       {/* Owner-only: clicking a day opens its share-able recap. Keyed by date so

@@ -37,13 +37,13 @@ export default async function ActivationCard({ userId }: { userId: string }) {
   ];
 
   return (
-    <div className="rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] p-4">
+    <div className="rounded-[12px] border-[0.5px] border-border bg-card p-4">
       <div className="mb-3 flex items-center justify-between">
-        <span className="flex items-center gap-2 text-[13px] font-medium text-white">
-          <Rocket size={14} className="text-[#22C55E]" aria-hidden />
+        <span className="flex items-center gap-2 text-[13px] font-medium text-foreground">
+          <Rocket size={14} className="text-accent" aria-hidden />
           Getting started
         </span>
-        <span className="text-[11px] tabular-nums text-[#8A8A8A]">
+        <span className="text-[11px] tabular-nums text-muted">
           {doneCount} of 3
         </span>
       </div>
@@ -53,24 +53,24 @@ export default async function ActivationCard({ userId }: { userId: string }) {
           <li key={step.label}>
             {step.done ? (
               <div className="flex items-center gap-2.5 rounded-[8px] px-2 py-2">
-                <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-[#22C55E]">
-                  <Check size={11} className="text-[#0A0A0A]" aria-hidden />
+                <span className="flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full bg-accent">
+                  <Check size={11} className="text-on-accent" aria-hidden />
                 </span>
-                <span className="text-[12px] text-[#8A8A8A] line-through">
+                <span className="text-[12px] text-muted line-through">
                   {step.label}
                 </span>
               </div>
             ) : (
               <Link
                 href={step.href}
-                className="group flex items-center gap-2.5 rounded-[8px] px-2 py-2 transition-colors hover:bg-[#1C1C1C]"
+                className="group flex items-center gap-2.5 rounded-[8px] px-2 py-2 transition-colors hover:bg-well"
               >
                 <span
                   aria-hidden
-                  className="h-[18px] w-[18px] shrink-0 rounded-full border-[1.5px] border-[#2A2A2A] transition-colors group-hover:border-[#22C55E]"
+                  className="h-[18px] w-[18px] shrink-0 rounded-full border-[1.5px] border-border transition-colors group-hover:border-accent"
                 />
-                <span className="flex-1 text-[12px] text-white">{step.label}</span>
-                <span className="flex items-center gap-1 text-[11px] text-[#8A8A8A] transition-colors group-hover:text-[#22C55E]">
+                <span className="flex-1 text-[12px] text-foreground">{step.label}</span>
+                <span className="flex items-center gap-1 text-[11px] text-muted transition-colors group-hover:text-accent">
                   {step.hint}
                   <ArrowRight size={11} aria-hidden />
                 </span>

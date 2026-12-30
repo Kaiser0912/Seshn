@@ -167,17 +167,17 @@ export default function TimerSettingsModal({
         exit={{ opacity: 0, y: 10, scale: 0.98 }}
         transition={{ type: "spring", stiffness: 350, damping: 30 }}
         onClick={(e) => e.stopPropagation()}
-        className="flex max-h-[90dvh] w-full max-w-[420px] flex-col overflow-hidden rounded-t-[16px] border-[0.5px] border-[#2A2A2A] bg-[#141414] sm:max-h-[85vh] sm:rounded-[16px]"
+        className="flex max-h-[90dvh] w-full max-w-[420px] flex-col overflow-hidden rounded-t-[16px] border-[0.5px] border-border bg-card sm:max-h-[85vh] sm:rounded-[16px]"
       >
         <div className="flex items-start justify-between p-5 pb-0">
           <div>
             <h2
               id="timer-settings-title"
-              className="text-[15px] font-semibold text-white"
+              className="text-[15px] font-semibold text-foreground"
             >
               Timer settings
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#888888]">
+            <p className="mt-0.5 text-[12px] text-muted">
               Customize your focus rhythm and sounds.
             </p>
           </div>
@@ -185,7 +185,7 @@ export default function TimerSettingsModal({
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60"
+            className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
           >
             <X size={15} aria-hidden />
           </button>
@@ -196,7 +196,7 @@ export default function TimerSettingsModal({
             viewport (short screens, browser zoom). */}
         <div className="scrollbar-slim flex flex-1 flex-col gap-5 overflow-y-auto overscroll-contain p-5">
           {locked && (
-            <p className="rounded-[8px] border-[0.5px] border-[#2A2A2A] bg-[#0A0A0A] px-3 py-2 text-[11px] leading-relaxed text-[#888888]">
+            <p className="rounded-[8px] border-[0.5px] border-border bg-background px-3 py-2 text-[11px] leading-relaxed text-muted">
               A session is running — durations are locked. Sound, auto-start,
               and the daily target can still be changed. Finish or restart the
               timer to edit lengths.
@@ -205,7 +205,7 @@ export default function TimerSettingsModal({
 
           {/* Durations */}
           <section className="flex flex-col gap-2.5">
-            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#22C55E]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-accent">
               Durations
             </p>
             <Stepper
@@ -239,7 +239,7 @@ export default function TimerSettingsModal({
 
           {/* Sessions */}
           <section className="flex flex-col gap-2.5">
-            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#22C55E]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-accent">
               Sessions
             </p>
             <Stepper
@@ -258,7 +258,7 @@ export default function TimerSettingsModal({
               max={LIMITS.longBreakInterval.max}
               disabled={locked}
             />
-            <p className="text-[11px] leading-relaxed text-[#8A8A8A]">
+            <p className="text-[11px] leading-relaxed text-muted">
               You&apos;re aiming for {sessionGoal} pomodoro{sessionGoal === 1 ? "" : "s"}{" "}
               (the dots on the card), with a long break after every{" "}
               {longBreakInterval}.
@@ -269,7 +269,7 @@ export default function TimerSettingsModal({
               idle-locked: it's a day-level goal, not a phase length, so it stays
               editable mid-session (the locked Done button commits it). */}
           <section className="flex flex-col gap-2.5">
-            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#22C55E]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-accent">
               Daily target
             </p>
             <div
@@ -277,7 +277,7 @@ export default function TimerSettingsModal({
                 !goalLoaded ? "opacity-50" : ""
               }`}
             >
-              <span className="text-[13px] text-[#CCCCCC]">Daily focus target</span>
+              <span className="text-[13px] text-foreground">Daily focus target</span>
               <div className="flex items-center gap-1.5">
                 <button
                   type="button"
@@ -290,15 +290,15 @@ export default function TimerSettingsModal({
                   }
                   disabled={!goalLoaded || goalMinutes === null}
                   aria-label="Decrease daily focus target"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Minus size={13} aria-hidden />
                 </button>
-                <span className="flex h-8 min-w-[88px] items-center justify-center rounded-[6px] border-[0.5px] border-[#2A2A2A] bg-[#0A0A0A] px-2 text-[13px] tabular-nums">
+                <span className="flex h-8 min-w-[88px] items-center justify-center rounded-[6px] border-[0.5px] border-border bg-background px-2 text-[13px] tabular-nums">
                   {goalMinutes !== null ? (
-                    <span className="text-white">{formatFocusLong(goalMinutes)}</span>
+                    <span className="text-foreground">{formatFocusLong(goalMinutes)}</span>
                   ) : (
-                    <span className="text-[#8A8A8A]">Off</span>
+                    <span className="text-muted">Off</span>
                   )}
                 </span>
                 <button
@@ -310,18 +310,18 @@ export default function TimerSettingsModal({
                   }
                   disabled={!goalLoaded || goalMinutes === GOAL_MAX}
                   aria-label="Increase daily focus target"
-                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <Plus size={13} aria-hidden />
                 </button>
               </div>
             </div>
-            <p className="text-[11px] leading-relaxed text-[#8A8A8A]">
+            <p className="text-[11px] leading-relaxed text-muted">
               Fills the ring around your avatar as you focus each day. Synced to
               your account.
             </p>
             {goalError && (
-              <p role="alert" className="text-[11px] text-red-400">
+              <p role="alert" className="text-[11px] text-danger">
                 Couldn&apos;t save your daily target. Please try again.
               </p>
             )}
@@ -330,7 +330,7 @@ export default function TimerSettingsModal({
           {/* Flow — applies live (like sound): no phase length changes, so not
               idle-locked. Takes effect at the next boundary. */}
           <section className="flex flex-col gap-2.5">
-            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#22C55E]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-accent">
               Flow
             </p>
             <Toggle
@@ -343,17 +343,17 @@ export default function TimerSettingsModal({
               checked={t.autoStartFocus}
               onChange={(v) => t.setFlow({ autoStartFocus: v })}
             />
-            <p className="text-[11px] leading-relaxed text-[#8A8A8A]">
-              Shortcuts: <kbd className="text-[#888888]">Space</kbd> start/pause ·{" "}
-              <kbd className="text-[#888888]">S</kbd> skip break ·{" "}
-              <kbd className="text-[#888888]">E</kbd> end session ·{" "}
-              <kbd className="text-[#888888]">F</kbd> focus view.
+            <p className="text-[11px] leading-relaxed text-muted">
+              Shortcuts: <kbd className="text-muted">Space</kbd> start/pause ·{" "}
+              <kbd className="text-muted">S</kbd> skip break ·{" "}
+              <kbd className="text-muted">E</kbd> end session ·{" "}
+              <kbd className="text-muted">F</kbd> focus view.
             </p>
           </section>
 
           {/* Sound */}
           <section className="flex flex-col gap-2.5">
-            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-[#22C55E]">
+            <p className="text-[10px] font-medium uppercase tracking-[0.1em] text-accent">
               Sound
             </p>
             <Toggle
@@ -375,7 +375,7 @@ export default function TimerSettingsModal({
                 onClick={toggleMute}
                 aria-label={muted ? "Unmute" : "Mute"}
                 aria-pressed={muted}
-                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60"
+                className="flex h-7 w-7 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
               >
                 {muted ? (
                   <VolumeX size={15} aria-hidden />
@@ -394,12 +394,12 @@ export default function TimerSettingsModal({
                   t.setSound({ volume: v });
                   if (v > 0) setLastVolume(v);
                 }}
-                className="h-1 w-full cursor-pointer accent-[#22C55E]"
+                className="h-1 w-full cursor-pointer accent-accent"
               />
               <button
                 type="button"
                 onClick={() => ringAlarm(t.volume)}
-                className="shrink-0 cursor-pointer rounded-[6px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-2.5 py-1.5 text-[11px] text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60"
+                className="shrink-0 cursor-pointer rounded-[6px] border-[0.5px] border-border bg-well px-2.5 py-1.5 text-[11px] text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
               >
                 Test
               </button>
@@ -410,12 +410,12 @@ export default function TimerSettingsModal({
         {/* Pinned action bar — divider separates it from the scrolling body.
             While locked there are no durations to commit (sound applies live),
             so we offer Done — which still commits a changed daily target. */}
-        <div className="flex justify-end gap-2 border-t-[0.5px] border-[#2A2A2A] p-5 pt-4">
+        <div className="flex justify-end gap-2 border-t-[0.5px] border-border p-5 pt-4">
           {locked ? (
             <button
               type="button"
               onClick={save}
-              className="cursor-pointer rounded-[20px] bg-[#22C55E] px-4 py-2 text-[13px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+              className="cursor-pointer rounded-[20px] bg-accent px-4 py-2 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
             >
               Done
             </button>
@@ -424,14 +424,14 @@ export default function TimerSettingsModal({
               <button
                 type="button"
                 onClick={onClose}
-                className="cursor-pointer rounded-[20px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-4 py-2 text-[13px] text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60"
+                className="cursor-pointer rounded-[20px] border-[0.5px] border-border bg-well px-4 py-2 text-[13px] text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
               >
                 Cancel
               </button>
               <button
                 type="button"
                 onClick={save}
-                className="cursor-pointer rounded-[20px] bg-[#22C55E] px-4 py-2 text-[13px] font-medium text-[#0A0A0A] transition-colors hover:bg-[#1FB055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+                className="cursor-pointer rounded-[20px] bg-accent px-4 py-2 text-[13px] font-medium text-on-accent transition-colors hover:bg-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground/40"
               >
                 Save
               </button>
@@ -463,14 +463,14 @@ function Stepper({
   const set = (v: number) => onChange(Math.min(max, Math.max(min, v)));
   return (
     <div className={`flex items-center justify-between gap-2 ${disabled ? "opacity-50" : ""}`}>
-      <span className="text-[13px] text-[#CCCCCC]">{label}</span>
+      <span className="text-[13px] text-foreground">{label}</span>
       <div className="flex items-center gap-1.5">
         <button
           type="button"
           onClick={() => set(value - 1)}
           disabled={disabled || value <= min}
           aria-label={`Decrease ${label}`}
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Minus size={13} aria-hidden />
         </button>
@@ -487,19 +487,19 @@ function Stepper({
             onChange(Number.isFinite(n) ? n : min);
           }}
           onBlur={() => set(value)}
-          className="h-8 w-12 rounded-[6px] border-[0.5px] border-[#2A2A2A] bg-[#0A0A0A] text-center text-[13px] text-white tabular-nums outline-none focus:border-[#22C55E] disabled:cursor-not-allowed [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
+          className="h-8 w-12 rounded-[6px] border-[0.5px] border-border bg-background text-center text-[13px] text-foreground tabular-nums outline-none focus:border-accent disabled:cursor-not-allowed [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
         <button
           type="button"
           onClick={() => set(value + 1)}
           disabled={disabled || value >= max}
           aria-label={`Increase ${label}`}
-          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] text-[#888888] transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60 disabled:cursor-not-allowed disabled:opacity-40"
+          className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] border-[0.5px] border-border bg-well text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus size={13} aria-hidden />
         </button>
         {unit && (
-          <span className="w-7 text-[11px] text-[#8A8A8A]">{unit}</span>
+          <span className="w-7 text-[11px] text-muted">{unit}</span>
         )}
       </div>
     </div>
@@ -521,13 +521,13 @@ function Toggle({
       role="switch"
       aria-checked={checked}
       onClick={() => onChange(!checked)}
-      className="flex cursor-pointer items-center justify-between gap-2 rounded-[6px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/60"
+      className="flex cursor-pointer items-center justify-between gap-2 rounded-[6px] text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60"
     >
-      <span className="text-[13px] text-[#CCCCCC]">{label}</span>
+      <span className="text-[13px] text-foreground">{label}</span>
       <span
         aria-hidden
         className={`relative h-[20px] w-[34px] shrink-0 rounded-full transition-colors ${
-          checked ? "bg-[#22C55E]" : "bg-[#2A2A2A]"
+          checked ? "bg-accent" : "bg-muted"
         }`}
       >
         <motion.span

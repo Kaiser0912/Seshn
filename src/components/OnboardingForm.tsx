@@ -100,12 +100,12 @@ export default function OnboardingForm({
       <div className="flex flex-col gap-2">
         <label
           htmlFor="username"
-          className="text-sm font-medium text-[#888888]"
+          className="text-sm font-medium text-muted"
         >
           Username
         </label>
-        <div className="flex items-center rounded-xl border border-white/15 bg-white/[0.04] px-4 transition-colors focus-within:border-[#22C55E] focus-within:bg-white/[0.06]">
-          <span aria-hidden="true" className="text-[#8A8A8A]">
+        <div className="flex items-center rounded-xl border border-border bg-well px-4 transition-colors focus-within:border-accent focus-within:bg-well">
+          <span aria-hidden="true" className="text-muted">
             @
           </span>
           <input
@@ -122,18 +122,18 @@ export default function OnboardingForm({
             autoFocus
             autoComplete="off"
             placeholder="yourhandle"
-            className="w-full bg-transparent py-3 pl-1 text-base text-white placeholder:text-[#8A8A8A] outline-none disabled:opacity-60"
+            className="w-full bg-transparent py-3 pl-1 text-base text-foreground placeholder:text-muted outline-none disabled:opacity-60"
           />
           {usernameValid && (
             <span aria-hidden="true" className="pl-2">
               {availability === "checking" && (
-                <Loader2 size={16} className="animate-spin text-[#8A8A8A]" />
+                <Loader2 size={16} className="animate-spin text-muted" />
               )}
               {availability === "available" && (
-                <Check size={16} className="text-[#22C55E]" />
+                <Check size={16} className="text-accent" />
               )}
               {availability === "taken" && (
-                <X size={16} className="text-red-400" />
+                <X size={16} className="text-danger" />
               )}
             </span>
           )}
@@ -142,10 +142,10 @@ export default function OnboardingForm({
           aria-live="polite"
           className={`text-xs ${
             usernameValid && availability === "taken"
-              ? "text-red-400"
+              ? "text-danger"
               : usernameValid && availability === "available"
-                ? "text-[#22C55E]"
-                : "text-[#8A8A8A]"
+                ? "text-accent"
+                : "text-muted"
           }`}
         >
           {usernameValid && availability === "taken"
@@ -159,7 +159,7 @@ export default function OnboardingForm({
       <div className="flex flex-col gap-2">
         <label
           htmlFor="displayName"
-          className="text-sm font-medium text-[#888888]"
+          className="text-sm font-medium text-muted"
         >
           Display name
         </label>
@@ -171,12 +171,12 @@ export default function OnboardingForm({
           disabled={loading}
           maxLength={50}
           placeholder="Your name"
-          className="rounded-xl border border-white/15 bg-white/[0.04] px-4 py-3 text-base text-white placeholder:text-[#8A8A8A] outline-none transition-colors focus:border-[#22C55E] focus:bg-white/[0.06] disabled:opacity-60"
+          className="rounded-xl border border-border bg-well px-4 py-3 text-base text-foreground placeholder:text-muted outline-none transition-colors focus:border-accent focus:bg-well disabled:opacity-60"
         />
       </div>
 
       {error && (
-        <p role="alert" className="text-sm text-red-400">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -184,7 +184,7 @@ export default function OnboardingForm({
       <button
         type="submit"
         disabled={loading || availability === "checking"}
-        className="mt-1 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-[#22C55E] px-7 py-3.5 text-base font-semibold text-[#0A0A0A] transition-all hover:bg-[#16a34a] hover:scale-[1.02] disabled:cursor-default disabled:opacity-60 disabled:hover:scale-100"
+        className="mt-1 inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-accent px-7 py-3.5 text-base font-semibold text-on-accent transition-all hover:bg-accent-strong hover:scale-[1.02] disabled:cursor-default disabled:opacity-60 disabled:hover:scale-100"
       >
         {loading ? "Setting up…" : "Claim your handle"}
         {!loading && <span aria-hidden="true">→</span>}

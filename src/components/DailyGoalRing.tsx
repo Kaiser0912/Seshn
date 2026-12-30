@@ -56,14 +56,14 @@ export default function DailyGoalRing({
           : `Daily focus goal ${Math.round(progress * 100)}% complete`
       }
       className="pointer-events-none absolute -inset-1 h-10 w-10 -rotate-90"
-      style={done ? { filter: "drop-shadow(0 0 4px rgba(34,197,94,0.6))" } : undefined}
+      style={done ? { filter: "drop-shadow(0 0 4px color-mix(in srgb, var(--accent) 60%, transparent))" } : undefined}
     >
       <circle
         cx="20"
         cy="20"
         r={r}
         fill="none"
-        stroke="#2A2A2A"
+        stroke="var(--border)"
         strokeWidth="2"
       />
       <circle
@@ -71,7 +71,7 @@ export default function DailyGoalRing({
         cy="20"
         r={r}
         fill="none"
-        stroke="#22C55E"
+        stroke="var(--accent)"
         strokeWidth="2"
         strokeLinecap="round"
         strokeDasharray={c}

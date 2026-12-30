@@ -57,7 +57,7 @@ export default async function SessionPage({
     <div className="mx-auto max-w-2xl px-4 py-6">
       <Link
         href="/feed"
-        className="mb-4 inline-flex items-center gap-1.5 text-[12px] text-[#888888] transition-colors hover:text-white"
+        className="mb-4 inline-flex items-center gap-1.5 text-[12px] text-muted transition-colors hover:text-foreground"
       >
         <ArrowLeft size={14} aria-hidden />
         Back to feed
@@ -87,11 +87,11 @@ export default async function SessionPage({
 
   // Signed-out: light, shareable standalone layout.
   return (
-    <div className="min-h-dvh bg-[#0A0A0A]">
-      <header className="flex h-[52px] items-center border-b-[0.5px] border-[#2A2A2A] bg-[#111111] px-4 sm:px-5">
+    <div className="min-h-dvh bg-background">
+      <header className="flex h-[52px] items-center border-b-[0.5px] border-border bg-card px-4 sm:px-5">
         <Link href="/feed" className="flex items-center gap-[7px]">
-          <span aria-hidden className="h-2 w-2 rounded-full bg-[#22C55E]" />
-          <span className="text-base font-medium text-white">Seshn</span>
+          <span aria-hidden className="h-2 w-2 rounded-full bg-accent" />
+          <span className="text-base font-medium text-foreground">Seshn</span>
         </Link>
       </header>
       {body}

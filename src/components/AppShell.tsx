@@ -30,7 +30,7 @@ export default function AppShell({
   // `min-h-full flex` for the landing page; an `h-dvh` child inside it lets the
   // window scroll too, which produced a stray third scrollbar.)
   return (
-    <div className="fixed inset-0 flex flex-col overflow-hidden bg-[#0A0A0A]">
+    <div className="fixed inset-0 flex flex-col overflow-hidden bg-background">
       <AppNavbar
         userId={userId}
         username={username}
@@ -40,7 +40,7 @@ export default function AppShell({
       {/* Client grid so Focus view can hide <main> and center the sidebar. */}
       <ShellGrid>
         {/* Hidden (not unmounted) in Focus view: feed keeps its scroll, no refetch. */}
-        <main className="md:overflow-y-auto md:border-r-[0.5px] md:border-[#2A2A2A] md:group-data-[expanded=true]/shell:hidden">
+        <main className="md:overflow-y-auto md:border-r-[0.5px] md:border-border md:group-data-[expanded=true]/shell:hidden">
           {children}
         </main>
         {/* Desktop-only — on phones the timer lives on /timer (Step 24). */}

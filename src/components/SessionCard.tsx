@@ -57,7 +57,7 @@ export default function SessionCard({
   const empty = Math.max(0, total - filled);
 
   return (
-    <article className="rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414] px-4 py-3.5">
+    <article className="rounded-[12px] border-[0.5px] border-border bg-card px-4 py-3.5">
       {/* Author */}
       <header className="mb-3 flex items-center gap-2.5">
         <span
@@ -68,10 +68,10 @@ export default function SessionCard({
           {initials(author.display_name)}
         </span>
         <div className="min-w-0">
-          <div className="truncate text-[13px] font-medium text-white">
+          <div className="truncate text-[13px] font-medium text-foreground">
             {author.display_name}
           </div>
-          <div className="truncate text-[11px] text-[#8A8A8A]">
+          <div className="truncate text-[11px] text-muted">
             @{author.username} · {relativeTime(session.created_at)}
           </div>
         </div>
@@ -98,26 +98,26 @@ export default function SessionCard({
           <span
             key={`f${i}`}
             aria-hidden
-            className="h-[9px] w-[9px] rounded-full bg-[#22C55E]"
+            className="h-[9px] w-[9px] rounded-full bg-accent"
           />
         ))}
         {Array.from({ length: empty }).map((_, i) => (
           <span
             key={`e${i}`}
             aria-hidden
-            className="h-[9px] w-[9px] rounded-full bg-[#2A2A2A]"
+            className="h-[9px] w-[9px] rounded-full bg-border"
           />
         ))}
-        <span className="ml-1 text-[11px] text-[#8A8A8A]">
+        <span className="ml-1 text-[11px] text-muted">
           {planned != null ? `${completed} / ${planned}` : completed}
         </span>
       </div>
 
       {/* Focus time */}
-      <div className="text-[32px] font-bold leading-none tracking-[-1px] text-white tabular-nums">
+      <div className="text-[32px] font-bold leading-none tracking-[-1px] text-foreground tabular-nums">
         {formatFocusTime(session.focus_minutes)}
       </div>
-      <div className="mb-2.5 mt-[3px] text-[10px] uppercase tracking-[0.08em] text-[#8A8A8A]">
+      <div className="mb-2.5 mt-[3px] text-[10px] uppercase tracking-[0.08em] text-muted">
         Total focus time
       </div>
 
@@ -127,14 +127,14 @@ export default function SessionCard({
           {subjects.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center gap-[5px] rounded-[20px] border-[0.5px] border-[#1A4D22] bg-[#0F2A15] px-2.5 py-[3px] text-[11px] text-[#22C55E]"
+              className="inline-flex items-center gap-[5px] rounded-[20px] border-[0.5px] border-accent-line bg-accent-soft px-2.5 py-[3px] text-[11px] text-accent"
             >
-              <span aria-hidden className="h-[6px] w-[6px] flex-shrink-0 rounded-full bg-[#22C55E]" />
+              <span aria-hidden className="h-[6px] w-[6px] flex-shrink-0 rounded-full bg-accent" />
               {tag}
             </span>
           ))}
           {subjects.length > 3 && (
-            <span className="rounded-[20px] border-[0.5px] border-[#2A2A2A] bg-[#1C1C1C] px-2 py-[3px] text-[11px] text-[#888888]">
+            <span className="rounded-[20px] border-[0.5px] border-border bg-well px-2 py-[3px] text-[11px] text-muted">
               +{subjects.length - 3}
             </span>
           )}
@@ -143,7 +143,7 @@ export default function SessionCard({
 
       {/* Caption */}
       {session.caption && (
-        <p className="mb-2.5 whitespace-pre-wrap text-[12px] leading-[1.5] text-[#888888]">
+        <p className="mb-2.5 whitespace-pre-wrap text-[12px] leading-[1.5] text-muted">
           {session.caption}
         </p>
       )}
@@ -158,12 +158,12 @@ export default function SessionCard({
           defaultCommentsOpen={defaultCommentsOpen}
         />
       ) : (
-        <footer className="flex items-center gap-3 border-t-[0.5px] border-[#1C1C1C] pt-2.5">
-          <span className="flex items-center gap-[5px] text-[12px] text-[#8A8A8A]">
+        <footer className="flex items-center gap-3 border-t-[0.5px] border-border pt-2.5">
+          <span className="flex items-center gap-[5px] text-[12px] text-muted">
             <Flame size={14} aria-hidden /> {session.like_count}
             <span className="sr-only">likes</span>
           </span>
-          <span className="flex items-center gap-[5px] text-[12px] text-[#8A8A8A]">
+          <span className="flex items-center gap-[5px] text-[12px] text-muted">
             <MessageCircle size={14} aria-hidden /> {session.comment_count}
             <span className="sr-only">comments</span>
           </span>

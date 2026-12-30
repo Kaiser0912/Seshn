@@ -10,8 +10,8 @@ export default function ExploreLoading() {
   return (
     <div className="mx-auto flex max-w-2xl flex-col gap-3 p-4">
       <FeedTabs active="explore" />
-      <div className="h-[42px] w-full animate-pulse rounded-[12px] border-[0.5px] border-[#2A2A2A] bg-[#141414]" />
-      <div className="mt-1 h-2.5 w-16 animate-pulse rounded bg-[#1C1C1C]" />
+      <div className="h-[42px] w-full animate-pulse rounded-[12px] border-[0.5px] border-border bg-card" />
+      <div className="mt-1 h-2.5 w-16 animate-pulse rounded bg-well" />
       <div className="flex flex-col gap-2">
         {Array.from({ length: 5 }).map((_, i) => (
           <PersonRowSkeleton key={i} />
