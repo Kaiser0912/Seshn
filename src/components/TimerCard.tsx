@@ -26,6 +26,8 @@ import {
 } from "@/lib/timer-browser";
 import { useSessionPostStore } from "@/lib/session-post-store";
 import { useFocusView } from "@/lib/focus-view-store";
+import { skyMode, type SkyMode } from "@/lib/sky";
+import ModeTabs from "@/components/ModeTabs";
 import TimerSettingsModal from "@/components/TimerSettingsModal";
 
 function phaseLabel(t: TimerView): string {
@@ -98,9 +100,42 @@ export default function TimerCard({
     else t.resume();
   };
 
+  // Mode tabs. Leaving a focus block that has run asks first; `block` ties the
+  // question to that one block, so it can't reappear over a later one.
+  const mode = skyMode(t.phase, t.isLongBreak);
+  const [asking, setAsking] = useState<{ mode: SkyMode; block: number } | null>(
+    null,
+  );
+  const askingMode =
+    asking && t.phase === "focus" && asking.block === t.pomodorosCompleted
+      ? asking.mode
+      : null;
+  const blockMinutes = Math.floor((t.totalMs - t.remainingMs) / 60000);
+
+  const onSelectMode = (next: SkyMode) => {
+    if (next === mode) return setAsking(null);
+    if (t.phase === "focus" && t.remainingMs < t.totalMs) {
+      return setAsking({ mode: next, block: t.pomodorosCompleted });
+    }
+    t.selectMode(next);
+  };
+
+  // Esc answers "keep focusing" and nothing else (not focus view as well).
+  useEffect(() => {
+    if (!askingMode) return;
+    function onKey(e: KeyboardEvent) {
+      if (e.key !== "Escape") return;
+      e.preventDefault();
+      setAsking(null);
+    }
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [askingMode]);
+
   const onEndSession = () => {
     const pending = getPendingSession();
     if (!pending) return;
+    setAsking(null);
     if (t.running) t.pause(); // freeze the clock behind the modal
     openModal(pending);
   };
@@ -167,7 +202,12 @@ export default function TimerCard({
     }
   }, [effects, hydrated, t.pomodorosCompleted, t.sessionGoal, t.phase]);
 
-  const primaryLabel = t.running ? "Pause" : t.phase === "idle" ? "Start" : "Resume";
+  // A full clock hasn't been started yet, whatever the mode.
+  const primaryLabel = t.running
+    ? "Pause"
+    : t.remainingMs === t.totalMs
+      ? "Start"
+      : "Resume";
   const PrimaryIcon = t.running ? Pause : Play;
   // Dots = progress toward the session goal (the long-break cadence is separate).
   const goal = t.sessionGoal;
@@ -186,9 +226,7 @@ export default function TimerCard({
   return (
     <div ref={cardRef}>
       <div className="flex h-11 items-center justify-between">
-        <span className="rounded-full bg-card px-3.5 py-1.5 text-[13px] font-medium text-foreground">
-          {label}
-        </span>
+        <ModeTabs mode={mode} onSelect={onSelectMode} />
         <div className="flex items-center">
           {effects && (
             <button
@@ -236,14 +274,58 @@ export default function TimerCard({
       </AnimatePresence>
 
       {/* The open sky. TimerSky draws the sun; this carries its meaning. */}
-      <div
-        role="progressbar"
-        aria-label={`${label} progress`}
-        aria-valuemin={0}
-        aria-valuemax={100}
-        aria-valuenow={percent}
-        className="h-[calc(var(--horizon)-30px)]"
-      />
+      <div className="relative h-[calc(var(--horizon)-30px)]">
+        <div
+          role="progressbar"
+          aria-label={`${label} progress`}
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={percent}
+          className="absolute inset-0"
+        />
+        {/* Removed at once when answered: an exit animation could leave an
+            invisible panel over the sky. */}
+        {askingMode && (
+          <div
+            role="alertdialog"
+            aria-label="Leave this focus block?"
+            aria-describedby="leave-focus-detail"
+            className="motion-safe:animate-[focus-view-in_180ms_ease-out] absolute inset-x-0 top-2 mx-auto max-w-[380px] rounded-[18px] bg-[var(--hill)] p-4 text-center"
+          >
+            <p className="font-heading text-[16px] font-bold text-foreground">
+              Leave this focus block?
+            </p>
+            <p
+              id="leave-focus-detail"
+              className="mt-1 text-[13px] leading-snug text-foreground"
+            >
+              {blockMinutes > 0
+                ? `Your ${blockMinutes} min still count, but this pomodoro won't.`
+                : "This pomodoro won't count."}
+            </p>
+            <div className="mt-3 flex gap-2">
+              <button
+                type="button"
+                autoFocus
+                onClick={() => setAsking(null)}
+                className="min-h-[44px] flex-1 cursor-pointer rounded-[14px] bg-white text-[14px] font-medium text-[#231F1C] hover:bg-white/90"
+              >
+                Keep focusing
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setAsking(null);
+                  t.selectMode(askingMode);
+                }}
+                className={`min-h-[44px] flex-1 text-[14px] ${ghost}`}
+              >
+                Take a break
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
 
       <div
         role="timer"
@@ -280,38 +362,30 @@ export default function TimerCard({
 
       {/* Break: skip into the next focus block. Any session: end it, which opens
           the wrap-up where you post or discard it. */}
-      <AnimatePresence initial={false}>
-        {!idle && (
-          <motion.div
-            initial={{ opacity: 0, y: 6 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: 4 }}
-            transition={{ duration: 0.18 }}
-            className="mt-2 flex gap-2"
-          >
-            {onBreak && (
-              <button
-                type="button"
-                onClick={t.skipBreak}
-                aria-keyshortcuts="S"
-                className={`min-h-[44px] flex-1 text-[14px] ${ghost}`}
-              >
-                <SkipForward size={15} aria-hidden />
-                Skip break
-              </button>
-            )}
+      {t.sessionStarted && (
+        <div className="mt-2 flex gap-2 motion-safe:animate-[focus-view-in_180ms_ease-out]">
+          {onBreak && (
             <button
               type="button"
-              onClick={onEndSession}
-              aria-keyshortcuts="E"
+              onClick={t.skipBreak}
+              aria-keyshortcuts="S"
               className={`min-h-[44px] flex-1 text-[14px] ${ghost}`}
             >
-              <Square size={14} aria-hidden />
-              End session
+              <SkipForward size={15} aria-hidden />
+              Skip break
             </button>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+          <button
+            type="button"
+            onClick={onEndSession}
+            aria-keyshortcuts="E"
+            className={`min-h-[44px] flex-1 text-[14px] ${ghost}`}
+          >
+            <Square size={14} aria-hidden />
+            End session
+          </button>
+        </div>
+      )}
 
       <div className="mt-5 flex flex-wrap justify-center gap-2">
         {Array.from({ length: goal }).map((_, i) => (
