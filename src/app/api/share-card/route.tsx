@@ -20,7 +20,7 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
 // Pull real font faces from Google Fonts so the wordmark/headline render in the
-// brand display face (Syne) rather than next/og's built-in fallback — same
+// app's heading face rather than next/og's built-in fallback — same
 // approach as app/opengraph-image.tsx. The card's text is dynamic, so we subset
 // each face to exactly the glyphs we render (passed via &text=); the css2
 // endpoint then returns a truetype URL that satori can parse.
@@ -97,7 +97,7 @@ function CardImage(cfg: CardConfig) {
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
-        background: "linear-gradient(150deg, #161616 0%, #0B0B0B 70%)",
+        background: "#C2410C",
         padding: "92px 84px",
         position: "relative",
         // PNG corners outside this radius stay transparent (next/og's canvas is
@@ -106,20 +106,29 @@ function CardImage(cfg: CardConfig) {
         overflow: "hidden",
       }}
     >
-      {/* Green glow, top-right — echoes the landing hero / OG card. */}
+      {/* The app's focus sky: sun, then hills under the stats. */}
       <div
         style={{
           position: "absolute",
-          top: "-260px",
-          right: "-200px",
-          width: "640px",
-          height: "640px",
+          top: "84px",
+          right: "84px",
+          width: "190px",
+          height: "190px",
           borderRadius: "9999px",
-          background: "#22C55E",
-          opacity: 0.14,
-          filter: "blur(150px)",
+          background: "#FFD166",
         }}
       />
+      <svg
+        width="1080"
+        height="420"
+        viewBox="0 0 1080 420"
+        style={{ position: "absolute", left: 0, bottom: 0 }}
+      >
+        <path
+          d="M0 70C190 10 360 14 540 60S880 112 1080 44V420H0Z"
+          fill="#9A3009"
+        />
+      </svg>
 
         {/* Band 1 — wordmark */}
         <div style={{ display: "flex", alignItems: "center", gap: "18px" }}>
@@ -128,14 +137,14 @@ function CardImage(cfg: CardConfig) {
               width: "26px",
               height: "26px",
               borderRadius: "9999px",
-              background: "#22C55E",
+              background: "#FFD166",
             }}
           />
           <div
             style={{
-              fontFamily: "Syne",
+              fontFamily: "Bricolage Grotesque",
               fontSize: "46px",
-              fontWeight: 800,
+              fontWeight: 700,
               color: "#FFFFFF",
             }}
           >
@@ -150,9 +159,7 @@ function CardImage(cfg: CardConfig) {
               fontFamily: "DM Sans",
               fontSize: "30px",
               fontWeight: 700,
-              letterSpacing: "0.2em",
-              color: "#22C55E",
-              textTransform: "uppercase",
+              color: "#FFFFFF",
             }}
           >
             {cfg.eyebrow}
@@ -160,9 +167,9 @@ function CardImage(cfg: CardConfig) {
           <div
             style={{
               display: "flex",
-              fontFamily: "Syne",
+              fontFamily: "Bricolage Grotesque",
               fontSize: `${heroSize}px`,
-              fontWeight: 800,
+              fontWeight: 700,
               color: "#FFFFFF",
               lineHeight: 1.0,
               letterSpacing: "-0.03em",
@@ -176,7 +183,7 @@ function CardImage(cfg: CardConfig) {
               fontFamily: "DM Sans",
               fontSize: "30px",
               fontWeight: 500,
-              color: "#888888",
+              color: "#FFFFFF",
               marginTop: "18px",
             }}
           >
@@ -191,7 +198,7 @@ function CardImage(cfg: CardConfig) {
                 fontFamily: "DM Sans",
                 fontSize: "34px",
                 fontWeight: 500,
-                color: "#CFCFCF",
+                color: "#FFFFFF",
                 lineHeight: 1.38,
                 marginTop: "30px",
                 maxWidth: "820px",
@@ -219,9 +226,8 @@ function CardImage(cfg: CardConfig) {
                     fontFamily: "DM Sans",
                     fontSize: "28px",
                     fontWeight: 500,
-                    color: "#22C55E",
-                    backgroundColor: "#0F2A15",
-                    border: "1px solid #1A4D22",
+                    color: "#FFFFFF",
+                    backgroundColor: "#8A2F0B",
                     borderRadius: "9999px",
                     padding: "12px 26px",
                   }}
@@ -243,9 +249,9 @@ function CardImage(cfg: CardConfig) {
               >
                 <div
                   style={{
-                    fontFamily: "Syne",
+                    fontFamily: "Bricolage Grotesque",
                     fontSize: "60px",
-                    fontWeight: 800,
+                    fontWeight: 700,
                     color: "#FFFFFF",
                     lineHeight: 1.0,
                   }}
@@ -257,10 +263,8 @@ function CardImage(cfg: CardConfig) {
                     fontFamily: "DM Sans",
                     fontSize: "24px",
                     fontWeight: 500,
-                    color: "#888888",
+                    color: "#FFFFFF",
                     marginTop: "10px",
-                    textTransform: "uppercase",
-                    letterSpacing: "0.06em",
                   }}
                 >
                   {s.label}
@@ -275,7 +279,7 @@ function CardImage(cfg: CardConfig) {
               display: "flex",
               justifyContent: "space-between",
               alignItems: "center",
-              borderTop: "1px solid #222222",
+              borderTop: "2px solid #C2410C",
               paddingTop: "32px",
             }}
           >
@@ -294,7 +298,7 @@ function CardImage(cfg: CardConfig) {
                 fontFamily: "DM Sans",
                 fontSize: "28px",
                 fontWeight: 500,
-                color: "#8A8A8A",
+                color: "#FFFFFF",
               }}
             >
               seshn.in
@@ -390,7 +394,7 @@ export async function GET(req: Request) {
   }
 
   // Subset each face to exactly what we draw (plus the base glyph set).
-  const syneText =
+  const headingText =
     "Seshn" + cfg.focusStr + cfg.stats.map((s) => s.value).join("") + BASE_GLYPHS;
   const dmText =
     cfg.eyebrow +
@@ -404,13 +408,13 @@ export async function GET(req: Request) {
 
   let fonts: NonNullable<ConstructorParameters<typeof ImageResponse>[1]>["fonts"];
   try {
-    const [syne, dmSans, dmSansBold] = await Promise.all([
-      loadGoogleFont("Syne", 800, syneText),
+    const [heading, dmSans, dmSansBold] = await Promise.all([
+      loadGoogleFont("Bricolage Grotesque", 700, headingText),
       loadGoogleFont("DM Sans", 500, dmText),
       loadGoogleFont("DM Sans", 700, dmText),
     ]);
     fonts = [
-      { name: "Syne", data: syne, weight: 800, style: "normal" },
+      { name: "Bricolage Grotesque", data: heading, weight: 700, style: "normal" },
       { name: "DM Sans", data: dmSans, weight: 500, style: "normal" },
       { name: "DM Sans", data: dmSansBold, weight: 700, style: "normal" },
     ];

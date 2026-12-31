@@ -55,22 +55,17 @@ export default function StatRow({ totalMinutes }: { totalMinutes: number }) {
   }, []);
 
   return (
-    <section
-      ref={ref}
-      aria-label="Total minutes focused on Seshn"
-      className="border-y border-[#2A2A2A]"
-    >
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 py-12 sm:py-16 flex flex-col items-center text-center">
-        <div
-          className="font-[family-name:var(--font-mono)] text-white tabular-nums"
-          style={{ fontSize: "clamp(36px, 5vw, 56px)" }}
-        >
+    <div ref={ref} className="relative bg-[var(--hill)] px-6 pb-14 pt-2 text-center">
+      {/* The ticking digits are hidden from screen readers; they get the total. */}
+      <span className="sr-only">
+        {totalMinutes.toLocaleString("en-US")} minutes focused on Seshn so far
+      </span>
+      <div aria-hidden>
+        <div className="font-heading text-[clamp(40px,6vw,60px)] font-bold leading-none tracking-[-0.03em] tabular-nums">
           {minutes.toLocaleString("en-US")}
         </div>
-        <div className="mt-2 text-sm sm:text-base text-[#888888] uppercase tracking-wider font-[family-name:var(--font-mono)]">
-          Minutes focused on Seshn — and counting
-        </div>
+        <div className="mt-2 text-[16px]">minutes focused on Seshn so far</div>
       </div>
-    </section>
+    </div>
   );
 }

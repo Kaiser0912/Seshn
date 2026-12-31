@@ -1,21 +1,15 @@
 import { SUPPORT_MAILTO } from "@/lib/support";
 
+// Sits on the hills FinalCta ends with, so it shares that section's night mode.
 export default function Footer() {
   return (
-    <footer className="border-t border-[#2A2A2A]">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 py-8 flex flex-col sm:flex-row gap-3 items-center justify-between text-sm text-[#888888]">
-        <div className="flex items-center gap-2">
-          <span
-            aria-hidden="true"
-            className="w-1.5 h-1.5 rounded-full bg-[#22C55E]"
-          />
-          <span>Seshn © 2026</span>
-        </div>
-        <div className="flex flex-col sm:flex-row items-center gap-3 font-[family-name:var(--font-mono)] text-xs uppercase tracking-wider">
-          <span>Built by a solo founder · Now live</span>
+    <footer data-mode="long" className="sky">
+      <div className="bg-[var(--hill)]">
+        <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-6 pb-8 pt-4 text-[14px] sm:flex-row sm:px-8">
+          <span>Seshn © 2026, built by a solo founder</span>
           <a
             href={SUPPORT_MAILTO}
-            className="text-[#888888] underline underline-offset-4 transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/50 rounded-sm"
+            className="py-2 underline underline-offset-4 hover:no-underline"
           >
             Contact
           </a>

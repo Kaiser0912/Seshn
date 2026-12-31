@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Flame, MessageCircle } from "lucide-react";
 import type { SessionWithProfile } from "@/lib/database.types";
 import type { SessionEdit } from "@/lib/mutations";
@@ -7,6 +8,7 @@ import {
   avatarColor,
   formatFocusTime,
   initials,
+  pomodoroLabel,
   relativeTime,
   splitSubjects,
 } from "@/lib/format";
@@ -57,23 +59,31 @@ export default function SessionCard({
   const empty = Math.max(0, total - filled);
 
   return (
-    <article className="rounded-[12px] border-[0.5px] border-border bg-card px-4 py-3.5">
+    <article className="rounded-[16px] border-[0.5px] border-border bg-card px-4 py-4 sm:px-5">
       {/* Author */}
-      <header className="mb-3 flex items-center gap-2.5">
-        <span
+      <header className="mb-4 flex items-center gap-3">
+        <Link
+          href={`/${author.username}`}
+          tabIndex={-1}
           aria-hidden
           style={{ backgroundColor: av.bg, color: av.text }}
-          className="flex h-[34px] w-[34px] flex-shrink-0 items-center justify-center rounded-full text-[11px] font-medium"
+          className="flex h-10 w-10 flex-shrink-0 items-center justify-center rounded-full text-[13px] font-medium"
         >
           {initials(author.display_name)}
-        </span>
+        </Link>
         <div className="min-w-0">
-          <div className="truncate text-[13px] font-medium text-foreground">
+          <Link
+            href={`/${author.username}`}
+            className="block truncate text-[14px] font-medium text-foreground hover:underline"
+          >
             {author.display_name}
-          </div>
-          <div className="truncate text-[11px] text-muted">
-            @{author.username} · {relativeTime(session.created_at)}
-          </div>
+          </Link>
+          <Link
+            href={`/session/${session.id}`}
+            className="block truncate text-[13px] text-muted hover:underline"
+          >
+            {relativeTime(session.created_at)}
+          </Link>
         </div>
 
         {/* Owner-only edit/delete — shows wherever this card renders (feed,
@@ -89,11 +99,13 @@ export default function SessionCard({
         )}
       </header>
 
+      {/* Focus time */}
+      <div className="font-heading text-[36px] font-bold leading-none tracking-[-0.02em] text-foreground tabular-nums">
+        {formatFocusTime(session.focus_minutes)}
+      </div>
+
       {/* Pomodoro dots */}
-      <div
-        className="mb-2.5 flex flex-wrap items-center gap-[5px]"
-        aria-label={`${completed} of ${total} pomodoros completed`}
-      >
+      <div className="mb-3 mt-2.5 flex flex-wrap items-center gap-[5px]">
         {Array.from({ length: filled }).map((_, i) => (
           <span
             key={`f${i}`}
@@ -108,17 +120,9 @@ export default function SessionCard({
             className="h-[9px] w-[9px] rounded-full bg-border"
           />
         ))}
-        <span className="ml-1 text-[11px] text-muted">
-          {planned != null ? `${completed} / ${planned}` : completed}
+        <span className="ml-1 text-[13px] text-muted">
+          {pomodoroLabel(completed, planned)}
         </span>
-      </div>
-
-      {/* Focus time */}
-      <div className="text-[32px] font-bold leading-none tracking-[-1px] text-foreground tabular-nums">
-        {formatFocusTime(session.focus_minutes)}
-      </div>
-      <div className="mb-2.5 mt-[3px] text-[10px] uppercase tracking-[0.08em] text-muted">
-        Total focus time
       </div>
 
       {/* Subject tags */}
@@ -127,14 +131,14 @@ export default function SessionCard({
           {subjects.slice(0, 3).map((tag) => (
             <span
               key={tag}
-              className="inline-flex items-center gap-[5px] rounded-[20px] border-[0.5px] border-accent-line bg-accent-soft px-2.5 py-[3px] text-[11px] text-accent"
+              className="inline-flex items-center gap-[5px] rounded-[20px] border-[0.5px] border-accent-line bg-accent-soft px-2.5 py-1 text-[13px] text-accent"
             >
               <span aria-hidden className="h-[6px] w-[6px] flex-shrink-0 rounded-full bg-accent" />
               {tag}
             </span>
           ))}
           {subjects.length > 3 && (
-            <span className="rounded-[20px] border-[0.5px] border-border bg-well px-2 py-[3px] text-[11px] text-muted">
+            <span className="rounded-[20px] border-[0.5px] border-border bg-well px-2 py-1 text-[13px] text-muted">
               +{subjects.length - 3}
             </span>
           )}
@@ -143,7 +147,7 @@ export default function SessionCard({
 
       {/* Caption */}
       {session.caption && (
-        <p className="mb-2.5 whitespace-pre-wrap text-[12px] leading-[1.5] text-muted">
+        <p className="mb-2.5 whitespace-pre-wrap text-[14px] leading-[1.5] text-foreground">
           {session.caption}
         </p>
       )}

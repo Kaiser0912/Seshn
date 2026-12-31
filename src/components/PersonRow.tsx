@@ -19,7 +19,7 @@ export default function PersonRow({
 }) {
   const av = avatarColor(profile.id);
   return (
-    <div className="flex items-center gap-3 rounded-[12px] border-[0.5px] border-border bg-card px-4 py-3">
+    <div className="rise flex items-center gap-3 rounded-[16px] border-[0.5px] border-border bg-card px-4 py-3">
       <Link
         href={`/${profile.username}`}
         className="flex min-w-0 flex-1 items-center gap-3"
@@ -32,10 +32,10 @@ export default function PersonRow({
           {initials(profile.display_name)}
         </span>
         <div className="min-w-0">
-          <div className="truncate text-[13px] font-medium text-foreground">
+          <div className="truncate text-[14px] font-medium text-foreground">
             {profile.display_name}
           </div>
-          <div className="truncate text-[11px] text-muted">
+          <div className="truncate text-[13px] text-muted">
             @{profile.username}
           </div>
         </div>

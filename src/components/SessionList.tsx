@@ -293,15 +293,21 @@ export default function SessionList({
         </div>
       ) : (
         <div className="flex flex-col gap-3">
-          {items.map((session) => (
-            <SessionCard
+          {items.map((session, i) => (
+            // Staggered within each page of 20, so "load more" rises in too.
+            <div
               key={session.id}
-              session={session}
-              viewerId={viewerId}
-              liked={liked.has(session.id)}
-              onDeleted={handleDeleted}
-              onEdited={handleEdited}
-            />
+              style={{ animationDelay: `${Math.min(i % 20, 8) * 45}ms` }}
+              className="rise"
+            >
+              <SessionCard
+                session={session}
+                viewerId={viewerId}
+                liked={liked.has(session.id)}
+                onDeleted={handleDeleted}
+                onEdited={handleEdited}
+              />
+            </div>
           ))}
         </div>
       )}

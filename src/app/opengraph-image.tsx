@@ -10,10 +10,10 @@ export const contentType = "image/png";
 
 const HEADLINE_TEXT = "Seshn Your focus, made social.";
 const SUB_TEXT =
-  "Track your Pomodoro sessions. Post your daily focus time. See what your friends are grinding.";
+  "Run a Pomodoro timer, post what you did, and see what your friends are studying.";
 
 // next/og's built-in font ignores fontWeight, which left the headline looking
-// thin. Pull the real faces from Google Fonts — Syne (the brand's display face)
+// thin. Pull the real faces from Google Fonts — Bricolage Grotesque (the app's heading face)
 // for the headline + wordmark, DM Sans for the body line — scoped to just the
 // glyphs we render via &text= so each download stays tiny. The css2 endpoint
 // returns a truetype URL to a UA-less fetch, which is what satori needs.
@@ -40,12 +40,12 @@ export default async function OpengraphImage() {
   // renders in the default weight rather than failing the route.
   let fonts: NonNullable<ConstructorParameters<typeof ImageResponse>[1]>["fonts"];
   try {
-    const [syne, dmSans] = await Promise.all([
-      loadGoogleFont("Syne", 800, HEADLINE_TEXT),
+    const [heading, dmSans] = await Promise.all([
+      loadGoogleFont("Bricolage Grotesque", 700, HEADLINE_TEXT),
       loadGoogleFont("DM Sans", 500, SUB_TEXT),
     ]);
     fonts = [
-      { name: "Syne", data: syne, weight: 800, style: "normal" },
+      { name: "Bricolage Grotesque", data: heading, weight: 700, style: "normal" },
       { name: "DM Sans", data: dmSans, weight: 500, style: "normal" },
     ];
   } catch {
@@ -61,25 +61,34 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          backgroundColor: "#0A0A0A",
+          backgroundColor: "#C2410C",
           padding: "80px",
           position: "relative",
         }}
       >
-        {/* Green glow, top-left — echoes the landing hero. */}
+        {/* The landing hero's sunrise. */}
         <div
           style={{
             position: "absolute",
-            top: "-180px",
-            left: "-120px",
-            width: "600px",
-            height: "600px",
+            right: "90px",
+            bottom: "-40px",
+            width: "330px",
+            height: "330px",
             borderRadius: "9999px",
-            background: "#22C55E",
-            opacity: 0.18,
-            filter: "blur(140px)",
+            background: "#FFD166",
           }}
         />
+        <svg
+          width="1200"
+          height="200"
+          viewBox="0 0 1200 200"
+          style={{ position: "absolute", left: 0, bottom: 0 }}
+        >
+          <path
+            d="M0 150C220 96 420 104 630 146S1010 176 1200 96V200H0Z"
+            fill="#9A3009"
+          />
+        </svg>
 
         {/* Wordmark */}
         <div style={{ display: "flex", alignItems: "center", gap: "16px" }}>
@@ -88,14 +97,14 @@ export default async function OpengraphImage() {
               width: "20px",
               height: "20px",
               borderRadius: "9999px",
-              background: "#22C55E",
+              background: "#FFD166",
             }}
           />
           <div
             style={{
-              fontFamily: "Syne",
+              fontFamily: "Bricolage Grotesque",
               fontSize: "40px",
-              fontWeight: 800,
+              fontWeight: 700,
               color: "#FFFFFF",
             }}
           >
@@ -108,9 +117,9 @@ export default async function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              fontFamily: "Syne",
+              fontFamily: "Bricolage Grotesque",
               fontSize: "88px",
-              fontWeight: 800,
+              fontWeight: 700,
               color: "#FFFFFF",
               lineHeight: 1.02,
               letterSpacing: "-0.03em",
@@ -121,10 +130,10 @@ export default async function OpengraphImage() {
           <div
             style={{
               display: "flex",
-              fontFamily: "Syne",
+              fontFamily: "Bricolage Grotesque",
               fontSize: "88px",
-              fontWeight: 800,
-              color: "#22C55E",
+              fontWeight: 700,
+              color: "#FFFFFF",
               lineHeight: 1.02,
               letterSpacing: "-0.03em",
             }}
@@ -137,8 +146,8 @@ export default async function OpengraphImage() {
               marginTop: "28px",
               fontSize: "30px",
               fontWeight: 500,
-              color: "#888888",
-              maxWidth: "760px",
+              color: "#FFFFFF",
+              maxWidth: "640px",
               lineHeight: 1.4,
             }}
           >

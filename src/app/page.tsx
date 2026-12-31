@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import StatRow from "@/components/StatRow";
-import AppShowcase from "@/components/AppShowcase";
+import TimerDemo from "@/components/TimerDemo";
 import HowItWorks from "@/components/HowItWorks";
 import FeedMockup from "@/components/FeedMockup";
 import Faq from "@/components/Faq";
@@ -30,13 +29,11 @@ export default async function Home() {
   const isAuthed = !!user;
 
   return (
-    // `landing` pins the original dark colours in either theme (globals.css).
-    <div className="landing flex flex-1 flex-col">
+    <div className="flex flex-1 flex-col">
       <Navbar isAuthed={isAuthed} />
       <main className="flex-1">
-        <Hero isAuthed={isAuthed} />
-        <StatRow totalMinutes={totalMinutes} />
-        <AppShowcase />
+        <Hero isAuthed={isAuthed} totalMinutes={totalMinutes} />
+        <TimerDemo />
         <HowItWorks />
         <FeedMockup />
         <Faq />

@@ -8,11 +8,10 @@ import {
   dmSans,
   dmSansExt,
   jetbrainsMono,
-  syne,
 } from "./fonts";
 import "./globals.css";
 
-const fontVariables = [syne, dmSans, dmSansExt, bricolage, bricolageExt, jetbrainsMono]
+const fontVariables = [dmSans, dmSansExt, bricolage, bricolageExt, jetbrainsMono]
   .map((font) => font.variable)
   .join(" ");
 
@@ -22,7 +21,7 @@ const fontVariables = [syne, dmSans, dmSansExt, bricolage, bricolageExt, jetbrai
 // is wired automatically by app/opengraph-image.tsx (the file convention), so
 // OpenGraph/Twitter `images` are not listed here.
 const description =
-  "Track your Pomodoro sessions. Post your daily focus time. See what your friends are grinding. No cheating — just discipline made visible.";
+  "Run a Pomodoro timer, post what you did, and see what your friends are studying. Every post comes from the timer, so the hours are real.";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://seshn.in"),

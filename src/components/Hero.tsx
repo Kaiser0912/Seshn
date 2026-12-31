@@ -1,86 +1,85 @@
 import Link from "next/link";
+import StatRow from "@/components/StatRow";
 
-export default function Hero({ isAuthed = false }: { isAuthed?: boolean }) {
+// Landing hero: the app's own focus sky, full width, with the sun coming up
+// behind the hills. The page is one session from here down: it opens at sunrise
+// and closes at night (FinalCta).
+export default function Hero({
+  isAuthed = false,
+  totalMinutes,
+}: {
+  isAuthed?: boolean;
+  totalMinutes: number;
+}) {
   return (
     <section
       id="top"
-      className="relative pt-32 sm:pt-40 pb-20 sm:pb-28 overflow-hidden"
+      data-mode="focus"
+      className="sky relative flex min-h-[100svh] flex-col overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 hero-grid pointer-events-none"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute -top-40 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-[#22C55E] opacity-10 blur-[140px] pointer-events-none"
-      />
-
-      <div className="relative mx-auto max-w-5xl px-6 sm:px-8 text-center">
-        <div className="fade-up delay-100 inline-flex items-center gap-2 mb-8">
-          <span
-            aria-hidden="true"
-            className="w-1.5 h-1.5 rounded-full bg-[#22C55E] animate-pulse"
-          />
-          <span className="font-[family-name:var(--font-mono)] text-[11px] sm:text-xs uppercase tracking-[0.25em] text-[#22C55E]">
-            Now live
-          </span>
-        </div>
-
-        <h1 className="font-[family-name:var(--font-display)] font-bold leading-[0.95] tracking-tight">
-          <span
-            className="fade-up delay-200 block"
-            style={{ fontSize: "clamp(48px, 8vw, 96px)" }}
-          >
-            Your focus,
-          </span>
-          <span
-            className="fade-up delay-300 block"
-            style={{ fontSize: "clamp(48px, 8vw, 96px)" }}
-          >
-            made{" "}
-            <span className="relative inline-block">
-              <span className="relative z-10">social.</span>
-              <span
-                aria-hidden="true"
-                className="absolute left-0 right-0 bottom-[0.08em] h-[0.18em] bg-[#22C55E] -z-0 rounded-sm"
-              />
-            </span>
-          </span>
+      <div className="relative z-10 mx-auto w-full max-w-4xl px-6 pt-32 text-center sm:pt-36">
+        <h1 className="rise text-balance text-[clamp(48px,9vw,92px)] font-bold leading-[0.98] tracking-[-0.035em]">
+          Your focus, made social.
         </h1>
-
         <p
-          className="fade-up delay-400 mt-8 max-w-2xl mx-auto text-[#888888] leading-relaxed"
-          style={{ fontSize: "clamp(16px, 2vw, 20px)" }}
+          style={{ animationDelay: "90ms" }}
+          className="rise mx-auto mt-6 max-w-xl text-pretty text-[18px] leading-relaxed sm:text-[20px]"
         >
-          Track your Pomodoro sessions. Post your daily focus time. See what
-          your friends are grinding. No cheating — just discipline made visible.
+          Run a Pomodoro timer, post what you did, and see what your friends are
+          studying.
         </p>
-
-        <div className="fade-up delay-500 mt-10 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4">
+        <div
+          style={{ animationDelay: "180ms" }}
+          className="rise mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+        >
           <Link
             href={isAuthed ? "/feed" : "/login"}
-            aria-label={isAuthed ? "Open Seshn" : "Get started with Seshn"}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#22C55E] text-[#0A0A0A] px-7 py-3.5 rounded-full text-base font-semibold hover:bg-[#16a34a] hover:scale-[1.03] transition-all"
+            className="inline-flex min-h-[56px] w-full max-w-[320px] items-center justify-center rounded-[16px] bg-white px-8 font-heading text-[19px] font-bold text-[#231F1C] transition-transform hover:bg-white/90 active:scale-[0.985] sm:w-auto"
           >
-            {isAuthed ? "Open Seshn" : "Get started"}
-            <span aria-hidden="true">→</span>
+            {isAuthed ? "Open Seshn" : "Start focusing"}
           </Link>
           <a
-            href="#how"
-            aria-label="See how it works"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 border border-white/20 text-white px-7 py-3.5 rounded-full text-base font-semibold hover:bg-white/5 hover:border-white/40 hover:scale-[1.03] transition-all"
+            href="#try"
+            className="inline-flex min-h-[56px] w-full max-w-[320px] items-center justify-center rounded-[16px] bg-card px-7 text-[16px] font-medium transition-colors hover:bg-well-strong sm:w-auto"
           >
-            See how it works
-            <span aria-hidden="true">↓</span>
+            Try the timer
           </a>
         </div>
-
-        <p className="fade-up delay-500 mt-8 text-sm text-[#888888]">
-          {isAuthed
-            ? "Welcome back · Pick up where you left off"
-            : "Free to start · Sign in with Google"}
-        </p>
+        {!isAuthed && (
+          <p
+            style={{ animationDelay: "240ms" }}
+            className="rise mt-5 text-[14px]"
+          >
+            Free. Sign in with Google.
+          </p>
+        )}
       </div>
+
+      {/* The sun sits in the gap under the text and never behind it. */}
+      <div aria-hidden className="relative mt-auto h-[260px] sm:h-[310px]">
+        <div className="absolute bottom-0 left-1/2 h-[200px] w-[200px] -translate-x-1/2 sm:h-[230px] sm:w-[230px]">
+          <div className="sunrise relative h-full w-full">
+            <span className="absolute -inset-[13%] rounded-full bg-[var(--sun)] opacity-20 motion-safe:animate-[breathe_6s_ease-in-out_infinite]" />
+            <span className="absolute inset-0 rounded-full bg-[var(--sun)]" />
+          </div>
+        </div>
+        <svg
+          viewBox="0 0 1440 200"
+          preserveAspectRatio="none"
+          className="absolute inset-x-0 bottom-0 h-[150px] w-full sm:h-[180px]"
+        >
+          <path
+            d="M0 96C180 30 380 24 600 84S1060 150 1440 48V200H0Z"
+            className="fill-[var(--hill)] opacity-60"
+          />
+          <path
+            d="M0 150C260 96 500 104 760 146S1220 176 1440 118V200H0Z"
+            className="fill-[var(--hill)]"
+          />
+        </svg>
+      </div>
+
+      <StatRow totalMinutes={totalMinutes} />
     </section>
   );
 }

@@ -36,8 +36,8 @@ export default function FeedTabs({
             aria-selected={isActive}
             className={
               isActive
-                ? "rounded-[20px] border-[0.5px] border-accent bg-accent px-3.5 py-[5px] text-[12px] font-medium text-on-accent"
-                : "rounded-[20px] border-[0.5px] border-border px-3.5 py-[5px] text-[12px] text-muted transition-colors hover:border-muted hover:text-foreground"
+                ? "rounded-[20px] border-[0.5px] border-accent bg-accent px-4 py-2 text-[13px] font-medium text-on-accent"
+                : "rounded-[20px] border-[0.5px] border-border px-4 py-2 text-[13px] text-muted transition-colors hover:border-muted hover:text-foreground"
             }
           >
             {tab.label}

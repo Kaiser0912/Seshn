@@ -27,6 +27,8 @@ export interface Viewer {
   displayName: string;
   /** Daily focus target in minutes; null = no goal (navbar ring hidden). */
   dailyGoalMinutes: number | null;
+  /** Broadcast "focusing now" to friends; null = not available yet. */
+  sharePresence: boolean | null;
 }
 
 export const getViewer = cache(async (): Promise<Viewer | null> => {
@@ -34,16 +36,26 @@ export const getViewer = cache(async (): Promise<Viewer | null> => {
   if (!user) return null;
 
   const supabase = await createClient();
-  const { data } = await supabase
-    .from("profiles")
-    .select("username, display_name, onboarded, daily_goal_minutes")
-    .eq("id", user.id)
-    .maybeSingle();
+  // share_presence is read on its own: a database without that column fails only
+  // that query, instead of making every signed-in user look signed out.
+  const [{ data }, presence] = await Promise.all([
+    supabase
+      .from("profiles")
+      .select("username, display_name, onboarded, daily_goal_minutes")
+      .eq("id", user.id)
+      .maybeSingle(),
+    supabase
+      .from("profiles")
+      .select("share_presence")
+      .eq("id", user.id)
+      .maybeSingle(),
+  ]);
   if (!data?.onboarded) return null;
   return {
     id: user.id,
     username: data.username,
     displayName: data.display_name,
     dailyGoalMinutes: data.daily_goal_minutes,
+    sharePresence: presence.data?.share_presence ?? null,
   };
 });

@@ -41,14 +41,16 @@ export default function SessionCardFooter({
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           aria-label={open ? "Hide comments" : "Show comments"}
-          className={`-m-1 flex cursor-pointer items-center gap-[5px] rounded-md p-1 text-[12px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent max-md:-my-[11px] max-md:py-[11px] ${
+          className={`-m-1 flex cursor-pointer items-center gap-[5px] rounded-md p-1 text-[13px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-accent max-md:-my-[11px] max-md:py-[11px] ${
             open ? "text-muted" : "text-muted hover:text-foreground"
           }`}
         >
-          <MessageCircle size={14} aria-hidden />
+          <MessageCircle size={17} aria-hidden />
           <span className="tabular-nums">{count}</span>
         </button>
-        <VisibilityBadge visibility={session.visibility} />
+        {(viewerId === session.user_id || session.visibility !== "public") && (
+          <VisibilityBadge visibility={session.visibility} />
+        )}
       </footer>
 
       {open && (

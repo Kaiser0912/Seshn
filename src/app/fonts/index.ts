@@ -11,12 +11,6 @@ import localFont from "next/font/local";
 
 // next/font needs literal values, hence the repetition below.
 
-export const syne = localFont({
-  src: "./syne-latin.woff2",
-  weight: "400 800",
-  variable: "--font-syne",
-});
-
 export const dmSans = localFont({
   src: "./dm-sans-latin.woff2",
   weight: "400 700",

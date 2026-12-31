@@ -4,12 +4,14 @@ import SessionList from "@/components/SessionList";
 import ActivationCard from "@/components/ActivationCard";
 import InviteFriendCard from "@/components/InviteFriendCard";
 import FeedTabs from "@/components/FeedTabs";
+import FocusRibbon from "@/components/FocusRibbon";
 import WeeklyRecapCard from "@/components/WeeklyRecapCard";
 import { createClient } from "@/lib/supabase-server";
 import { getSessionUser } from "@/lib/viewer";
 import {
   SESSIONS_PAGE_SIZE,
   getFeedSessions,
+  getFollowing,
   getLikedSessionIds,
   getWeeklyRecap,
 } from "@/lib/queries";
@@ -30,11 +32,12 @@ export default async function FeedPage() {
   if (!user) redirect("/login");
 
   const supabase = await createClient();
-  const [profileRes, sessions, recap] = await Promise.all([
+  const [profileRes, sessions, recap, following] = await Promise.all([
     supabase.from("profiles").select("username").eq("id", user.id).maybeSingle(),
     getFeedSessions(user.id),
     // Null outside Mon–Tue (user tz) or when last week was empty (Step 18).
     getWeeklyRecap(user.id),
+    getFollowing(user.id), // who the live ribbon may show
   ]);
   const username = profileRes.data?.username ?? "";
 
@@ -53,6 +56,11 @@ export default async function FeedPage() {
     <div className="mx-auto flex max-w-2xl flex-col gap-3 p-4">
       {/* Following / Explore tabs — both live now (Step 12). */}
       <FeedTabs active="following" />
+
+      {/* Friends in a session right now, and a button to join them. */}
+      <FocusRibbon
+        following={following.map(({ id, display_name }) => ({ id, display_name }))}
+      />
 
       {/* New-user checklist — renders nothing once all three firsts are done
           (Step 21). Above the recap: a brand-new account has no recap anyway. */}

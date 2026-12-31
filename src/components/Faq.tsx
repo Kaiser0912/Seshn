@@ -21,39 +21,35 @@ const items = [
 
 export default function Faq() {
   return (
-    <section id="faq" className="py-24 sm:py-32">
+    <section id="faq" className="py-20 sm:py-28">
       <div className="mx-auto max-w-2xl px-6 sm:px-8">
-        <p className="font-[family-name:var(--font-mono)] text-xs uppercase tracking-[0.25em] text-[#22C55E] mb-4">
-          FAQ
-        </p>
         <h2
-          className="font-[family-name:var(--font-display)] font-bold leading-[1.05] tracking-tight"
-          style={{ fontSize: "clamp(36px, 5vw, 64px)" }}
+          className="text-[clamp(32px,5vw,52px)] font-bold leading-[1.05] tracking-[-0.02em]"
         >
           Quick answers.
         </h2>
 
-        <div className="mt-10 border-t border-[#2A2A2A]">
+        <div className="mt-10 border-t border-border">
           {items.map(({ q, a }) => (
-            <details key={q} className="group border-b border-[#2A2A2A]">
-              <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-5 text-left text-base font-semibold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/50 sm:text-lg [&::-webkit-details-marker]:hidden">
+            <details key={q} className="group border-b border-border">
+              <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 rounded-sm py-5 text-left text-base font-semibold text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 sm:text-lg [&::-webkit-details-marker]:hidden">
                 {q}
                 <Plus
                   size={18}
                   aria-hidden
-                  className="shrink-0 text-[#22C55E] transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
+                  className="shrink-0 text-accent transition-transform duration-200 group-open:rotate-45 motion-reduce:transition-none"
                 />
               </summary>
-              <p className="pb-6 text-[#888888] leading-relaxed">{a}</p>
+              <p className="pb-6 text-muted leading-relaxed">{a}</p>
             </details>
           ))}
         </div>
 
-        <p className="mt-8 text-sm text-[#888888]">
+        <p className="mt-8 text-sm text-muted">
           Still have questions?{" "}
           <a
             href={SUPPORT_MAILTO}
-            className="text-[#22C55E] underline underline-offset-4 transition-colors hover:text-[#1FB055] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#22C55E]/50 rounded-sm"
+            className="text-accent underline underline-offset-4 transition-colors hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent/60 rounded-sm"
           >
             Email me
           </a>{" "}

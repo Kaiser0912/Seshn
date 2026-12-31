@@ -29,6 +29,7 @@ export default async function AppLayout({
         username={viewer.username}
         displayName={viewer.displayName}
         dailyGoalMinutes={viewer.dailyGoalMinutes}
+        sharePresence={viewer.sharePresence}
       >
         {children}
       </AppShell>

@@ -47,6 +47,7 @@ export interface Database {
           timezone: string;
           onboarded: boolean;
           daily_goal_minutes: number | null;
+          share_presence: boolean;
           created_at: string;
           updated_at: string;
         };
@@ -59,6 +60,7 @@ export interface Database {
           timezone?: string;
           onboarded?: boolean;
           daily_goal_minutes?: number | null;
+          share_presence?: boolean;
           created_at?: string;
           updated_at?: string;
         };
@@ -71,6 +73,7 @@ export interface Database {
           timezone?: string;
           onboarded?: boolean;
           daily_goal_minutes?: number | null;
+          share_presence?: boolean;
           created_at?: string;
           updated_at?: string;
         };

@@ -562,7 +562,7 @@ export interface FriendActivity {
  */
 export async function getFriendsActivity(
   userId: string,
-  limit = 6,
+  limit = 30, // the card scrolls; a live friend ranked 7th must still show
 ): Promise<FriendActivity[]> {
   const supabase = await createClient();
 
