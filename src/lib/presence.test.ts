@@ -4,6 +4,7 @@ import {
   deriveMeta,
   friendStatusRank,
   readPresenceState,
+  ribbonText,
   sessionFocusMinutes,
   shortDuration,
   type PresenceMeta,
@@ -110,4 +111,15 @@ test("friendStatusRank: focusing > break > done > idle", () => {
   assert.equal(friendStatusRank(brk, true), 2);
   assert.equal(friendStatusRank(undefined, true), 1);
   assert.equal(friendStatusRank(undefined, false), 0);
+});
+
+test("ribbonText: invites you when you're idle", () => {
+  assert.equal(ribbonText(["Ayush"], false), "Ayush is studying right now");
+  assert.equal(ribbonText(["Ayush", "Pawan"], false), "Ayush and Pawan are studying right now");
+  assert.equal(ribbonText(["Ayush", "Pawan", "Dev"], false), "Ayush and 2 others are studying right now");
+});
+
+test("ribbonText: counts you in once you've started", () => {
+  assert.equal(ribbonText(["Ayush"], true), "You and Ayush are in this together");
+  assert.equal(ribbonText(["Ayush", "Pawan", "Dev"], true), "You and 3 friends are in this together");
 });

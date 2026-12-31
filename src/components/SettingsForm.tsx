@@ -5,11 +5,16 @@ import { useRouter } from "next/navigation";
 import { Check, Loader2, LogOut, Mail, X } from "lucide-react";
 import { supabase } from "@/lib/supabase";
 import { SUPPORT_MAILTO } from "@/lib/support";
-import { updateProfile, updateTimezone } from "@/lib/mutations";
+import {
+  updateProfile,
+  updateSharePresence,
+  updateTimezone,
+} from "@/lib/mutations";
 import { isUsernameAvailable } from "@/lib/client-queries";
 import type { Profile } from "@/lib/database.types";
 import PalettePicker from "@/components/PalettePicker";
 import ThemeToggle from "@/components/ThemeToggle";
+import Toggle from "@/components/Toggle";
 
 // Settings page form (Step 12): edit display name / username / bio, sign out.
 // Writes go through the browser client (`updateProfile`) — RLS scopes the update
@@ -41,6 +46,24 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
 
   const [availability, setAvailability] = useState<Availability>("idle");
   const [signingOut, setSigningOut] = useState(false);
+
+  // Optimistic, reverts on error. The refresh re-reads the viewer in the app
+  // shell, so sharing starts or stops right away.
+  const [sharePresence, setSharePresence] = useState(profile.share_presence);
+  const [privacyError, setPrivacyError] = useState(false);
+
+  async function changeSharePresence(next: boolean) {
+    setSharePresence(next);
+    setPrivacyError(false);
+    const { error: err } = await updateSharePresence(profile.id, next);
+    if (err) {
+      console.error("updateSharePresence:", err.message);
+      setSharePresence(!next);
+      setPrivacyError(true);
+      return;
+    }
+    router.refresh();
+  }
 
   // Auto-correct the stored timezone to the device's, silently. Runs once on load
   // (and after the refresh, when stored === detected, the guard makes it a no-op,
@@ -280,6 +303,27 @@ export default function SettingsForm({ profile }: { profile: Profile }) {
           Contact support
         </a>
       </section>
+
+      {/* Privacy. Hidden until the database has the setting (undefined). */}
+      {sharePresence !== undefined && (
+        <section className="flex flex-col gap-3 rounded-[12px] border-[0.5px] border-border bg-card p-5">
+          <h2 className="text-[13px] font-medium text-foreground">Privacy</h2>
+          <Toggle
+            label="Show friends when I'm focusing"
+            checked={sharePresence}
+            onChange={(v) => void changeSharePresence(v)}
+          />
+          <p className="text-[12px] leading-relaxed text-muted">
+            People who follow you see that your timer is running and for how
+            long, never what you&apos;re studying.
+          </p>
+          {privacyError && (
+            <p role="alert" className="text-[12px] text-danger">
+              Couldn&apos;t save that. Try again.
+            </p>
+          )}
+        </section>
+      )}
 
       {/* Appearance: saved on this device, applies straight away */}
       <section className="flex flex-col gap-3 rounded-[12px] border-[0.5px] border-border bg-card p-5">

@@ -129,3 +129,22 @@ export function friendStatusRank(
   if (meta?.phase === "break") return 2;
   return postedToday ? 1 : 0;
 }
+
+/**
+ * Feed-ribbon copy. `names`: live friends' display names, focusing ones first,
+ * never empty. `youInSession` switches from an invitation to "together".
+ */
+export function ribbonText(
+  names: readonly string[],
+  youInSession: boolean,
+): string {
+  const n = names.length;
+  if (youInSession) {
+    return n === 1
+      ? `You and ${names[0]} are in this together`
+      : `You and ${n} friends are in this together`;
+  }
+  if (n === 1) return `${names[0]} is studying right now`;
+  if (n === 2) return `${names[0]} and ${names[1]} are studying right now`;
+  return `${names[0]} and ${n - 1} others are studying right now`;
+}

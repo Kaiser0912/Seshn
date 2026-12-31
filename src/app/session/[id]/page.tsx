@@ -79,6 +79,7 @@ export default async function SessionPage({
         username={viewer.username}
         displayName={viewer.displayName}
         dailyGoalMinutes={viewer.dailyGoalMinutes}
+        sharePresence={viewer.sharePresence}
       >
         {body}
       </AppShell>

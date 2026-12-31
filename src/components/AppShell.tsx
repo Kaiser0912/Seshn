@@ -5,6 +5,7 @@ import ShellGrid from "@/components/ShellGrid";
 import MiniTimer from "@/components/MiniTimer";
 import MobileTabBar from "@/components/MobileTabBar";
 import PostSessionModal from "@/components/PostSessionModal";
+import PresenceProvider from "@/components/PresenceProvider";
 
 // The signed-in app chrome: navbar + the two-column grid (main + the persistent
 // sidebar timer) + the post-session modal. Extracted from the (app) layout so the
@@ -17,6 +18,7 @@ export default function AppShell({
   username,
   displayName,
   dailyGoalMinutes,
+  sharePresence,
   children,
 }: {
   userId: string;
@@ -24,6 +26,8 @@ export default function AppShell({
   displayName: string;
   /** Daily focus goal in minutes; null hides the navbar progress ring. */
   dailyGoalMinutes: number | null;
+  /** Broadcast "focusing now" to friends; null = not available yet. */
+  sharePresence: boolean | null;
   children: ReactNode;
 }) {
   // `fixed inset-0` pins the frame to the viewport so the document itself never
@@ -54,6 +58,9 @@ export default function AppShell({
       {/* Mounted at the shell level so it overlays the whole app; opened from the
           TimerCard's "End session" button via the post-session store. */}
       <PostSessionModal userId={userId} />
+      {/* One live channel per tab: broadcasts this user's timer and feeds the
+          Friends-activity badges and the feed ribbon. */}
+      <PresenceProvider userId={userId} sharePresence={sharePresence} />
     </div>
   );
 }

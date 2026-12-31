@@ -207,6 +207,15 @@ export function updateTimezone(userId: string, timezone: string) {
   return supabase.from("profiles").update({ timezone }).eq("id", userId);
 }
 
+// Live-presence opt-out (Settings). Off = PresenceProvider never puts this user
+// on the live channel. RLS scopes the update to the caller's own row.
+export function updateSharePresence(userId: string, sharePresence: boolean) {
+  return supabase
+    .from("profiles")
+    .update({ share_presence: sharePresence })
+    .eq("id", userId);
+}
+
 // Edit profile from the Settings page (Slice 11 / Step 12). RLS lets a user
 // update only their own row. Username keeps the same `23505` (unique_violation)
 // handling as onboarding — callers surface "username taken". `bio` is null when
