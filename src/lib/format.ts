@@ -86,6 +86,16 @@ export function relativeTime(iso: string): string {
   });
 }
 
+/** "4 of 6 pomodoros", or "8 pomodoros, 2 over goal" once the goal is beaten. */
+export function pomodoroLabel(completed: number, planned: number | null): string {
+  if (planned != null && completed < planned) {
+    return `${completed} of ${planned} pomodoros`;
+  }
+  const done = `${completed} pomodoro${completed === 1 ? "" : "s"}`;
+  const over = planned == null ? 0 : completed - planned;
+  return over > 0 ? `${done}, ${over} over goal` : done;
+}
+
 /** A YYYY-MM-DD day string for a moment, in a given IANA timezone. */
 export function dayInTimeZone(date: Date, timeZone: string): string {
   // en-CA renders as YYYY-MM-DD — matches a Postgres `date` column's text form.

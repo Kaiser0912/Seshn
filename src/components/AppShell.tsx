@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import AppNavbar from "@/components/AppNavbar";
 import AppSidebar from "@/components/AppSidebar";
 import ShellGrid from "@/components/ShellGrid";
+import MiniTimer from "@/components/MiniTimer";
 import MobileTabBar from "@/components/MobileTabBar";
 import PostSessionModal from "@/components/PostSessionModal";
 
@@ -46,6 +47,7 @@ export default function AppShell({
         {/* Desktop-only — on phones the timer lives on /timer (Step 24). */}
         <AppSidebar userId={userId} />
       </ShellGrid>
+      <MiniTimer />
       {/* Phone-only bottom nav (Step 24). A flex sibling below the scroll area,
           so content can never hide underneath it. */}
       <MobileTabBar username={username} />

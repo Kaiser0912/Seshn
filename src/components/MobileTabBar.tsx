@@ -31,11 +31,19 @@ export default function MobileTabBar({ username }: { username: string }) {
             key={href}
             href={href}
             aria-current={active ? "page" : undefined}
-            className={`flex min-h-[52px] flex-1 flex-col items-center justify-center gap-0.5 text-[10px] transition-colors ${
-              active ? "text-foreground" : "text-muted"
+            className={`flex min-h-[56px] flex-1 flex-col items-center justify-center gap-0.5 text-[11px] transition-colors ${
+              active ? "font-medium text-foreground" : "text-muted"
             }`}
           >
-            <Icon size={18} aria-hidden />
+            <span
+              className={`flex h-7 w-14 items-center justify-center rounded-full transition-colors duration-200 ${
+                active
+                  ? "bg-accent-soft text-accent motion-safe:animate-[tab-in_220ms_ease-out]"
+                  : ""
+              }`}
+            >
+              <Icon size={19} aria-hidden />
+            </span>
             {label}
           </Link>
         );

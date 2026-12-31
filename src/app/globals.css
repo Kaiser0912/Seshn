@@ -296,3 +296,36 @@ html {
 @media (prefers-reduced-motion: reduce) {
   .sky { transition: none; }
 }
+
+/* ── App motion ─────────────────────────────────────────────────────────────
+   Only transform and opacity move. Everything here is off with reduced motion:
+   `.rise` below, the rest through `motion-safe:` where they are used. */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(14px); }
+}
+@keyframes flare {
+  0% { transform: scale(0.6) rotate(-14deg); }
+  55% { transform: scale(1.35) rotate(6deg); }
+  100% { transform: scale(1) rotate(0); }
+}
+@keyframes spark {
+  from { opacity: 1; transform: translateY(-8px) scaleY(1); }
+  to { opacity: 0; transform: translateY(-20px) scaleY(0.4); }
+}
+@keyframes tab-in {
+  from { opacity: 0.4; transform: scaleX(0.6); }
+}
+@keyframes twinkle {
+  50% { opacity: 0.25; }
+}
+@keyframes breathe {
+  50% { transform: scale(1.18); opacity: 0.12; }
+}
+@keyframes drift {
+  from { transform: translateX(-9px); }
+  to { transform: translateX(11px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .rise { animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+  :root:not(:has(.landing)) button:not(:disabled):active { scale: 0.97; }
+}

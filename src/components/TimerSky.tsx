@@ -57,7 +57,15 @@ export default function TimerSky({
         >
           {mode === "long" &&
             STARS.map(([x, y]) => (
-              <circle key={x} cx={x} cy={y} r="2.2" fill="#fff" />
+              <circle
+                key={x}
+                cx={x}
+                cy={y}
+                r="2.2"
+                fill="#fff"
+                style={{ animationDelay: `${(x % 7) * -600}ms` }}
+                className="motion-safe:animate-[twinkle_4s_ease-in-out_infinite]"
+              />
             ))}
           <path
             d="M35 205A165 165 0 0 1 365 205"
@@ -77,15 +85,37 @@ export default function TimerSky({
               })}
             </g>
           </g>
-          <circle cx={sun.x} cy={sun.y} r="25" className="fill-[var(--orb)]" />
-          {/* The bite that makes the moon a crescent is sky-coloured. */}
-          {mode === "long" && (
-            <circle cx={sun.x + 10} cy={sun.y - 8} r="20" className="fill-[var(--sky)]" />
-          )}
+          {/* Glides between ticks, and swings back across on a mode change. Its
+              halo breathes only while nothing is counting down on a focus block:
+              the scene stays still when you're meant to be working. */}
+          <g
+            style={{ transform: `translate(${sun.x}px, ${sun.y}px)` }}
+            className="transition-transform duration-1000 ease-linear motion-reduce:transition-none"
+          >
+            <circle
+              r="36"
+              opacity="0.22"
+              className={`fill-[var(--orb)] ${
+                t.running && t.phase === "focus"
+                  ? ""
+                  : "motion-safe:animate-[breathe_5s_ease-in-out_infinite]"
+              }`}
+            />
+            <circle r="25" className="fill-[var(--orb)]" />
+            {/* The bite that makes the moon a crescent is sky-coloured. */}
+            {mode === "long" && (
+              <circle
+                cx="10"
+                cy="-8"
+                r="20"
+                className="fill-[var(--sky)] transition-[fill] duration-300 motion-reduce:transition-none"
+              />
+            )}
+          </g>
           {mode === "short" && (
             <g fill="#fff" fillOpacity="0.28">
-              <path d="M44 112a13 13 0 0 1 4-25 22 22 0 0 1 42-5 16 16 0 0 1 24 14 8 8 0 0 1 0 16Z" />
-              <path d="M272 78a11 11 0 0 1 3-21 19 19 0 0 1 36-4 14 14 0 0 1 21 12 7 7 0 0 1 0 13Z" />
+              <path className="motion-safe:animate-[drift_14s_ease-in-out_infinite_alternate]" d="M44 112a13 13 0 0 1 4-25 22 22 0 0 1 42-5 16 16 0 0 1 24 14 8 8 0 0 1 0 16Z" />
+              <path className="motion-safe:animate-[drift_19s_ease-in-out_infinite_alternate-reverse]" d="M272 78a11 11 0 0 1 3-21 19 19 0 0 1 36-4 14 14 0 0 1 21 12 7 7 0 0 1 0 13Z" />
             </g>
           )}
         </svg>
