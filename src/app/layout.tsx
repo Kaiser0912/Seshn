@@ -1,39 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Bricolage_Grotesque,
-  DM_Sans,
-  JetBrains_Mono,
-  Syne,
-} from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { PALETTE_SCRIPT, paletteCss } from "@/lib/palettes";
 import { THEME_SCRIPT } from "@/lib/theme";
+import {
+  bricolage,
+  bricolageExt,
+  dmSans,
+  dmSansExt,
+  jetbrainsMono,
+  syne,
+} from "./fonts";
 import "./globals.css";
 
-const syne = Syne({
-  variable: "--font-syne",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-});
-
-const dmSans = DM_Sans({
-  variable: "--font-dm-sans",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-// App headings, the timer clock and its main button.
-const bricolage = Bricolage_Grotesque({
-  variable: "--font-bricolage",
-  subsets: ["latin"],
-  weight: ["500", "700"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
+const fontVariables = [syne, dmSans, dmSansExt, bricolage, bricolageExt, jetbrainsMono]
+  .map((font) => font.variable)
+  .join(" ");
 
 // Site-wide SEO defaults. `metadataBase` makes every relative OG/canonical URL
 // absolute, and the title `template` appends "· Seshn" to child-page titles
@@ -121,7 +102,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${syne.variable} ${dmSans.variable} ${bricolage.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${fontVariables} h-full antialiased`}
     >
       {/* suppressHydrationWarning: browser extensions (Grammarly, etc.) inject
           data-* attributes onto <body> before React hydrates, which the server

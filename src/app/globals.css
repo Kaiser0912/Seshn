@@ -76,16 +76,16 @@
   --color-warning-soft: var(--warning-soft);
   --color-warning-line: var(--warning-line);
   --font-display: var(--font-syne);
-  --font-sans: var(--font-dm-sans);
+  --font-sans: var(--font-dm-sans-ext), var(--font-dm-sans);
   --font-mono: var(--font-mono);
-  --font-heading: var(--font-bricolage), var(--font-dm-sans), sans-serif;
+  --font-heading: var(--font-bricolage-ext), var(--font-bricolage), var(--font-dm-sans), sans-serif;
 }
 
 html,
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-dm-sans-ext), var(--font-dm-sans), system-ui, -apple-system, sans-serif;
 }
 
 * {
@@ -106,7 +106,7 @@ body {
 @layer base {
   /* App headings. The landing page sets its own display font. */
   :root:not(:has(.landing)) :is(h1, h2) {
-    font-family: var(--font-bricolage), var(--font-dm-sans), sans-serif;
+    font-family: var(--font-bricolage-ext), var(--font-bricolage), var(--font-dm-sans), sans-serif;
   }
   :focus-visible {
     outline: 2px solid var(--accent-80);
