@@ -13,52 +13,48 @@ export default function Navbar({ isAuthed = false }: { isAuthed?: boolean }) {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  const cta = `inline-flex min-h-[44px] items-center rounded-[14px] px-5 text-[15px] font-medium transition-colors ${
+    scrolled
+      ? "bg-accent text-on-accent hover:bg-accent-strong"
+      : "bg-white text-[#231F1C] hover:bg-white/90"
+  }`;
+
   return (
+    // Sits on the hero's sky at the top, so it starts white on nothing.
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 border-b transition-colors duration-300 ${
         scrolled
-          ? "bg-[#0A0A0A]/70 backdrop-blur-xl border-b border-[#2A2A2A]"
-          : "bg-transparent border-b border-transparent"
+          ? "border-border bg-card text-foreground"
+          : "border-transparent text-white"
       }`}
     >
-      <nav className="mx-auto max-w-7xl px-6 sm:px-8 h-16 flex items-center justify-between">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between px-6 sm:px-8">
         <Link
           href="/"
           aria-label="Seshn home"
-          className="flex items-center gap-2 group"
+          className="flex items-center gap-2.5 font-heading text-[21px] font-bold tracking-[-0.01em]"
         >
           <span
-            aria-hidden="true"
-            className="w-2 h-2 rounded-full bg-[#22C55E] shadow-[0_0_12px_#22C55E80] group-hover:scale-125 transition-transform"
+            aria-hidden
+            className={`h-3 w-3 rounded-full ${scrolled ? "bg-accent" : "bg-[var(--sun)]"}`}
           />
-          <span className="font-[family-name:var(--font-display)] font-bold text-lg tracking-tight">
-            Seshn
-          </span>
+          Seshn
         </Link>
 
         {isAuthed ? (
-          <Link
-            href="/feed"
-            aria-label="Open Seshn"
-            className="inline-flex items-center gap-2 bg-[#22C55E] text-[#0A0A0A] px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#16a34a] hover:scale-[1.03] transition-all"
-          >
+          <Link href="/feed" className={cta}>
             Open Seshn
-            <span aria-hidden="true">→</span>
           </Link>
         ) : (
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="flex items-center gap-5">
             <Link
               href="/login"
-              className="hidden text-sm font-medium text-[#888888] hover:text-white transition-colors sm:inline-flex"
+              className="hidden text-[15px] font-medium hover:underline sm:inline"
             >
               Sign in
             </Link>
-            <Link
-              href="/login"
-              aria-label="Get started with Seshn"
-              className="inline-flex items-center gap-2 bg-[#22C55E] text-[#0A0A0A] px-5 py-2 rounded-full text-sm font-semibold hover:bg-[#16a34a] hover:scale-[1.03] transition-all"
-            >
-              Get started
+            <Link href="/login" className={cta}>
+              Start focusing
             </Link>
           </div>
         )}

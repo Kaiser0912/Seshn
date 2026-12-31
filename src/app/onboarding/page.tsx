@@ -34,7 +34,7 @@ export default async function OnboardingPage() {
           <span className="font-[family-name:var(--font-mono)] text-[11px] uppercase tracking-[0.25em] text-accent">
             One last step
           </span>
-          <h1 className="mt-4 font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight">
+          <h1 className="mt-4 font-heading text-3xl font-bold tracking-tight">
             Claim your handle.
           </h1>
           <p className="mt-3 text-muted">

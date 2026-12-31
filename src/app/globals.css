@@ -40,22 +40,6 @@
   --heat-0: #2a262d;
 }
 
-/* The landing page keeps its own dark, green look in either theme. */
-:root:root:root:has(.landing) {
-  color-scheme: dark;
-  --background: #0a0a0a;
-  --foreground: #ffffff;
-  --accent: #22c55e;
-  --muted: #888888;
-  --card: #141414;
-  --border: #2a2a2a;
-  --on-accent: #0a0a0a;
-  /* accent with alpha, spelled out: the CSS build inlines color-mix(var()) */
-  --accent-25: rgb(34 197 94 / 0.25);
-  --accent-50: rgb(34 197 94 / 0.5);
-  --accent-80: rgb(34 197 94 / 0.8);
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -75,7 +59,6 @@
   --color-warning: var(--warning);
   --color-warning-soft: var(--warning-soft);
   --color-warning-line: var(--warning-line);
-  --font-display: var(--font-syne);
   --font-sans: var(--font-dm-sans-ext), var(--font-dm-sans);
   --font-mono: var(--font-mono);
   --font-heading: var(--font-bricolage-ext), var(--font-bricolage), var(--font-dm-sans), sans-serif;
@@ -104,101 +87,12 @@ body {
    base — this just guarantees nothing keyboard-focusable is ever invisible.
    Inputs that use `focus:outline-none` keep their green-border indicator. */
 @layer base {
-  /* App headings. The landing page sets its own display font. */
-  :root:not(:has(.landing)) :is(h1, h2) {
+  :is(h1, h2, h3) {
     font-family: var(--font-bricolage-ext), var(--font-bricolage), var(--font-dm-sans), sans-serif;
   }
   :focus-visible {
     outline: 2px solid var(--accent-80);
     outline-offset: 2px;
-  }
-}
-
-/* Headline stagger */
-@keyframes fade-up {
-  from {
-    opacity: 0;
-    transform: translateY(24px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.fade-up {
-  opacity: 0;
-  animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
-.delay-100 { animation-delay: 0.1s; }
-.delay-200 { animation-delay: 0.25s; }
-.delay-300 { animation-delay: 0.4s; }
-.delay-400 { animation-delay: 0.55s; }
-.delay-500 { animation-delay: 0.7s; }
-
-/* Floating feed card */
-@keyframes float {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-10px); }
-}
-
-.float-anim {
-  animation: float 4s ease-in-out infinite;
-}
-
-/* Dot pop-in */
-@keyframes pop-in {
-  from {
-    opacity: 0;
-    transform: scale(0.4);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
-}
-
-.dot {
-  opacity: 0;
-  animation: pop-in 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-}
-
-.dot:nth-child(1) { animation-delay: 0.2s; }
-.dot:nth-child(2) { animation-delay: 0.3s; }
-.dot:nth-child(3) { animation-delay: 0.4s; }
-.dot:nth-child(4) { animation-delay: 0.5s; }
-.dot:nth-child(5) { animation-delay: 0.6s; }
-.dot:nth-child(6) { animation-delay: 0.7s; }
-.dot:nth-child(7) { animation-delay: 0.8s; }
-.dot:nth-child(8) { animation-delay: 0.9s; }
-
-/* Soft glow ring on the feed card */
-.glow-ring {
-  box-shadow:
-    0 0 0 1px rgba(34, 197, 94, 0.35),
-    0 20px 80px -20px rgba(34, 197, 94, 0.25),
-    0 0 60px -10px rgba(34, 197, 94, 0.18);
-}
-
-/* Subtle grid backdrop for hero */
-.hero-grid {
-  background-image:
-    linear-gradient(to right, rgba(255,255,255,0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255,255,255,0.04) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse at top, black 30%, transparent 75%);
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-  .fade-up,
-  .float-anim,
-  .dot {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
   }
 }
 
@@ -327,5 +221,13 @@ html {
 }
 @media (prefers-reduced-motion: no-preference) {
   .rise { animation: rise 0.42s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
-  :root:not(:has(.landing)) button:not(:disabled):active { scale: 0.97; }
+  button:not(:disabled):active { scale: 0.97; }
+}
+
+/* Landing page: the sun comes up once, then sits behind the hills. */
+@keyframes sunrise {
+  from { transform: translateY(75%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sunrise { animation: sunrise 2.4s cubic-bezier(0.16, 1, 0.3, 1) backwards; }
 }

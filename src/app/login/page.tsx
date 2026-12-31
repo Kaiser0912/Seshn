@@ -40,7 +40,7 @@ export default async function LoginPage({
         </Link>
 
         <h1
-          className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-4xl"
+          className="font-heading text-3xl font-bold tracking-tight sm:text-4xl"
         >
           Welcome to Seshn.
         </h1>

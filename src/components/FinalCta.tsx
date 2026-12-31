@@ -1,53 +1,67 @@
 import Link from "next/link";
 
-// Closing call-to-action for the landing page. Replaces the old email waitlist
-// now that the app is live — drops people straight into Google sign-in.
+// Kept to the top and the edges, clear of the moon and the text.
+const STARS = [
+  [5, 30], [12, 12], [20, 24], [29, 9], [36, 20], [66, 11], [73, 25], [81, 8],
+  [88, 20], [95, 33], [3, 60], [97, 64],
+] as const;
+
+// Closing call-to-action, in the long-break sky: the page that opened at sunrise
+// ends at night. The footer sits on these hills.
 export default function FinalCta({ isAuthed = false }: { isAuthed?: boolean }) {
   return (
     <section
       id="get-started"
       aria-labelledby="cta-heading"
-      className="py-24 sm:py-36 relative overflow-hidden"
+      data-mode="long"
+      className="sky relative overflow-hidden"
     >
-      <div
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#22C55E]/40 to-transparent"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute left-1/2 -translate-x-1/2 -bottom-40 w-[700px] h-[400px] rounded-full bg-[#22C55E] opacity-[0.12] blur-[140px] pointer-events-none"
-      />
+      <div aria-hidden className="absolute inset-0">
+        {STARS.map(([x, y]) => (
+          <span
+            key={x}
+            style={{
+              left: `${x}%`,
+              top: `${y}%`,
+              animationDelay: `${(x % 7) * -600}ms`,
+            }}
+            className="absolute h-[5px] w-[5px] rounded-full bg-white motion-safe:animate-[twinkle_4s_ease-in-out_infinite]"
+          />
+        ))}
+      </div>
 
-      <div className="relative mx-auto max-w-2xl px-6 sm:px-8 text-center">
+      <div className="relative mx-auto max-w-2xl px-6 pb-12 pt-20 text-center sm:pt-28">
+        <svg aria-hidden viewBox="0 0 80 80" className="mx-auto mb-8 h-20 w-20">
+          <path d="M52 8a34 34 0 1 0 20 44A28 28 0 0 1 52 8Z" fill="#f4f1ff" />
+        </svg>
         <h2
           id="cta-heading"
-          className="font-[family-name:var(--font-display)] font-bold leading-[1] tracking-tight"
-          style={{ fontSize: "clamp(40px, 6vw, 72px)" }}
+          className="text-balance text-[clamp(36px,6vw,64px)] font-bold leading-[1.02] tracking-[-0.03em]"
         >
-          Make your focus <span className="text-[#22C55E]">count.</span>
+          Make tonight&apos;s focus count
         </h2>
-        <p className="mt-5 text-[#888888] text-base sm:text-lg max-w-md mx-auto">
-          Start your first session, post it to your feed, and see what your
-          friends are grinding. It&apos;s free.
+        <p className="mx-auto mt-5 max-w-md text-[17px] leading-relaxed">
+          Run your first session, post it, and see what your friends are up to.
         </p>
-
-        <div className="mt-10 flex justify-center">
-          <Link
-            href={isAuthed ? "/feed" : "/login"}
-            aria-label={isAuthed ? "Open Seshn" : "Get started with Seshn"}
-            className="inline-flex items-center justify-center gap-2 rounded-full bg-[#22C55E] px-8 py-4 text-base font-semibold text-[#0A0A0A] transition-all hover:bg-[#16a34a] hover:scale-[1.03]"
-          >
-            {isAuthed ? "Open Seshn" : "Get started"}
-            <span aria-hidden="true">→</span>
-          </Link>
-        </div>
-
-        <p className="mt-6 text-xs sm:text-sm text-[#888888]">
-          {isAuthed
-            ? "You're signed in. Jump back into your feed."
-            : "Sign in with Google. No cheating — just discipline made visible."}
-        </p>
+        <Link
+          href={isAuthed ? "/feed" : "/login"}
+          className="mt-9 inline-flex min-h-[56px] items-center justify-center rounded-[16px] bg-white px-8 font-heading text-[19px] font-bold text-[#231F1C] transition-transform hover:bg-white/90 active:scale-[0.985]"
+        >
+          {isAuthed ? "Open Seshn" : "Start focusing"}
+        </Link>
       </div>
+
+      <svg
+        aria-hidden
+        viewBox="0 0 1440 120"
+        preserveAspectRatio="none"
+        className="relative block h-[90px] w-full sm:h-[120px]"
+      >
+        <path
+          d="M0 62C220 14 460 20 720 62S1200 98 1440 44V121H0Z"
+          className="fill-[var(--hill)]"
+        />
+      </svg>
     </section>
   );
 }
